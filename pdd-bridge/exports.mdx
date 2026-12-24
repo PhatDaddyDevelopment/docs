@@ -59,9 +59,16 @@ description: "Full list of client and server exports exposed by pdd_bridge."
 | Export | Description |
 |---|---|
 | `RevivePlayer` | Revive local player from downed state |
-| `HealPlayer(type)` | Heal player. Types: `full`, `minor` |
+| `HealPlayer(type)` | Heal player. `partial`, `minor` or `small` is a partial heal on qbx_medical; anything else is a full heal |
 | `IsPlayerDead` | Returns true if player is dead/downed |
 | `AdmitToHospital` | Trigger hospital admission |
+| `GetDownTimer()` | Returns `{ state, seconds, controllable, mode }`. `state` is `dead`, `laststand` or `none` (1.15.0+) |
+| `CanControlDownTimer()` | Returns true if your ambulance script lets the bridge move its timer (1.15.0+) |
+| `AddDownTime(seconds)` | Add time to the down timer, or remove it with a negative number (1.15.0+) |
+| `SetDownTimerPaused(paused)` | Hold or release the down timer (1.15.0+) |
+| `SetBaseMedicalEffects(enabled)` | Turn the base script's bleeding and damage effects off or on (1.15.0+) |
+
+Down timer control and base effects work on qbx_medical. Other ambulance scripts return `false` unless you add a `CustomClient` hook with the same name.
 
 ### Police
 | Export | Description |
@@ -96,6 +103,16 @@ description: "Full list of client and server exports exposed by pdd_bridge."
 ---
 
 ## Server Exports
+
+### Medical
+| Export | Description |
+|---|---|
+| `HealPlayer(src, type)` | Heal a player from the server (1.15.0+) |
+| `SendDispatchAlert(src, jobType, coords, message)` | Send an `ambulance`, `police`, `mechanic` or `gang` alert from that player. `coords` is optional. Returns true when sent, not when someone received it (1.15.0+) |
+| `GetItemSlots(src, item)` | Returns each slot of an item with its count and metadata (1.15.0+) |
+| `SetItemMetadata(src, item, slot, metadata)` | Replace the metadata in one slot. Returns false if that slot does not hold the item (1.15.0+) |
+
+On qbx_ambulancejob, ambulance alerts reach on-duty EMS only. ESX default inventory has no item metadata.
 
 ### Core
 | Export | Description |
