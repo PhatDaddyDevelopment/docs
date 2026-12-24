@@ -1,0 +1,40 @@
+---
+title: "Installation"
+description: "How to install PDD Inventory."
+---
+
+## Framework Notes
+
+### Black Money
+
+PDD Inventory's give-money tools support three money types: cash, bank, and black money. How black money is stored depends on your framework.
+
+#### QBox
+
+QBox has no black money account by default. If you skip this step, giving black money fails.
+
+Add `black_money` to the `moneyTypes` table in `qbx_core/config/server.lua` (under `money`):
+
+```lua
+moneyTypes = { cash = 500, bank = 5000, crypto = 0, black_money = 0 },
+```
+
+Optionally, stop black money from going negative by adding it to `dontAllowMinus`:
+
+```lua
+dontAllowMinus = { 'cash', 'crypto', 'black_money' },
+```
+
+Then restart `qbx_core`. Characters that already exist may need to relog before the new account appears.
+
+<Note>
+  Some QBox builds keep this table in a different config file. Search your `qbx_core/config` folder for `moneyTypes` if it is not in `server.lua`.
+</Note>
+
+<Warning>
+  Once a money type is added, QBox keeps it in the database. Removing it from the config later does not remove it from existing characters.
+</Warning>
+
+#### QB-Core and ESX
+
+This step applies to QBox only. QB-Core and ESX handle black money differently and need no change here.
