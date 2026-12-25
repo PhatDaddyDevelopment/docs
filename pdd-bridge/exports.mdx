@@ -11,6 +11,8 @@ import { BRIDGE_CATS, BRIDGE_EXPORTS } from "/snippets/bridge-exports-data.jsx"
 [Browse all A to Z](/pdd-bridge/all-exports)
 
 <Accordion title="Calling exports">
+  237 exports as of 1.18.0. If your script needs a minimum version, call `exports.pdd_bridge:RequireVersion(GetCurrentResourceName(), "1.14.0")` at startup.
+
   Server exports are called from server scripts, client exports from client scripts. Some names exist on both sides and take different arguments.
 
   Down timer control and base effects work on qbx_medical. Other ambulance scripts return `false` unless you add a `CustomClient` hook with the same name.

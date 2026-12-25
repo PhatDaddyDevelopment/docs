@@ -51,6 +51,12 @@ Keep your old `config.lua` and add the `Config.Admin` block. Your other values k
 
 ## Settings in the panel
 
+### General: debug
+
+Server, client and export debug switches. Turn them on when troubleshooting, and off in production.
+
+---
+
 ### General: server name and website
 
 Used by OpenRouter to identify your app in their analytics. Can be your Tebex store, Discord invite, or GitHub page — just needs to be a valid URL. Leaving it blank risks rate limiting.
@@ -81,6 +87,12 @@ Used by OpenRouter to identify your app in their analytics. Can be your Tebex st
 ### General: interaction
 
 Mode: `auto`, `textui`, `qbtarget`, `ox_target` or `custom`. Text UI (used when the prompt panel is off): `ox_lib`, `qb-menu`, `okok` or `custom`. Set mode to `auto` to detect what's installed.
+
+---
+
+### General: prompt panel
+
+The bridge's own two-column text prompt: on or off, position, width, padding, row height and gap, text scale, and an offset from the bottom of the screen. With it off, the Text UI setting above is used.
 
 ---
 
@@ -116,3 +128,28 @@ Every category defaults to `auto`. Changes apply after the next server restart. 
 - **Model**: any model slug your provider supports
 - **Voice model**: a Google TTS voice that matches your locale
 - **Cache replies**: caches TTS responses to cut repeat API calls
+
+---
+
+### Media
+
+| Setting | Notes |
+|---|---|
+| FiveManage logs key, media key, dataset | Logs and media use separate keys |
+| Default upload provider | `fivemanage`, `r2`, `s3` or `local` (testing only) |
+| Upload timeout, local folder | |
+| R2 account, bucket, region, public URL | Secrets stay in `server.cfg` |
+| S3 bucket, region, public URL | Secrets stay in `server.cfg` |
+
+---
+
+### Vehicles & Bank
+
+| Setting | Notes |
+|---|---|
+| Offline credit | `native` or `off` |
+| ESX offline SQL | Off by default. Can race a player logging in |
+| Max transfer, cooldown | 0 means no cap |
+| Call channel base | Where call channel numbers start |
+| Vehicle studio | On or off, resource name, image set |
+| Watched items, poll time | Items whose count changes are announced. 0 turns polling off |

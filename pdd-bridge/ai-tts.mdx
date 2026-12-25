@@ -21,6 +21,18 @@ OpenRouter gives you access to hundreds of AI models — Llama, Claude, GPT, and
 
 ---
 
+## Google Gemini (AI)
+
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/).
+2. In `/bridgeadmin`, open **Settings > AI & Voice** and paste it into **Gemini**.
+3. Set **Provider** to `gemini` and **Model** to a Gemini model name.
+
+## Your own AI provider
+
+Set **Provider** to `custom` and add `CustomServer.GetAI` in `server_editable.lua`. It must return `true` to claim the request.
+
+---
+
 ## Google Cloud TTS
 
 Google's free tier covers roughly 1–4 million characters per month depending on the voice model. Most servers never hit a charge.
@@ -35,6 +47,12 @@ Google's free tier covers roughly 1–4 million characters per month depending o
 <Note>
   Google requires a billing account to enable APIs, but the free tier is generous enough that most servers never see a charge.
 </Note>
+
+---
+
+## Speech-to-Text
+
+The `GetSTT` export uses the same Google TTS key. Enable the **Cloud Speech-to-Text API** in the same Google project, and allow that API on the key if you restrict it.
 
 ---
 
