@@ -26,20 +26,24 @@ Accepted ID types:
 | Discord | `discord:000000000000000000` |
 | Steam | `steam:110000100000000` |
 
-You can copy your IDs from your player profile in txAdmin. Restart `pdd_bridge` after editing the list.
+You can copy your IDs from your player profile in txAdmin. One ID per person is enough. Restart the server after editing the list.
+
+<Warning>
+  Owners can run every bridge function on any player and change every setting. List only people you trust with the whole server.
+</Warning>
 
 ## Opening it
 
-Type `/bridgeadmin` in game. You can rename the command under **Settings > General** (letters, numbers and underscores). The console prints the current command at startup.
+Type `/bridgeadmin` in game. You can rename the command under **Settings > General** (up to 32 letters, numbers and underscores). The console prints the current command at startup.
 
 ## What's inside
 
 <CardGroup cols={3}>
   <Card title="Tester" icon="flask">
-    Run an export on a chosen player and reverse it where possible. Check which integrations your server has.
+    Run an export on a chosen player and see Success, Failed or Unclear. Check which supported resources your server has.
   </Card>
   <Card title="Logs" icon="list">
-    View bridge output in game.
+    The newest 300 bridge lines since start: server, plus your own game. Saved keys are hidden.
   </Card>
   <Card title="Settings" icon="gear">
     Everything that used to live in `config.lua`, apart from owners and logging.
@@ -49,23 +53,33 @@ Type `/bridgeadmin` in game. You can rename the command under **Settings > Gener
 | Settings tab | Covers |
 |---|---|
 | General | Debug switches, server name and website, menu command, locale, interaction, prompt panel |
-| Compatibility | Framework, inventory, garage, phone and the other detection overrides. Applies after a resource restart |
+| Compatibility | Framework, inventory, garage, phone and the other detection overrides. Applies after the next server restart |
 | AI & Voice | Provider, model, voice model, caching, API keys |
 | Media | FiveManage, upload provider, Cloudflare R2 and Amazon S3 details |
 | Vehicles & Bank | Banking, call channels, vehicle studio, watched items |
 | Danger Zone | Resets |
 
+## Testing exports
+
+Tests are real. Reversible ones offer **Reverse**; the rest ask before they run.
+
+Under **Integrations**, "Not found" is not proof that an export does not exist, and a match does not connect the resource. That takes `custom` plus the [editable files](/pdd-bridge/customization).
+
 ## Panel and config.lua
 
-A value saved in the panel **always wins** over the same value in `config.lua`. Older `config.lua` values are still used for anything you have not saved in the panel.
+Everything except Compatibility applies right away. A value saved in the panel **always wins** over the same value in `config.lua`. Older `config.lua` values are still used for anything you have not saved in the panel.
 
 API key fields are write-only: you can set a key, but it is never sent back to the screen. R2 and S3 secrets stay in `server.cfg`.
+
+<Warning>
+  Panel values are saved on the server under the resource name. Renaming the `pdd_bridge` folder, or moving to a new server without its database, loses them.
+</Warning>
 
 ## Danger Zone
 
 | Option | What it does |
 |---|---|
-| Reset settings | Returns settings to defaults and keeps your keys and IDs |
+| Reset settings | Returns settings to defaults. Keeps API keys, FiveManage, R2 and S3 details, server name and website |
 | Reset everything | Also clears keys and IDs saved in the panel. You type `RESET` to confirm |
 
-Neither option edits `config.lua` or your owner list. Keys still written in `config.lua` or `server.cfg` stay there until you remove them yourself.
+Neither option edits `config.lua`, `server.cfg` or your owner list, so keys written there stay until you remove them yourself. After a reset, old `config.lua` values for the reset settings are no longer used.

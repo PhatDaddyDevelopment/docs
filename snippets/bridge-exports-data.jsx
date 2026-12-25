@@ -1,4 +1,4 @@
-// pdd_bridge exports (main 1.17.4). Row: [category index, name, "s" server | "c" client, params, description]
+// pdd_bridge exports (1.18.0, same list as 1.17.4). Row: [category index, name, "s" server | "c" client, params, description]
 // all-exports.mdx lists the same rows: update both together.
 export const BRIDGE_CATS = ["Housing","Clothing & Characters","Money & Banking","Items & Inventory","Jobs, Gangs & Duty","Vehicles","Police & Medical","Phone & Comms","Interaction & UI","World, Weather & Time","AI, Media & Logs","Player","System & Version"];
 export const BRIDGE_EXPORTS = [
