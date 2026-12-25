@@ -1,38 +1,63 @@
 ---
 title: "Configuration"
-description: "Full breakdown of pdd_bridge config.lua."
+description: "What goes in config.lua, and what moved to the admin panel."
 ---
 
-## Debug Mode
+`config.lua` holds two things: who owns the panel, and logging. Everything else is set in the [Admin Panel](/pdd-bridge/admin-panel).
+
+<Info>
+  `config.lua` is loaded on the server only, so players never download your keys or webhooks. Scripts must not include `@pdd_bridge/config.lua`.
+</Info>
+
+## Owners
 
 ```lua
-Config.Debug = {
-    server  = false,  -- framework detection, player lookups, DB calls
-    client  = false,  -- mode detection and client export calls
-    exports = false,  -- every export call with params and return values
+Config.Admin = {
+    enabled = true,
+    owners  = {},   -- add your ID here, or the panel stays locked
 }
 ```
 
-Enable any of these when troubleshooting. Disable in production.
+See [Who can open it](/pdd-bridge/admin-panel#who-can-open-it).
+
+## Logging
+
+```lua
+Config.Logs = {
+    enabled = true,
+    webhook = "",
+    name    = "PDD Bridge Logs",
+}
+```
+
+Paste a Discord webhook URL to send bridge logs to your Discord server.
+
+## R2 and S3 secrets
+
+Only if you use those upload providers, in `server.cfg`:
+
+```
+set pdd_r2_key "..."
+set pdd_r2_secret "..."
+set pdd_s3_key "..."
+set pdd_s3_secret "..."
+```
+
+## Upgrading from an older config
+
+Keep your old `config.lua` and add the `Config.Admin` block. Your other values keep working until you save a different one in the panel.
 
 ---
 
-## Server Identification
+## Settings in the panel
 
-```lua
-Config.ServerWebsite = "https://yourwebsite.com"
-Config.ServerName    = "YourServerName"
-```
+### General: server name and website
 
 Used by OpenRouter to identify your app in their analytics. Can be your Tebex store, Discord invite, or GitHub page — just needs to be a valid URL. Leaving it blank risks rate limiting.
 
 ---
 
-## Locale
-
-```lua
-Config.Locale = 'en'
-```
+### General: locale
 
 | Value | Language |
 |---|---|
@@ -53,89 +78,41 @@ Config.Locale = 'en'
 
 ---
 
-## Interaction Settings
+### General: interaction
 
-```lua
-Config.Interaction = "textui"       -- auto, textui, qbtarget, ox_target, custom
-Config.IfTextUI    = "ox_lib"       -- ox_lib, qb-menu, okok, custom
-```
-
-Set to `"auto"` to let the bridge detect what's installed, or force a specific resource.
+Mode: `auto`, `textui`, `qbtarget`, `ox_target` or `custom`. Text UI (used when the prompt panel is off): `ox_lib`, `qb-menu`, `okok` or `custom`. Set mode to `auto` to detect what's installed.
 
 ---
 
-## Compatibility Overrides
+### Compatibility
 
-```lua
-Config.Compatibility = {
-    ['framework']    = "auto",
-    ['inventory']    = "auto",
-    ['garage']       = "auto",
-    -- ... etc
-}
-```
-
-Every category defaults to `"auto"`. Override only if auto-detection is picking the wrong resource. Full list of accepted values per category:
+Every category defaults to `auto`. Changes apply after a resource restart. Override only if auto-detection is picking the wrong resource. Full list of accepted values per category:
 
 | Category | Accepted Values |
 |---|---|
 | `framework` | `auto`, `qbcore`, `qbx`, `esx`, `other` |
-| `inventory` | `auto`, `ox_inventory`, `qb-inventory`, `qs-inventory`, `ak47`, `codem`, `esx_inventory`, `other` |
-| `clothing` | `auto`, `illenium`, `fivem-appearance`, `qb-clothing`, `esx_skin`, `ak47`, `custom`, `default` |
-| `phone` | `auto`, `lb-phone`, `qs-smartphonepro`, `qb-phone`, `qbx_phone`, `okokphone`, `gksphone`, `esx_phone`, `custom`, `default` |
-| `ambulance` | `auto`, `qb-ambulancejob`, `qbx_medical`, `esx_ambulancejob`, `wasabi`, `ak47`, `osp`, `drc`, `custom`, `default` |
-| `mechanic` | `auto`, `qb-mechanicjob`, `qbx_mechanic`, `esx_mechanicjob`, `jg-mechanic`, `t1ger-mechanic`, `drc-mechanic`, `ak47`, `custom`, `default` |
-| `garage` | `auto`, `qb-garages`, `qbx_garages`, `qs-garages`, `ps-garages`, `wasabi_garage`, `jg-garages`, `codem-garage`, `drc_garage`, `ak47_garages`, `custom`, `default` |
-| `police` | `auto`, `qb-policejob`, `qbx_police`, `esx_policejob`, `wasabi_police`, `pscripts`, `custom`, `default` |
-| `fuel` | `auto`, `lc_fuel`, `ti_fuel`, `sna-fuel`, `cdn-fuel`, `qb-fuel`, `ox_fuel`, `qs-fuel`, `other` |
-| `keys` | `auto`, `qs-keys`, `qbx_vehiclekeys`, `esx_vehiclelock`, `jaksam`, `wasabi`, `ak47`, `default`, `other` |
-| `notification` | `auto`, `wasabi`, `drc`, `okokNotify`, `qbcore`, `qbx`, `esx`, `ox_lib`, `mNotify`, `other` |
-| `progress_bar` | `auto`, `ox_lib`, `progressbar`, `other` |
+| `inventory` | `auto`, `ox_inventory`, `qs-inventory`, `ps-inventory`, `rcore_inventory`, `lj-inventory`, `core_inventory`, `ak47`, `m-inventory`, `codem-inventory`, `qb-inventory`, `other` |
+| `clothing` | `auto`, `illenium`, `fivem-appearance`, `bl_appearance`, `qb-clothing`, `qbx_clothing`, `esx_skin`, `ak47`, `custom`, `default` |
+| `phone` | `auto`, `lb-phone`, `qs-smartphonepro`, `high_phone`, `npwd`, `roadphone`, `qb-phone`, `qbx_phone`, `okokphone`, `gksphone`, `esx_phone`, `custom`, `default` |
+| `ambulance` | `auto`, `rcore_ambulance`, `tk_ambulance`, `qb-ambulancejob`, `qbx_medical`, `esx_ambulancejob`, `wasabi`, `ak47`, `ak47_qb`, `osp`, `drc`, `custom`, `default` |
+| `mechanic` | `auto`, `rcore_mechanic`, `renewed-mechanicjob`, `qb-mechanicjob`, `qbx_mechanic`, `esx_mechanicjob`, `esx_lscustom`, `jg-mechanic`, `t1ger-mechanic`, `drc-mechanic`, `ak47`, `custom`, `default` |
+| `garage` | `auto`, `qbx_garages`, `qs-garages`, `ps-garages`, `rcore_garage`, `t1ger_garages`, `renewed-garages`, `wasabi_garage`, `jg-garages`, `codem-garage`, `drc_garage`, `ak47_garages`, `qb-garages`, `custom`, `default` |
+| `police` | `auto`, `rcore_police`, `tk_police`, `origen_police`, `qb-policejob`, `qbx_police`, `esx_policejob`, `wasabi_police`, `pscripts`, `custom`, `default` |
+| `gang` | `auto`, `rcore_gangs`, `wasabi`, `ak47`, `qbcore`, `qbx`, `esx`, `custom`, `default` |
 | `dispatch` | `auto`, `qs-dispatch`, `ps-dispatch`, `cd_dispatch`, `rcore_dispatch`, `lation_dispatch`, `gs_dispatch`, `wasabi`, `qbcore`, `qbx`, `esx`, `custom`, `default` |
-| `gang` | `auto`, `qbcore`, `qbx`, `wasabi`, `ak47`, `esx`, `custom`, `default` |
+| `fuel` | `auto`, `ox_fuel`, `cdn-fuel`, `ps-fuel`, `qs-fuel`, `qb-fuel`, `LegacyFuel`, `lc_fuel`, `ti_fuel`, `sna-fuel`, `other` |
+| `keys` | `auto`, `qs-keys`, `qbx_vehiclekeys`, `renewed-vehiclekeys`, `t1ger_vehiclekeys`, `esx_vehiclelock`, `wasabi`, `ak47`, `jaksam`, `default`, `other` |
+| `notification` | `auto`, `ox_lib`, `wasabi`, `drc`, `okokNotify`, `mNotify`, `qbcore`, `qbx`, `esx`, `other` |
+| `progress_bar` | `auto`, `ox_lib`, `progressbar`, `other` |
+| `banking` | `auto`, `renewed-banking`, `qb-banking`, `wasabi_banking`, `default`, `custom` |
+| `voice` | `auto`, `pma-voice`, `saltychat`, `mumble-voip`, `custom`, `none` |
+| `weather` | `auto`, `Renewed-Weathersync`, `cd_easytime`, `qbx_weathersync`, `qb-weathersync`, `weathersync`, `cs_weather`, `native`, `custom` |
 
 ---
 
-## AI Settings
+### AI & Voice
 
-```lua
-Config.AI = {
-    ['provider']    = "openrouter",
-    ['model']       = "meta-llama/llama-3.1-8b-instruct",
-    ['voice_model'] = "en-US-Standard-D",
-    ['use_cache']   = true,
-}
-```
-
-- **provider** — `openrouter` or `gemini`
-- **model** — any model slug supported by your provider
-- **voice_model** — Google TTS voice model (must match your locale)
-- **use_cache** — caches TTS responses to reduce repeated API calls
-
----
-
-## API Keys
-
-```lua
-Config.Keys = {
-    ['gemini']      = "",
-    ['openrouter']  = "",
-    ['google_tts']  = "",
-}
-```
-
-Only fill in keys for services you're using.
-
----
-
-## Logging
-
-```lua
-Config.Logs = {
-    enabled = true,
-    webhook = "",
-    name    = "PDD Bridge Logs",
-}
-```
-
-Paste a Discord webhook URL to enable bridge-level logging to your Discord server.
+- **Provider**: `openrouter`, `gemini` or `custom`
+- **Model**: any model slug your provider supports
+- **Voice model**: a Google TTS voice that matches your locale
+- **Cache replies**: caches TTS responses to cut repeat API calls

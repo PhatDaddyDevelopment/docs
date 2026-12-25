@@ -3,9 +3,13 @@ title: "Installation"
 description: "How to install pdd_bridge on your server."
 ---
 
-## Step 1 — Add the Resource
+## Before you start
 
-Drop the `pdd_bridge` folder into your `resources` directory. A dedicated subfolder is recommended to keep things organized:
+`pdd_bridge` needs [oxmysql](https://github.com/overextended/oxmysql) and [ox_lib](https://github.com/overextended/ox_lib), both started before it.
+
+## 1. Add the resource
+
+Drop the `pdd_bridge` folder into your `resources` directory. Keep the folder name exactly `pdd_bridge`.
 
 ```
 resources/
@@ -13,43 +17,46 @@ resources/
     └── pdd_bridge/
 ```
 
-## Step 2 — Configure
+## 2. Add yourself as an owner
 
-Open `config.lua` and fill in your values. At minimum:
+<Warning>
+  **Do not skip this.** The admin panel will not open, and nothing in it can be set, until your ID is in `Config.Admin.owners`.
+</Warning>
 
-```lua
-Config.ServerWebsite = "https://yourwebsite.com"
-Config.ServerName    = "YourServerName"
-```
-
-If using AI or TTS features, add your API keys:
+Open `config.lua` and add your ID:
 
 ```lua
-Config.Keys = {
-    ['openrouter'] = "YOUR_OPENROUTER_KEY",
-    ['google_tts'] = "YOUR_GOOGLE_TTS_KEY",
+Config.Admin = {
+    enabled = true,
+    owners  = {
+        "license:0000000000000000000000000000000000000000",
+    },
 }
 ```
 
-## Step 3 — Add to server.cfg
+See [Admin Panel](/pdd-bridge/admin-panel#who-can-open-it) for the accepted ID types.
 
-`pdd_bridge` **must start before all other PDD scripts.** No exceptions.
+## 3. Add to server.cfg
+
+`pdd_bridge` **must start before all other PDD scripts.**
 
 ```
+ensure oxmysql
+ensure ox_lib
 ensure pdd_bridge
 
 ensure pdd_advanced-loyalty
 ensure pdd_your_other_script
 ```
 
-## Step 4 — Start Your Server
+## 4. Start and set up
 
-On first start the bridge will auto-detect your framework, inventory, garage, and all other compatibility layers. Check your server console — if no errors appear, you're good.
+Start the server, join, and type `/bridgeadmin`. Framework, inventory, garage and the other compatibility layers are detected automatically. Keys, locale and everything else are set in the [panel](/pdd-bridge/admin-panel).
 
-<Check>
-  If you see `[PDD Bridge] Framework detected: qbcore` (or similar) in your console, the bridge is running correctly.
-</Check>
+<Note>
+  If the console shows `[pdd_bridge] Inventory not detected`, pick your inventory under **Settings > Compatibility**, or add your exports to `server/server_editable.lua` and `client/client_editable.lua`.
+</Note>
 
-<Warning>
-  If you update `pdd_bridge`, always restart the bridge resource first — then restart your consuming PDD scripts. Restarting only a consuming script will not apply bridge updates.
-</Warning>
+## Updating
+
+Replace the files listed in the update notes. Keep your own `config.lua`, `server_editable.lua` and `client_editable.lua`. Restart `pdd_bridge` first, then the PDD scripts that use it.

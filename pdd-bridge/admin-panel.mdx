@@ -1,0 +1,71 @@
+---
+title: "Admin Panel"
+description: "The owner-only in-game panel for pdd_bridge."
+---
+
+## Who can open it
+
+Only the people listed in `Config.Admin.owners` in `config.lua`. Server admins do not get access through ACE permissions or framework ranks. With an empty list, nobody can open the panel or change anything.
+
+```lua
+Config.Admin = {
+    enabled = true,
+    owners  = {
+        "license:0000000000000000000000000000000000000000",
+        "discord:000000000000000000",
+    },
+}
+```
+
+Accepted ID types:
+
+| Type | Example |
+|---|---|
+| Cfx license | `license:...` or `license2:...` |
+| Cfx.re account | `fivem:123456` |
+| Discord | `discord:000000000000000000` |
+| Steam | `steam:110000100000000` |
+
+You can copy your IDs from your player profile in txAdmin. Restart `pdd_bridge` after editing the list.
+
+## Opening it
+
+Type `/bridgeadmin` in game. You can rename the command under **Settings > General** (letters, numbers and underscores). The console prints the current command at startup.
+
+## What's inside
+
+<CardGroup cols={3}>
+  <Card title="Tester" icon="flask">
+    Run an export on a chosen player and reverse it where possible. Check which integrations your server has.
+  </Card>
+  <Card title="Logs" icon="list">
+    View bridge output in game.
+  </Card>
+  <Card title="Settings" icon="gear">
+    Everything that used to live in `config.lua`, apart from owners and logging.
+  </Card>
+</CardGroup>
+
+| Settings tab | Covers |
+|---|---|
+| General | Debug switches, server name and website, menu command, locale, interaction, prompt panel |
+| Compatibility | Framework, inventory, garage, phone and the other detection overrides. Applies after a resource restart |
+| AI & Voice | Provider, model, voice model, caching, API keys |
+| Media | FiveManage, upload provider, Cloudflare R2 and Amazon S3 details |
+| Vehicles & Bank | Banking, call channels, vehicle studio, watched items |
+| Danger Zone | Resets |
+
+## Panel and config.lua
+
+A value saved in the panel **always wins** over the same value in `config.lua`. Older `config.lua` values are still used for anything you have not saved in the panel.
+
+API key fields are write-only: you can set a key, but it is never sent back to the screen. R2 and S3 secrets stay in `server.cfg`.
+
+## Danger Zone
+
+| Option | What it does |
+|---|---|
+| Reset settings | Returns settings to defaults and keeps your keys and IDs |
+| Reset everything | Also clears keys and IDs saved in the panel. You type `RESET` to confirm |
+
+Neither option edits `config.lua` or your owner list. Keys still written in `config.lua` or `server.cfg` stay there until you remove them yourself.

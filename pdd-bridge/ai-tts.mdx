@@ -10,32 +10,13 @@ OpenRouter gives you access to hundreds of AI models — Llama, Claude, GPT, and
 ### Setup
 
 1. Create an account at [openrouter.ai](https://openrouter.ai/) and generate an API key under **Profile → Keys**
-2. Paste the key into `config.lua`:
+2. In `/bridgeadmin`, open **Settings > AI & Voice** and paste it into **OpenRouter**.
+3. On the same tab, set **Provider** to `openrouter` and **Model** to the model you want, for example `meta-llama/llama-3.1-8b-instruct`.
 
-```lua
-Config.Keys = {
-    ['openrouter'] = "YOUR_KEY_HERE",
-}
-```
-
-3. Set your provider and model:
-
-```lua
-Config.AI = {
-    ['provider'] = "openrouter",
-    ['model']    = "meta-llama/llama-3.1-8b-instruct",
-}
-```
-
-4. Fill in your server identity — OpenRouter uses this to identify your requests:
-
-```lua
-Config.ServerWebsite = "https://yourwebsite.com"
-Config.ServerName    = "YourServerName"
-```
+4. Under **Settings > General**, fill in your server name and website. OpenRouter uses them to identify your requests.
 
 <Warning>
-  Leaving `ServerWebsite` and `ServerName` blank risks rate limiting or blocks from OpenRouter.
+  Leaving server name and website blank risks rate limiting or blocks from OpenRouter.
 </Warning>
 
 ---
@@ -48,22 +29,8 @@ Google's free tier covers roughly 1–4 million characters per month depending o
 
 1. Go to [console.cloud.google.com](https://console.cloud.google.com/), create a new project, and enable the **Cloud Text-to-Speech API**
 2. Under **APIs & Services → Credentials**, create an API key and copy it
-3. Paste the key into `config.lua`:
-
-```lua
-Config.Keys = {
-    ['google_tts'] = "YOUR_KEY_HERE",
-}
-```
-
-4. Set your voice model to match your locale:
-
-```lua
-Config.AI = {
-    ['voice_model'] = "en-US-Standard-D",
-    ['use_cache']   = true,
-}
-```
+3. In `/bridgeadmin`, open **Settings > AI & Voice** and paste it into **Google TTS**.
+4. Set **Voice model** to match your locale, for example `en-US-Standard-D`.
 
 <Note>
   Google requires a billing account to enable APIs, but the free tier is generous enough that most servers never see a charge.
@@ -87,5 +54,5 @@ Config.AI = {
 | Arabic (`ar`) | `ar-XA-Standard-A`, `ar-XA-Standard-B` | `ar-XA-Wavenet-A`, `ar-XA-Wavenet-B` |
 
 <Warning>
-  The voice model **must match your locale**. If `Config.Locale = 'zh'` but your voice model is `en-US-Standard-D`, the Google API will return silence.
+  The voice model **must match your locale**. If your locale is `zh` but your voice model is `en-US-Standard-D`, the Google API will return silence.
 </Warning>
