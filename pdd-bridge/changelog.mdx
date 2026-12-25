@@ -9,9 +9,10 @@ Each version says whether it was tested on a live server. Update one version at 
 
 <Warning>Not released yet. Not tested in game.</Warning>
 
-- New owner-only [admin panel](/pdd-bridge/admin-panel) (`/bridgeadmin`): export tester, integration check, live log, settings and resets
+- New owner-only [admin panel](/pdd-bridge/admin-panel) (`/bridgeadmin`): Diagnostics (export tester and integration check), live log, settings and resets
 - Add `Config.Admin` to your `config.lua`. Nobody can open the panel until an owner is listed
 - Settings apply without a restart, except Compatibility
+- `pdd_inventory` is detected by its own name, ahead of the ox_inventory and qb-inventory layers it ships, and can be picked in Settings > Compatibility
 - One console warning when no inventory is detected (not on ESX)
 - No exports added, removed or changed
 
