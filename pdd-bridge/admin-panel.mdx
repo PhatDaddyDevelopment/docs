@@ -19,12 +19,12 @@ Config.Admin = {
 
 Accepted ID types:
 
-| Type | Example |
+| <span style={{ whiteSpace: 'nowrap' }}>Type</span> | Example |
 |---|---|
-| Cfx license | `license:...` or `license2:...` |
-| Cfx.re account | `fivem:123456` |
-| Discord | `discord:000000000000000000` |
-| Steam | `steam:110000100000000` |
+| <span style={{ whiteSpace: 'nowrap' }}>Cfx license</span> | <span style={{ whiteSpace: 'nowrap' }}>`license:...`</span> or <span style={{ whiteSpace: 'nowrap' }}>`license2:...`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Cfx.re account</span> | <span style={{ whiteSpace: 'nowrap' }}>`fivem:123456`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Discord</span> | <span style={{ whiteSpace: 'nowrap' }}>`discord:000000000000000000`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Steam</span> | <span style={{ whiteSpace: 'nowrap' }}>`steam:110000100000000`</span> |
 
 You can copy your IDs from your player profile in txAdmin. One ID per person is enough. Restart the server after editing the list.
 
@@ -50,14 +50,14 @@ Type `/bridgeadmin` in game. You can rename the command under **Settings > Gener
   </Card>
 </CardGroup>
 
-| Settings tab | Covers |
+| <span style={{ whiteSpace: 'nowrap' }}>Settings tab</span> | Covers |
 |---|---|
-| General | Debug switches, server name and website, menu command, locale, interaction, prompt panel |
-| Compatibility | Framework, inventory, garage, phone and the other detection overrides. Applies after the next server restart |
-| AI & Voice | Provider, model, voice model, caching, API keys |
-| Media | FiveManage, upload provider, Cloudflare R2 and Amazon S3 details |
-| Vehicles & Bank | Banking, call channels, vehicle studio, watched items |
-| Danger Zone | Resets |
+| <span style={{ whiteSpace: 'nowrap' }}>General</span> | Debug switches, server name and website, menu command, locale, interaction, prompt panel |
+| <span style={{ whiteSpace: 'nowrap' }}>Compatibility</span> | Framework, inventory, garage, phone and the other detection overrides. Applies after the next server restart |
+| <span style={{ whiteSpace: 'nowrap' }}>AI & Voice</span> | Provider, model, voice model, caching, API keys |
+| <span style={{ whiteSpace: 'nowrap' }}>Media</span> | FiveManage, upload provider, Cloudflare R2 and Amazon S3 details |
+| <span style={{ whiteSpace: 'nowrap' }}>Vehicles & Bank</span> | Banking, call channels, vehicle studio, watched items |
+| <span style={{ whiteSpace: 'nowrap' }}>Danger Zone</span> | Resets |
 
 ## Testing exports
 
@@ -77,9 +77,9 @@ API key fields are write-only: you can set a key, but it is never sent back to t
 
 ## Danger Zone
 
-| Option | What it does |
+| <span style={{ whiteSpace: 'nowrap' }}>Option</span> | What it does |
 |---|---|
-| Reset settings | Returns settings to defaults. Keeps API keys, FiveManage, R2 and S3 details, server name and website |
-| Reset everything | Also clears keys and IDs saved in the panel. You type `RESET` to confirm |
+| <span style={{ whiteSpace: 'nowrap' }}>Reset settings</span> | Returns settings to defaults. Keeps API keys, FiveManage, R2 and S3 details, server name and website |
+| <span style={{ whiteSpace: 'nowrap' }}>Reset everything</span> | Also clears keys and IDs saved in the panel. You type <span style={{ whiteSpace: 'nowrap' }}>`RESET`</span> to confirm |
 
 Neither option edits `config.lua`, `server.cfg` or your owner list, so keys written there stay until you remove them yourself. After a reset, old `config.lua` values for the reset settings are no longer used.

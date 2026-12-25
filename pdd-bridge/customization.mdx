@@ -12,10 +12,10 @@ description: "Using client_editable.lua and server_editable.lua to override brid
 
 These are your override layer. The bridge calls your function before its own logic.
 
-| Your function returns | Result |
+| <span style={{ whiteSpace: 'nowrap' }}>Your function returns</span> | Result |
 |---|---|
-| `nil` | Bridge handles it |
-| Any other value, including `false` | Your override is used |
+| <span style={{ whiteSpace: 'nowrap' }}>`nil`</span> | Bridge handles it |
+| Any other value, <span style={{ whiteSpace: 'nowrap' }}>including</span> <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Your override is used |
 
 <Warning>
   If your override performs an action, end it with `return true`. A function that does the work and returns nothing lets the bridge run its default too, so the action happens twice.
