@@ -10,14 +10,24 @@ description: "Using client_editable.lua and server_editable.lua to override brid
 - `client/client_editable.lua`
 - `server/server_editable.lua`
 
-These are your override layer. Every function in these files is called **first**, before the bridge attempts its own auto-detection logic.
+These are your override layer. The bridge calls your function before its own logic.
 
-| Return value | Result |
+| <span style={{ whiteSpace: 'nowrap' }}>Your function returns</span> | Result |
 |---|---|
-| `nil` / `false` / `{}` | Bridge handles it automatically |
-| Any real value | Your override is used, bridge logic is skipped |
+| <span style={{ whiteSpace: 'nowrap' }}>`nil`</span> | Bridge handles it |
+| Any other value, <span style={{ whiteSpace: 'nowrap' }}>including</span> <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Your override is used |
 
-You only need to fill in the functions relevant to your server's scripts. Leave everything else returning `nil`.
+<Warning>
+  If your override performs an action, end it with `return true`. A function that does the work and returns nothing lets the bridge run its default too, so the action happens twice.
+</Warning>
+
+<Note>
+  Some client overrides only run when that category is set to `custom` under **Settings > Compatibility**: notifications, inventory checks, vehicle keys, fuel and repair, medical, police, gang, clothing, interactions and minigames. If an override is ignored, check that setting first. Server overrides always run.
+</Note>
+
+<Info>
+  Client files cannot read `config.lua`, apart from `Config.Debug`, `Compatibility`, `PromptPanel`, `IfTextUI`, `Interaction` and `Locale`.
+</Info>
 
 <Info>
   Both files are listed in `escrow_ignore` — they will never be escrowed and are always fully editable.
@@ -90,15 +100,23 @@ The server editable file follows the same pattern — return `nil` to fall back 
 
 Common overrides include custom money handling, custom job systems, or any resource not natively supported by the bridge.
 
+```lua
+function CustomServer.SetPlayerGang(source, gang, grade)
+    MyGangSystem.Set(source, gang, grade)
+    return true   -- claims the call
+end
+```
+
+### Dirty money
+
+`black_money` and `dirty_money` resolve in this order: your `CustomServer` money hooks, a dirty money account on the player, then the `black_money` item. With none of those, the balance is 0 and nothing is taken. It never uses `crypto`, and `markedbills` is not counted.
+
 ---
 
 ## Minigame Configuration
 
 Minigames are **not configured in the bridge** — they're configured per-script. When a PDD script calls the bridge for a minigame, that script's own config determines which minigame to use.
 
-Supported minigames:
-- `ox_lib` — Skill Check
-- `ps-ui` — Circle
-- `qb-lock`
-- `boii_minigames`
-- Custom — implement `CustomClient.Minigame` in `client_editable.lua`
+Automatic order: `ps-ui` (Circle), `ox_lib` (Skill Check), `qb-lock`, `boii_minigames`. To use your own, set up `CustomClient.Minigame` and return `true` or `false`.
+
+With `boii_minigames`, a script can pick the game as the third value: `skill_circle`, `skill_bar`, `safe_crack`, `wire_cut`, `pincode`, `chip_hack`, `button_mash`, `key_drop`, `hangman` or `anagram`.

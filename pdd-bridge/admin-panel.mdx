@@ -1,0 +1,89 @@
+---
+title: "Admin Panel"
+description: "The owner-only in-game panel for pdd_bridge."
+---
+
+## Who can open it
+
+Only the people listed in `Config.Admin.owners` in `config.lua`. Server admins do not get access through ACE permissions or framework ranks. With an empty list, nobody can open the panel or change anything.
+
+```lua
+Config.Admin = {
+    enabled = true,
+    owners  = {
+        "license:0000000000000000000000000000000000000000",
+        "discord:000000000000000000",
+    },
+}
+```
+
+Accepted ID types:
+
+| <span style={{ whiteSpace: 'nowrap' }}>Type</span> | Example |
+|---|---|
+| <span style={{ whiteSpace: 'nowrap' }}>Cfx license</span> | <span style={{ whiteSpace: 'nowrap' }}>`license:...`</span> or <span style={{ whiteSpace: 'nowrap' }}>`license2:...`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Cfx.re account</span> | <span style={{ whiteSpace: 'nowrap' }}>`fivem:123456`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Discord</span> | <span style={{ whiteSpace: 'nowrap' }}>`discord:000000000000000000`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Steam</span> | <span style={{ whiteSpace: 'nowrap' }}>`steam:110000100000000`</span> |
+
+You can copy your IDs from your player profile in txAdmin. One ID per person is enough. Restart the server after editing the list.
+
+<Warning>
+  Owners can run every bridge function on any player and change every setting. List only people you trust with the whole server.
+</Warning>
+
+## Opening it
+
+Type `/bridgeadmin` in game. You can rename the command under **Settings > General** (up to 32 letters, numbers and underscores). The console prints the current command at startup.
+
+## What's inside
+
+Every page below the home screen has a **Back** button at the top, as well as the bottom bar.
+
+<CardGroup cols={3}>
+  <Card title="Diagnostics" icon="flask">
+    Run an export on a chosen player and see Success, Failed or Unclear. Check which supported resources your server has.
+  </Card>
+  <Card title="Logs" icon="list">
+    The newest 300 bridge lines since start: server, plus your own game. Saved keys are hidden.
+  </Card>
+  <Card title="Settings" icon="gear">
+    Everything that used to live in `config.lua`, apart from owners and logging.
+  </Card>
+</CardGroup>
+
+| <span style={{ whiteSpace: 'nowrap' }}>Settings tab</span> | Covers |
+|---|---|
+| <span style={{ whiteSpace: 'nowrap' }}>General</span> | Debug switches, server name and website, menu command, locale, interaction, prompt panel |
+| <span style={{ whiteSpace: 'nowrap' }}>Compatibility</span> | Framework, inventory, garage, phone and the other detection overrides. Applies after the next server restart |
+| <span style={{ whiteSpace: 'nowrap' }}>AI & Voice</span> | Provider, model, voice model, caching, API keys |
+| <span style={{ whiteSpace: 'nowrap' }}>Media</span> | FiveManage, upload provider, Cloudflare R2 and Amazon S3 details |
+| <span style={{ whiteSpace: 'nowrap' }}>Vehicles & Bank</span> | Banking, call channels, vehicle studio, watched items |
+| <span style={{ whiteSpace: 'nowrap' }}>Danger Zone</span> | Resets |
+
+## Testing exports
+
+Open **Diagnostics** from the panel home screen.
+
+Tests are real. Reversible ones offer **Reverse**; the rest ask before they run.
+
+Under **Integrations**, "Not found" is not proof that an export does not exist, and a match does not connect the resource. That takes `custom` plus the [editable files](/pdd-bridge/customization).
+
+## Panel and config.lua
+
+Everything except Compatibility applies right away. A value saved in the panel **always wins** over the same value in `config.lua`. Older `config.lua` values are still used for anything you have not saved in the panel.
+
+API key fields are write-only: you can set a key, but it is never sent back to the screen. R2 and S3 secrets stay in `server.cfg`.
+
+<Warning>
+  Panel values are saved on the server under the resource name. Renaming the `pdd_bridge` folder, or moving to a new server without its database, loses them.
+</Warning>
+
+## Danger Zone
+
+| <span style={{ whiteSpace: 'nowrap' }}>Option</span> | What it does |
+|---|---|
+| <span style={{ whiteSpace: 'nowrap' }}>Reset settings</span> | Returns settings to defaults. Keeps API keys, FiveManage, R2 and S3 details, server name and website |
+| <span style={{ whiteSpace: 'nowrap' }}>Reset everything</span> | Also clears keys and IDs saved in the panel. You type <span style={{ whiteSpace: 'nowrap' }}>`RESET`</span> to confirm |
+
+Neither option edits `config.lua`, `server.cfg` or your owner list, so keys written there stay until you remove them yourself. After a reset, old `config.lua` values for the reset settings are no longer used.

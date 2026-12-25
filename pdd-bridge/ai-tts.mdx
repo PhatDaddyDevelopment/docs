@@ -10,33 +10,26 @@ OpenRouter gives you access to hundreds of AI models — Llama, Claude, GPT, and
 ### Setup
 
 1. Create an account at [openrouter.ai](https://openrouter.ai/) and generate an API key under **Profile → Keys**
-2. Paste the key into `config.lua`:
+2. In `/bridgeadmin`, open **Settings > AI & Voice** and paste it into **OpenRouter**.
+3. On the same tab, set **Provider** to `openrouter` and **Model** to the model you want, for example `meta-llama/llama-3.1-8b-instruct`.
 
-```lua
-Config.Keys = {
-    ['openrouter'] = "YOUR_KEY_HERE",
-}
-```
-
-3. Set your provider and model:
-
-```lua
-Config.AI = {
-    ['provider'] = "openrouter",
-    ['model']    = "meta-llama/llama-3.1-8b-instruct",
-}
-```
-
-4. Fill in your server identity — OpenRouter uses this to identify your requests:
-
-```lua
-Config.ServerWebsite = "https://yourwebsite.com"
-Config.ServerName    = "YourServerName"
-```
+4. Under **Settings > General**, fill in your server name and website. OpenRouter uses them to identify your requests.
 
 <Warning>
-  Leaving `ServerWebsite` and `ServerName` blank risks rate limiting or blocks from OpenRouter.
+  Leaving server name and website blank risks rate limiting or blocks from OpenRouter.
 </Warning>
+
+---
+
+## Google Gemini (AI)
+
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/).
+2. In `/bridgeadmin`, open **Settings > AI & Voice** and paste it into **Gemini**.
+3. Set **Provider** to `gemini` and **Model** to a Gemini model name.
+
+## Your own AI provider
+
+Set **Provider** to `custom` and add `CustomServer.GetAI` in `server_editable.lua`. It must return `true` to claim the request.
 
 ---
 
@@ -48,22 +41,8 @@ Google's free tier covers roughly 1–4 million characters per month depending o
 
 1. Go to [console.cloud.google.com](https://console.cloud.google.com/), create a new project, and enable the **Cloud Text-to-Speech API**
 2. Under **APIs & Services → Credentials**, create an API key and copy it
-3. Paste the key into `config.lua`:
-
-```lua
-Config.Keys = {
-    ['google_tts'] = "YOUR_KEY_HERE",
-}
-```
-
-4. Set your voice model to match your locale:
-
-```lua
-Config.AI = {
-    ['voice_model'] = "en-US-Standard-D",
-    ['use_cache']   = true,
-}
-```
+3. In `/bridgeadmin`, open **Settings > AI & Voice** and paste it into **Google TTS**.
+4. Set **Voice model** to match your locale, for example `en-US-Standard-D`.
 
 <Note>
   Google requires a billing account to enable APIs, but the free tier is generous enough that most servers never see a charge.
@@ -71,21 +50,27 @@ Config.AI = {
 
 ---
 
+## Speech-to-Text
+
+The `GetSTT` export uses the same Google TTS key. Enable the **Cloud Speech-to-Text API** in the same Google project, and allow that API on the key if you restrict it.
+
+---
+
 ## Voice Model Reference
 
-| Language | Standard Voices | Neural/Studio Voices |
+| <span style={{ display: 'inline-block', minWidth: '11rem' }}>Language</span> | <span style={{ display: 'inline-block', minWidth: '11rem' }}>Standard Voices</span> | <span style={{ display: 'inline-block', minWidth: '11rem' }}>Neural/Studio Voices</span> |
 |---|---|---|
-| English (`en`) | `en-US-Standard-D`, `en-US-Standard-F` | `en-US-Neural2-D`, `en-US-Studio-O` |
-| Spanish (`es`) | `es-ES-Standard-A`, `es-US-Standard-B` | `es-ES-Neural2-A`, `es-US-Neural2-B` |
-| French (`fr`) | `fr-FR-Standard-A`, `fr-CA-Standard-B` | `fr-FR-Neural2-A`, `fr-CA-Neural2-B` |
-| German (`de`) | `de-DE-Standard-B`, `de-DE-Standard-D` | `de-DE-Neural2-B`, `de-DE-Neural2-D` |
-| Italian (`it`) | `it-IT-Standard-A`, `it-IT-Standard-C` | `it-IT-Neural2-A`, `it-IT-Neural2-C` |
-| Portuguese (`pt`) | `pt-BR-Standard-A`, `pt-PT-Standard-B` | `pt-BR-Neural2-A`, `pt-PT-Neural2-B` |
-| Russian (`ru`) | `ru-RU-Standard-A`, `ru-RU-Standard-D` | `ru-RU-Wavenet-A`, `ru-RU-Wavenet-D` |
-| Chinese (`zh`) | `cmn-CN-Standard-A`, `cmn-CN-Standard-C` | `cmn-CN-Wavenet-A`, `cmn-CN-Wavenet-C` |
-| Japanese (`ja`) | `ja-JP-Standard-B`, `ja-JP-Standard-C` | `ja-JP-Neural2-B`, `ja-JP-Neural2-C` |
-| Arabic (`ar`) | `ar-XA-Standard-A`, `ar-XA-Standard-B` | `ar-XA-Wavenet-A`, `ar-XA-Wavenet-B` |
+| <span style={{ whiteSpace: 'nowrap' }}>English (`en`)</span> | <span style={{ whiteSpace: 'nowrap' }}>`en-US-Standard-D`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`en-US-Standard-F`</span> | <span style={{ whiteSpace: 'nowrap' }}>`en-US-Neural2-D`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`en-US-Studio-O`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Spanish (`es`)</span> | <span style={{ whiteSpace: 'nowrap' }}>`es-ES-Standard-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`es-US-Standard-B`</span> | <span style={{ whiteSpace: 'nowrap' }}>`es-ES-Neural2-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`es-US-Neural2-B`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>French (`fr`)</span> | <span style={{ whiteSpace: 'nowrap' }}>`fr-FR-Standard-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`fr-CA-Standard-B`</span> | <span style={{ whiteSpace: 'nowrap' }}>`fr-FR-Neural2-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`fr-CA-Neural2-B`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>German (`de`)</span> | <span style={{ whiteSpace: 'nowrap' }}>`de-DE-Standard-B`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`de-DE-Standard-D`</span> | <span style={{ whiteSpace: 'nowrap' }}>`de-DE-Neural2-B`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`de-DE-Neural2-D`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Italian (`it`)</span> | <span style={{ whiteSpace: 'nowrap' }}>`it-IT-Standard-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`it-IT-Standard-C`</span> | <span style={{ whiteSpace: 'nowrap' }}>`it-IT-Neural2-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`it-IT-Neural2-C`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Portuguese (`pt`)</span> | <span style={{ whiteSpace: 'nowrap' }}>`pt-BR-Standard-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`pt-PT-Standard-B`</span> | <span style={{ whiteSpace: 'nowrap' }}>`pt-BR-Neural2-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`pt-PT-Neural2-B`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Russian (`ru`)</span> | <span style={{ whiteSpace: 'nowrap' }}>`ru-RU-Standard-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`ru-RU-Standard-D`</span> | <span style={{ whiteSpace: 'nowrap' }}>`ru-RU-Wavenet-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`ru-RU-Wavenet-D`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Chinese (`zh`)</span> | <span style={{ whiteSpace: 'nowrap' }}>`cmn-CN-Standard-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`cmn-CN-Standard-C`</span> | <span style={{ whiteSpace: 'nowrap' }}>`cmn-CN-Wavenet-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`cmn-CN-Wavenet-C`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Japanese (`ja`)</span> | <span style={{ whiteSpace: 'nowrap' }}>`ja-JP-Standard-B`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`ja-JP-Standard-C`</span> | <span style={{ whiteSpace: 'nowrap' }}>`ja-JP-Neural2-B`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`ja-JP-Neural2-C`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>Arabic (`ar`)</span> | <span style={{ whiteSpace: 'nowrap' }}>`ar-XA-Standard-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`ar-XA-Standard-B`</span> | <span style={{ whiteSpace: 'nowrap' }}>`ar-XA-Wavenet-A`</span><br /><span style={{ whiteSpace: 'nowrap' }}>`ar-XA-Wavenet-B`</span> |
 
 <Warning>
-  The voice model **must match your locale**. If `Config.Locale = 'zh'` but your voice model is `en-US-Standard-D`, the Google API will return silence.
+  The voice model **must match your locale**. If your locale is `zh` but your voice model is `en-US-Standard-D`, the Google API will return silence.
 </Warning>
