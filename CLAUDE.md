@@ -19,7 +19,9 @@ These apply to every script's docs, whichever project writes them. The pages are
 - Before writing a page, read a current page of the same type and match its layout, components and tone.
 - What the live pages use today: `title` and `description` front matter, a version line under the heading on overview pages, `CardGroup` feature cards, dependency tables, `Step N` install headings, and `Check`, `Note`, `Info`, `Warning` and `Accordion` components.
 - Put a new script in its own folder and add it to `docs.json` under the `Scripts` group. PDD Bridge stays first. Never add a `mint.json`.
-- Add every new page to the navigation in `docs.json`, in reading order, so Previous/Next includes it.
+- List every new page in the `docs.json` navigation, in reading order. Unlisted pages get no Previous/Next.
+- Never add custom Previous/Next links. Mintlify already adds them across all scripts.
+- In tables, names and code values must never break mid-word. Wrap them in `<span style={{ whiteSpace: 'nowrap' }}>`.
 
 ### Every script's section includes
 
