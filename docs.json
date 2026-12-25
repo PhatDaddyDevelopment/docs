@@ -48,6 +48,7 @@
                   "pdd-bridge/customization",
                   "pdd-bridge/ai-tts",
                   "pdd-bridge/exports",
+                  "pdd-bridge/all-exports",
                   "pdd-bridge/changelog"
                 ]
               },
