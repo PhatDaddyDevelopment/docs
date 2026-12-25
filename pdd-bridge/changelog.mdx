@@ -1,0 +1,90 @@
+---
+title: "Changelog"
+description: "pdd_bridge version history, newest first."
+---
+
+Each version says whether it was tested on a live server. Update one version at a time, or replace every file listed since yours. Keep your own `config.lua` and editable files.
+
+## 1.18.0
+
+<Warning>Not released yet. Not tested in game.</Warning>
+
+- New owner-only [admin panel](/pdd-bridge/admin-panel) (`/bridgeadmin`): export tester, integration check, live log, settings and resets
+- Add `Config.Admin` to your `config.lua`. Nobody can open the panel until an owner is listed
+- Settings apply without a restart, except Compatibility
+- One console warning when no inventory is detected (not on ESX)
+- No exports added, removed or changed
+
+## 1.17.4
+
+<Note>Not tested in game.</Note>
+
+- **Security:** `config.lua` was being downloaded by every player, including keys and webhooks. It now loads on the server only. **Change any key or webhook that was in it**
+- Client scripts can no longer include `@pdd_bridge/config.lua`
+- `CustomServer.GetPlayer` now runs on every framework
+- Fixed the export list: removed one that never existed and added six that were missing
+
+## 1.17.3
+
+Tested in game: log requests reach FiveManage. A stored log has not been confirmed yet.
+
+- FiveManage logs use the current `/api/v3/logs` route, and failures print the reason
+
+## 1.17.0 to 1.17.2
+
+Tested in game. Three of the ten named minigames were played.
+
+- `Minigame` can pick a `boii_minigames` game by name
+- Fixed failed `boii_minigames` results counting as wins
+- Fixed `ClearInteract` leaving target zones behind, and with ox_target it no longer wipes other scripts' options
+- **Dirty money** on QBCore and QBX no longer charges the `crypto` account. If your server really keeps dirty money in `crypto`, add `CustomServer` money hooks
+
+## 1.16.2
+
+<Note>Test status not recorded.</Note>
+
+- New `GetItemImages` export
+
+## 1.15.3
+
+<Note>Not tested in game.</Note>
+
+- New `GetCharacterPhoneNumber` and `EnsureItem` (qb-core only)
+
+## 1.15.0 to 1.15.2
+
+<Note>The medical exports have not all been verified in game.</Note>
+
+- Down timer and base medical effect exports (qbx_medical)
+- Server `HealPlayer`, `SendDispatchAlert`, `GetItemSlots`, `SetItemMetadata`
+- Fixed `HealPlayer` doing nothing on qbx_medical
+
+## 1.14.x
+
+<Note>Two-way voice calls, mumble-voip and saltychat are not verified.</Note>
+
+- Version and capability exports
+- Phone, banking, society, voice, weather and time exports, and an item changed event
+- `GetClientGameTime` returns the date. Month is 0 to 11
+- Fixed job and gang funds ignoring your banking script. A custom hook now has to return `true`
+- Fixed `RegisterUsableItem` doing nothing for other resources
+
+## 1.12.8 to 1.13.2
+
+- New two-column prompt panel, with `ShowPrompt`, `HidePrompt` and `IsPromptPanelEnabled`
+
+## 1.12.0 to 1.12.7
+
+<Note>Parts of this range were not tested in game.</Note>
+
+- `InteractModel` and `ClearInteractModel` for world objects
+- Spawn-in event and `HasSpawnedIn`
+- Fixes for model prompts and a QBox usable item error
+
+## 1.7.0 to 1.11.3
+
+- Vehicle images from jg-vehiclestudio
+- lb-phone, roadphone and npwd mail and text support
+- Marker interaction mode and per-option conditions
+- Clothing and photo exports
+- qb-core 1.3 and ESX 1.16 support
