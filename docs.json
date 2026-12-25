@@ -50,6 +50,13 @@
                 ]
               },
               {
+                "group": "PDD Inventory",
+                "expanded": false,
+                "pages": [
+                  "pdd-inventory/installation"
+                ]
+              },
+              {
                 "group": "PDD Advanced AIServices",
                 "expanded": false,
                 "pages": [
