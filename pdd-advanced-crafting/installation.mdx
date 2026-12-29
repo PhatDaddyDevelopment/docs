@@ -3,9 +3,9 @@ title: "Installation"
 description: "How to install PDD Advanced Crafting."
 ---
 
-## Step 1 — Add the Resource
+## Step 1: Add the resource
 
-Drop `pdd_advanced-crafting` into your resources directory:
+Drop `pdd_advanced-crafting` into your resources folder:
 
 ```
 resources/
@@ -14,52 +14,64 @@ resources/
     └── pdd_advanced-crafting/
 ```
 
-## Step 2 — Configure config.lua
+It needs `pdd_bridge` 1.17.4 or newer.
 
-Open `config.lua` and fill in the essentials:
-
-```lua
-Config.Admins = {
-    "license:YOUR_LICENSE_HASH_HERE",
-}
-
-Config.UI = {
-    Logo          = 'img/server_logo.png',
-    ServerName    = 'Your Server Name',
-    Description   = 'Underground Manufacturing',
-    DiscordLink   = 'discord.gg/yourlink',
-    InventoryPath = 'nui://qb-inventory/html/images/',
-}
-```
-
-Drop your server logo into `html/img/` and update `Config.UI.Logo` with the filename.
-
-## Step 3 — Configure pdd_bridge
-
-`pdd_bridge` must have the following compatibility layers configured for crafting to function:
-
-- `inventory`
-- `interaction`
-- `progress_bar`
-- `money`
-- `phone`
-- `dispatch`
-
-## Step 4 — Add to server.cfg
+## Step 2: Add to server.cfg
 
 ```
 ensure pdd_bridge
 ensure pdd_advanced-crafting
 ```
 
-## Step 5 — Start Your Server
+## Step 3: Start your server and claim ownership
 
-No SQL import required. All data is stored in the `data/` JSON files. On first start, the script loads defaults from the included JSON files.
+No SQL import is required. Start the server, join, and open the admin tablet with `/craftadmin`.
+
+<Warning>
+  **Claim ownership first.** The first qualified person to open the admin tablet becomes the permanent owner. Do this before your staff join. Ownership cannot be handed over.
+</Warning>
+
+You qualify with the `command` ace (normally given to `group.admin`), the `pdd_advanced-crafting.owner` ace, or after being added from the server console with `craftowner add <server id>`.
+
+If the wrong person claimed it, run `craftowner reset` in the server console, then open the tablet yourself.
+
+<Warning>
+  Anyone with access to your server console, including the txAdmin Live Console, can reset the owner. Only give that access to an owner or developer you trust.
+</Warning>
+
+<Check>
+  Open the **Admins** page in the tablet. The top row reads **Server owner**, marked **You**.
+</Check>
+
+## Step 4: Add your staff
+
+On the **Admins** page, pick a player and choose a permission type.
+
+| Role | Starts with | Can manage |
+|---|---|---|
+| Owner | Everything | Co-owners and admins |
+| Co-owner | Everything. The owner can switch off single permissions | Admins only |
+| Admin | Menu access only | Nobody |
+
+Every owner, co-owner and admin can open any crafting bench at any time.
+
+## Server console commands
+
+These work from the server console only, not from chat or F8.
+
+| Command | What it does |
+|---|---|
+| <span style={{ whiteSpace: 'nowrap' }}>`craftowner who`</span> | Shows the current owner, with the ID masked |
+| <span style={{ whiteSpace: 'nowrap' }}>`craftowner reset`</span> | Clears the owner. Co-owners and admins stay |
+| <span style={{ whiteSpace: 'nowrap' }}>`craftowner check <id>`</span> | Shows a player's role and whether they can claim |
+| <span style={{ whiteSpace: 'nowrap' }}>`craftowner add <id>`</span> | Lets that player claim an unowned script |
+| <span style={{ whiteSpace: 'nowrap' }}>`craftowner list`</span> | Lists players added with `add` |
+| <span style={{ whiteSpace: 'nowrap' }}>`craftowner remove <number>`</span> | Removes an entry from that list |
+
+## Updating
+
+Replace the script files and keep your `data/` folder. It holds your owner, admins, recipes and benches.
 
 <Note>
   Using ox_inventory? Its built-in crafting benches don't conflict with this script. If you want this to be your only crafting system, empty the table in `ox_inventory/data/crafting.lua`.
 </Note>
-
-<Check>
-  Open `/craftadmin` in-game to verify the admin panel loads and your license has access.
-</Check>
