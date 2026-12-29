@@ -1,0 +1,68 @@
+---
+title: "Commands and Permissions"
+description: "Commands, exports, roles and permissions in PDD Advanced Admin."
+---
+
+## Player and Staff Commands
+
+| Command | Description |
+|---|---|
+| <span style={{ whiteSpace: 'nowrap' }}>`/staff admin`</span> | Opens the staff panel |
+| <span style={{ whiteSpace: 'nowrap' }}>`/staff`</span> | Also opens the staff panel for now |
+
+The owner can rename <span style={{ whiteSpace: 'nowrap' }}>`staff`</span> in Settings. The word <span style={{ whiteSpace: 'nowrap' }}>`admin`</span> stays the same.
+
+You can also bind a key in FiveM under Settings, Key Bindings, FiveM: **Open the staff panel**.
+
+## Server Console Commands
+
+These do nothing from chat or F8. "Server console" includes txAdmin live console access and any server resource that runs commands, so keep both to people you trust.
+
+| Command | What it does |
+|---|---|
+| <span style={{ whiteSpace: 'nowrap' }}>`advadminowner who`</span> | Shows the owner |
+| <span style={{ whiteSpace: 'nowrap' }}>`advadminowner reset`</span> | Clears the owner. Co-owners and admins stay, so remove anyone you do not know |
+| <span style={{ whiteSpace: 'nowrap' }}>`advadminowner add <server id>`</span> | Lets that player claim |
+| <span style={{ whiteSpace: 'nowrap' }}>`advadminowner list`</span> | Shows the players added that way |
+| <span style={{ whiteSpace: 'nowrap' }}>`advadminowner remove <number>`</span> | Removes one of them |
+| <span style={{ whiteSpace: 'nowrap' }}>`advadminowner check <server id>`</span> | Shows a player's role and whether they can claim |
+
+## Exports
+
+PDD Advanced Admin does not provide exports for other resources.
+
+## Roles
+
+| Role | Who manages it | What it can do |
+|---|---|---|
+| Owner | Claimed once | Everything, including roles and settings |
+| Co-owner | The owner | Manages admins. The owner can switch permissions off for each co-owner |
+| Helper, Moderator, Admin, Senior | The owner can edit them | The permissions ticked on the role |
+
+To give someone access, open them on the **Players** page and press **Staff access**.
+
+- Only the owner can make or change a co-owner, and co-owners cannot act on each other.
+- Nobody can switch on a permission that they do not have.
+- Each person can have permissions switched on or off on top of their role.
+
+## Permissions
+
+| Group | Permission |
+|---|---|
+| General | View server overview |
+| General | Send server announcements |
+| General | View the audit log |
+| Players | View players and profiles |
+| Players | See full player identifiers |
+| Players | Read staff notes and warnings |
+| Players | Add staff notes |
+| Moderation | Warn players |
+| Moderation | Kick players |
+| Moderation | Freeze and unfreeze players |
+| Moderation | Ban players (timed) |
+| Moderation | Ban players permanently |
+| Moderation | Remove bans |
+| Moderation | View the ban list |
+| Teleport | Teleport to a player |
+| Teleport | Bring a player |
+| Teleport | Return a player or yourself |

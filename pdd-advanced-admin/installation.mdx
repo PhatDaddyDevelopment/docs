@@ -1,0 +1,63 @@
+---
+title: "Installation"
+description: "How to install PDD Advanced Admin on your server."
+---
+
+## Step 1 — Install Dependencies
+
+Make sure the following are running before you start:
+
+- <span style={{ whiteSpace: 'nowrap' }}>`pdd_bridge`</span> 1.18.0 or newer *(included in your PDD purchase)*
+- OneSync
+
+## Step 2 — Add the Resource
+
+Drop the <span style={{ whiteSpace: 'nowrap' }}>`pdd_advanced-admin`</span> folder into your server's <span style={{ whiteSpace: 'nowrap' }}>`resources`</span> directory. Keep the folder name.
+
+```
+resources/
+└── pdd_advanced-admin/
+```
+
+## Step 3 — Add to server.cfg
+
+```
+ensure pdd_bridge
+ensure pdd_advanced-admin
+```
+
+## Step 4 — Start Your Server
+
+There is no config file to edit.
+
+## Step 5 — Claim Ownership
+
+<Warning>
+  **Claim ownership first.** After you start the resource for the first time, open the staff panel right away with <span style={{ whiteSpace: 'nowrap' }}>`/staff admin`</span>. The first qualified person to open it becomes the permanent owner. There is only one owner, and ownership cannot be handed over. Do this before your staff join.
+</Warning>
+
+Claimed by the wrong person? Type <span style={{ whiteSpace: 'nowrap' }}>`advadminowner reset`</span> in the server console, then open the panel yourself.
+
+### Who can claim
+
+Any one of these qualifies a person to claim:
+
+- The <span style={{ whiteSpace: 'nowrap' }}>`command`</span> ace (the usual <span style={{ whiteSpace: 'nowrap' }}>`group.admin`</span> setup)
+- The <span style={{ whiteSpace: 'nowrap' }}>`pdd_advanced-admin.owner`</span> ace
+- Being added from the server console with <span style={{ whiteSpace: 'nowrap' }}>`advadminowner add <server id>`</span>
+
+Qualifying only allows a claim. It does not make anyone the owner.
+
+<Check>
+  The server console shows that ownership was claimed, and by whom.
+</Check>
+
+## Updating
+
+Copy the new files over the old ones and keep your <span style={{ whiteSpace: 'nowrap' }}>`data`</span> folder. It holds the owner, staff, bans and logs.
+
+Updating to 0.4.0 from an older version: you can also delete <span style={{ whiteSpace: 'nowrap' }}>`INSTALL.md`</span>, <span style={{ whiteSpace: 'nowrap' }}>`core/web/app.js`</span> and <span style={{ whiteSpace: 'nowrap' }}>`core/web/style.css`</span> if you have them. They are no longer used.
+
+<Warning>
+  **Updating from 0.2.1 or older:** nobody is owner until someone claims it, so open the panel yourself right after the update. Anyone else who was an owner through their ace loses panel access until you add them as co-owner or admin.
+</Warning>
