@@ -1,0 +1,272 @@
+---
+title: "Installation"
+description: "How to install PDD Inventory on QBox, QB-Core and ESX."
+---
+
+# Installation
+
+## What You Need
+
+| Resource | Needed on | Notes |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`pdd_bridge`</span> 1.17.2 or newer | All frameworks | Framework link, money, jobs, licenses, clothing, markers. Older bridges break QB-Core and ESX item calls, and 1.12.0 and newer add the model interaction vending machines and containers use |
+| <span style={{ whiteSpace: 'nowrap' }}>`oxmysql`</span> | All frameworks | Storage |
+| <span style={{ whiteSpace: 'nowrap' }}>`ox_lib`</span> | All frameworks | Shared utilities and commands |
+| <span style={{ whiteSpace: 'nowrap' }}>`screencapture`</span> or <span style={{ whiteSpace: 'nowrap' }}>`screenshot-basic`</span> | All frameworks, photos only | Clothing and weapon photos. Everything else works without one |
+| <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> **shim** | QBox and ESX | Small folder that ships with the script. See below |
+| <span style={{ whiteSpace: 'nowrap' }}>`qb-inventory`</span> **shim** | QB-Core only | Small folder that ships with the script. See below |
+| Your framework | One of QBox (<span style={{ whiteSpace: 'nowrap' }}>`qbx_core`</span>), QB-Core (<span style={{ whiteSpace: 'nowrap' }}>`qb-core`</span>), ESX (<span style={{ whiteSpace: 'nowrap' }}>`es_extended`</span>) | |
+
+<Note>
+**Shim downloads.** The shim folders are inside the script zip. They are also published separately:
+**[ox_inventory shim (QBox and ESX)](https://github.com/PhatDaddyDevelopment/ox_inventory-shim)** and **[qb-inventory shim (QB-Core only)](https://github.com/PhatDaddyDevelopment/qb-inventory_shim)**
+</Note>
+
+## Step 1 — Remove Your Old Inventory
+
+Stop `ox_inventory`, `qb-inventory`, `ps-inventory`, `qs-inventory` and similar. **To keep your custom items, rename the old folder instead of deleting it. See the section Importing From Your Old Inventory below.** Never run a real inventory next to the compatibility shim that ships with this script. Install only the shim for your framework:
+
+| Framework | Shim folder | Why |
+| - | - | - |
+| QBox | <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> | <span style={{ whiteSpace: 'nowrap' }}>`qbx_core`</span> reads <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory/data/items.lua`</span> |
+| ESX | <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> (same folder) | ESX switches to its "ox mode" when a resource named <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> exists and asks it for items and money |
+| QB-Core | <span style={{ whiteSpace: 'nowrap' }}>`qb-inventory`</span> | qb-core 1.3 and nearly every qb script call <span style={{ whiteSpace: 'nowrap' }}>`exports['qb-inventory']`</span> |
+
+<Warning>
+Never install the `qb-inventory` shim on QBox: `qbx_core` refuses to run next to a qb-inventory. On QB-Core delete the real `qb-inventory` first (the shim uses the same folder name) and keep `qb-shops` stopped: it opens shops through qb-inventory, which pdd_inventory does not support. Build shops in the admin panel instead. On ESX do not start `esx_inventory`.
+</Warning>
+
+## Importing From Your Old Inventory: ox_inventory, ESX, QB-Core
+
+<Warning>
+**DO NOT DELETE YOUR OLD INVENTORY YET. RENAME IT.** Your custom items live in its files. If you delete it, they are gone.
+</Warning>
+
+### Step A: Before You Install the Shim
+
+Stop the old inventory, then rename its folder. Keep it in `resources`, but never `ensure` it.
+
+| You are leaving | Rename the folder | Why |
+| - | - | - |
+| **ox_inventory** | <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> to <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory_old`</span> | The name <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> is now used by the shim. The import reads <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory_old/data/items.lua`</span> |
+| **QB-Core** (qb-inventory, ps-inventory, lj-inventory) | Nothing to rename | Your items are in <span style={{ whiteSpace: 'nowrap' }}>`qb-core/shared/items.lua`</span>, which the import reads. Still rename the old inventory folder so it cannot start |
+| **ESX** | Nothing to rename | Your items are in your ESX item list in the database, which the import reads |
+
+Remove the old inventory's `ensure` line from `server.cfg`. Do not add one for `ox_inventory_old`.
+
+### Step B: After pdd_inventory Has Started Once
+
+Run these in the server console, or in game as the owner:
+
+1. **Dry run.** `/itemsync import ox` (or `qb`, or `esx`). Nothing changes. You see how many items would be added.
+2. **Apply.** If the numbers look right: `/itemsync import ox apply`. Only the owner can apply, and only after a dry run.
+3. **Add the images.** The result shows which imported items have no image. The full list is saved to `data/import_report.txt`. Copy the old images (<span style={{ whiteSpace: 'nowrap' }}>`ox_inventory_old/web/images/*.png`</span>) into <span style={{ whiteSpace: 'nowrap' }}>`pdd_inventory/web/images/items/`</span>.
+
+You can also run it from `/invadmin`, Home, Commands, **Item sync**, Import old items.
+
+<Check>
+**What is imported:** name, label, weight, stackable, close after use, image name and description of every item that pdd_inventory does not already have.
+</Check>
+
+<Info>
+**What never happens:** an item pdd_inventory already has is never overwritten (ours, your framework's, or your edits in the admin panel). Nothing is deleted. Running it twice adds nothing new.
+</Info>
+
+<Warning>
+**What is NOT imported:**
+
+* **Weapons, ammo and attachments.** pdd_inventory has its own weapon list. Add a custom weapon in `shared/weapons.lua`.
+* **Item behavior.** Code that runs when an item is used (ox `client` and `server` exports, `consume`, `buttons`, `degrade`) is not copied. Your item-use scripts keep working through `pdd_bridge`.
+* **Stashes, shops, crafting and vehicle trunks** from the old inventory's data files. Recreate them in `/invadmin`.
+* **Player inventories.** What players carry is not converted yet. Plan a clean start or a one-time give-back list.
+</Warning>
+
+## Step 2 — Add the Resources
+
+Drop the folders into your resources directory. The `pdd_inventory/data/` folder (saved settings) and `pdd_inventory/storage/` folder (photos) must be writable by the server.
+
+**QBox**
+
+```
+resources/
+└── [pdd]/
+    ├── pdd_bridge/
+    ├── pdd_inventory/
+    └── ox_inventory/      ← the shim
+```
+
+**QB-Core**
+
+```
+resources/
+└── [pdd]/
+    ├── pdd_bridge/
+    ├── pdd_inventory/
+    └── qb-inventory/      ← the shim (replaces the real qb-inventory)
+```
+
+**ESX**
+
+```
+resources/
+└── [pdd]/
+    ├── pdd_bridge/
+    ├── pdd_inventory/
+    └── ox_inventory/      ← the same shim as QBox
+```
+
+## Step 3 — Install a Screenshot Resource (Photos Only)
+
+Clothing and weapon photos need `screencapture` or `screenshot-basic`. pdd_inventory has no manifest dependency on either. It looks for one at runtime and prefers `screencapture`. If none is running, photos stay off, the console prints one line, and everything else keeps working.
+
+**QBox**
+
+The official Qbox txAdmin recipe installs `screencapture`. Nothing to do.
+
+**QB-Core**
+
+The official QB-Core txAdmin recipe installs `screencapture`. Nothing to do.
+
+**ESX**
+
+The ESX recipe installs neither. Install `screencapture` or `screenshot-basic` and `ensure` it before `pdd_inventory`.
+
+<Warning>
+Checked against the official recipes on 2026-12-14. A server built by hand or from an older recipe may differ: make sure one of the two resources exists and is started.
+</Warning>
+
+To force one of them, set `Config.Photos.captureResource` to `'screencapture'` or `'screenshot-basic'` in `config.lua`. The default `'auto'` uses `screencapture` when it is started and `screenshot-basic` otherwise.
+
+## Step 4 — Configure pdd_bridge
+
+In `pdd_bridge/config.lua`:
+
+* Leave the inventory on auto (it finds the shim) or set it to `pdd_inventory`.
+* Set `framework` explicitly (`qbx`, `qbcore` or `esx`).
+* Name your clothing script so the Clothing tab can read and apply outfits.
+
+## Step 5 — Add to server.cfg
+
+The order matters. Use the block for your framework.
+
+**QBox**
+
+```
+ensure oxmysql
+ensure ox_lib
+ensure screencapture      # or screenshot-basic
+ensure pdd_bridge
+ensure pdd_inventory
+ensure ox_inventory       # the shim
+ensure qbx_core
+```
+
+**QB-Core**
+
+```
+ensure oxmysql
+ensure ox_lib
+ensure qb-core
+ensure screencapture      # or screenshot-basic
+ensure pdd_bridge
+ensure pdd_inventory
+ensure qb-inventory       # the shim
+# then your other qb scripts (qb-shops stays OFF)
+```
+
+**ESX**
+
+```
+ensure oxmysql
+ensure ox_lib
+ensure screenshot-basic   # ESX recipes ship no screenshot resource
+ensure pdd_bridge
+ensure pdd_inventory
+ensure ox_inventory       # the shim: BEFORE es_extended
+ensure es_extended
+# then your other ESX scripts (esx_inventory stays OFF)
+```
+
+<Warning>
+ESX reads its item list and turns on ox mode when it starts, so the `ox_inventory` shim must already be running before `es_extended`.
+</Warning>
+
+## Step 6 — Owner and Admins
+
+Nothing to set up for the owner. The server owner is found automatically from this line in `server.cfg`, which txAdmin writes for the account that set the server up:
+
+```
+add_principal identifier.fivem:1234567 group.admin #YourName
+```
+
+Whoever has that FiveM ID is the owner the moment they join. Do not add staff to `group.admin` by FiveM ID: that makes them owners too.
+
+A fresh install gives admin rights to the owner and **nobody else**. ACE (`pdd_inventory.admin`, `group.admin`) gives nothing in this script. The owner adds everyone else in game: `/invadmin` > Settings > **Manage admins** > **Online players** > **Make admin** (or type their license, with or without `license:`). Admins are license only. No restart, no config edit. Licenses in `Config.Admins` (config.lua) are copied onto the in-game list at start, so they survive updates. The owner can tick **Ownership perms** on an admin to give them every owner power except removing or overriding the owner.
+
+Extra owners (rarely needed): server console `invowner add <server id>`, `set pdd_inventory_owner "license:..."` in server.cfg, or `Config.Owner`.
+
+Details: [Owner and Admins](/pdd-inventory/admins-and-owner).
+
+## Step 7 — Start Your Server
+
+No SQL import is required for the admin panel, shops or settings. On first start:
+
+* `data/shops.json` is filled with the shipped shop list.
+* Items are read from your framework (see [Item Sync](/pdd-inventory/item-sync)).
+* The console prints which screenshot resource it found (or a single line that none is running).
+
+## Step 8 — Run the Framework Check
+
+As an admin run `/fwcheck`. It checks that the right shim is running, that every export your framework calls answers, and (ESX / QB-Core) that the framework's own view of items and money matches the inventory. The report is printed to the server console and saved to `data/framework_check.txt`. Lines starting with `SETUP WARNING`, `EXPORTS MISSING` or `MISMATCH` tell you what to fix. See [Frameworks](/pdd-inventory/frameworks).
+
+## Framework Notes
+
+### Black Money
+
+PDD Inventory's give-money tools support three money types: cash, bank, and black money. How black money is stored depends on your framework.
+
+**QBox**
+
+QBox has no black money account by default. If you skip this step, giving black money fails.
+
+Add `black_money` to the `moneyTypes` table in `qbx_core/config/server.lua` (under `money`):
+
+```lua
+moneyTypes = { cash = 500, bank = 5000, crypto = 0, black_money = 0 },
+```
+
+Optionally, stop black money from going negative by adding it to `dontAllowMinus`:
+
+```lua
+dontAllowMinus = { 'cash', 'crypto', 'black_money' },
+```
+
+Then restart `qbx_core`. Characters that already exist may need to relog before the new account appears.
+
+<Note>
+Some QBox builds keep this table in a different config file. Search your `qbx_core/config` folder for `moneyTypes` if it is not in `server.lua`.
+</Note>
+
+<Warning>
+Once a money type is added, QBox keeps it in the database. Removing it from the config later does not remove it from existing characters.
+</Warning>
+
+**QB-Core and ESX**
+
+This step applies to QBox only. QB-Core and ESX handle black money differently and need no change here.
+
+## First Start Checks
+
+| Check | Expected |
+| - | - |
+| Press <span style={{ whiteSpace: 'nowrap' }}>`TAB`</span> | The inventory opens with the tab bar on top |
+| <span style={{ whiteSpace: 'nowrap' }}>`/invadmin`</span> as an admin | The admin panel opens on Shops |
+| <span style={{ whiteSpace: 'nowrap' }}>`/fwcheck`</span> as an admin | "no problems found" |
+| Console | <span style={{ whiteSpace: 'nowrap' }}>`Item sync: <framework> N items ...`</span> and a line about the screenshot resource |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture stats`</span> as an admin | Photo counters (or the reason photos are off) |
+
+## Changing Items
+
+* **QBox:** pdd_inventory reads ox-format item files. Put your own items in `ox_inventory/data/custom_items.lua` (the shim folder), or create them in the admin panel Items tab.
+* **QB-Core:** items come from `QBCore.Shared.Items`. Items you add there are picked up without a restart.
+* **ESX:** items come from your ESX item list in the database. Items you add there are picked up on the next sync (`/itemsync`).

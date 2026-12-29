@@ -1,0 +1,57 @@
+---
+title: "Frameworks"
+description: "How PDD Inventory works on QBox, QB-Core and ESX, what it depends on, and what is not supported."
+---
+
+# Frameworks
+
+<Note>
+QBox is the tested target. ESX and QB-Core were built against the official sources (es_extended 1.16.3, qb-core 1.3.0, qb-inventory 2.2.3) and pass the offline tests, but have not been run on a live server yet. Run `/fwcheck` after installing.
+</Note>
+
+## Dependencies per Framework
+
+| | QBox | ESX | QB-Core |
+| - | - | - | - |
+| Required | <span style={{ whiteSpace: 'nowrap' }}>`qbx_core`</span>, <span style={{ whiteSpace: 'nowrap' }}>`oxmysql`</span>, <span style={{ whiteSpace: 'nowrap' }}>`ox_lib`</span>, <span style={{ whiteSpace: 'nowrap' }}>`pdd_bridge`</span> 1.17.2+ | <span style={{ whiteSpace: 'nowrap' }}>`es_extended`</span>, <span style={{ whiteSpace: 'nowrap' }}>`oxmysql`</span>, <span style={{ whiteSpace: 'nowrap' }}>`ox_lib`</span>, <span style={{ whiteSpace: 'nowrap' }}>`pdd_bridge`</span> 1.17.2+ | <span style={{ whiteSpace: 'nowrap' }}>`qb-core`</span>, <span style={{ whiteSpace: 'nowrap' }}>`oxmysql`</span>, <span style={{ whiteSpace: 'nowrap' }}>`ox_lib`</span>, <span style={{ whiteSpace: 'nowrap' }}>`pdd_bridge`</span> 1.17.2+ |
+| Shim folder | <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> | <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> (starts BEFORE <span style={{ whiteSpace: 'nowrap' }}>`es_extended`</span>) | <span style={{ whiteSpace: 'nowrap' }}>`qb-inventory`</span> |
+| Photos | <span style={{ whiteSpace: 'nowrap' }}>`screencapture`</span> (recipe) | install <span style={{ whiteSpace: 'nowrap' }}>`screencapture`</span> or <span style={{ whiteSpace: 'nowrap' }}>`screenshot-basic`</span> | <span style={{ whiteSpace: 'nowrap' }}>`screencapture`</span> (recipe) |
+| Must not run | real <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span>, any <span style={{ whiteSpace: 'nowrap' }}>`qb-inventory`</span> | real <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span>, <span style={{ whiteSpace: 'nowrap' }}>`esx_inventory`</span> | real <span style={{ whiteSpace: 'nowrap' }}>`qb-inventory`</span>, <span style={{ whiteSpace: 'nowrap' }}>`qb-shops`</span>, real <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> |
+| Cash | the <span style={{ whiteSpace: 'nowrap' }}>`money`</span> item | the <span style={{ whiteSpace: 'nowrap' }}>`money`</span> item (ESX account follows) | qb-core money table |
+| Dirty money | <span style={{ whiteSpace: 'nowrap' }}>`black_money`</span> item | <span style={{ whiteSpace: 'nowrap' }}>`black_money`</span> item (ESX account follows) | <span style={{ whiteSpace: 'nowrap' }}>`black_money`</span> item |
+| Items come from | ox item files | <span style={{ whiteSpace: 'nowrap' }}>`items`</span> database table | <span style={{ whiteSpace: 'nowrap' }}>`QBCore.Shared.Items`</span> |
+
+## How It Works
+
+<AccordionGroup>
+  <Accordion title="ESX (ox mode)">
+    ESX turns on its ox mode when a resource named `ox_inventory` exists. In that mode ESX keeps no items of its own and asks that resource for items and money. The shim answers and forwards everything to pdd_inventory. After every inventory change pdd_inventory pushes the items and the `money` and `black_money` balances back to the ESX player, so ESX scripts, shops and the bridge see the real balance.
+
+    `xPlayer.addWeapon` and related functions do nothing in ox mode, same as ox_inventory. Give weapons as items (`WEAPON_PISTOL`).
+  </Accordion>
+  <Accordion title="QB-Core (qb-inventory shim)">
+    qb-core 1.3 removed the item functions from the player object. qb-core and nearly every qb script call `exports['qb-inventory']`, so the shim answers to that name and forwards to pdd_inventory. `PlayerData.items` is refreshed after every change, like qb-inventory does.
+  </Accordion>
+  <Accordion title="QBox">
+    `qbx_core` reads `ox_inventory/data/items.lua`. The shim provides it and forwards every ox export to pdd_inventory.
+  </Accordion>
+</AccordionGroup>
+
+## Not Supported
+
+* qb-inventory hooks and listeners (they return an id and never fire).
+* Opening a shop from another script (`qb-inventory` `OpenShop`, so `qb-shops` does not open). Shops open at their own marker. Build them in the admin panel Shops tab.
+* qb-weapons repair and durability. Weapons are tracked by pdd_inventory.
+* ESX weapon functions (`addWeapon`, `addWeaponAmmo`...): they do nothing in ox mode.
+* Importing old ESX `users.inventory` or QB-Core `players.inventory`. New characters start from `Config.StartItems`.
+
+## The Framework Check
+
+`/fwcheck` (alternates `/frameworkcheck`, `/fwstatus`, configurable in `Config.FrameworkCheck`) is admin only. It prints a report to the console and saves `data/framework_check.txt`:
+
+* detected framework and the version of each related resource
+* setup warnings (wrong or real shim running, `esx_inventory` started, missing shim)
+* a list of exports that do not answer
+* for each online player: pockets used, cash and dirty money items, and the ESX account balance or QB-Core `PlayerData.items` count, with `MISMATCH` when they differ
+
+Send the file with any bug report.

@@ -1,0 +1,186 @@
+---
+title: "Admin Panel"
+description: "Managing shops, items, the inventory look and settings through the in-game admin panel."
+---
+
+# Admin Panel
+
+## Accessing the Admin Panel
+
+Open the admin panel with `/invadmin`. The name is configurable in `Config.Admin.command`, and the command is collision-checked at start (see [Commands](/pdd-inventory/commands)). `/shopeditor` opens the same panel on the Shops tab.
+
+Access is for the owner (found automatically from server.cfg) and the admins on the license list (see [Owner and Admins](/pdd-inventory/admins-and-owner)); no ACE is needed. Some actions are owner only (or for admins the owner gave **Ownership perms**): the admin list, settings marked **Owner only**, and Reset EVERYTHING. Every action is checked again on the server. The panel is a tablet: Dark by default, with a Light switch in the status bar (saved per PC).
+
+<Note>
+Changes in the panel go live for everyone online at once. No restart is needed unless a setting carries a "restart" tag.
+</Note>
+
+## Tablet layout
+
+* **Sidebar** (left): Home, Items, Shops, Vending, Dumpsters, Customization (look + icons), Weapons and Clothing (coming soon). **Help** and **Settings** sit at the bottom.
+* **Bottom bar**: Back (left), Home pill (middle), Close (right). Swiping right from the left edge also goes back.
+* **Settings > Tablet**: theme and the space under the tablet in pixels, so it stays above the Windows taskbar in windowed mode.
+
+## Home
+
+| Box | What it does |
+| - | - |
+| Status strip | Inventory and bridge version, players online, photo health (Healthy / Check, with text) |
+| Quick actions | Add item, Add shop and Add vending model open the add form. Clear all cooldowns, Retake photos, Backups and Logs open a popup on Home that does the job right there. Add weapon shows a Soon note until the weapon editor exists |
+| Give item | Server ID, item (same type-ahead as the Items page) and count |
+| Give money | Server ID, account (Bank / Cash / Dirty Money), amount, Give or Remove |
+| Players online | Search by name or server ID. Click a player for Open inventory, Give item, Give money |
+| Commands | Every command you can use, with who may use it. The owner sees all. Tap Fill in on a subcommand (/capture, /itemsync, /giveitem and more) to fill its boxes and run it without typing |
+| Recent actions | The last admin actions with the admin name |
+
+Large gives ask you to type the amount again (`Config.Admin.give`). Every give and every inventory change is written to the admin log. **Open inventory** is view only for admins; the owner (and Ownership perms) can move items, and each move is logged. Offline player search comes in a later update.
+
+## Shops Tab
+
+See [Shops](/pdd-inventory/shops) for every field.
+
+## Street Tab
+
+See [Vending machines and containers](/pdd-inventory/vending-and-containers).
+
+## Items Tab
+
+A searchable table of every item with Item, Label, Weight, Image (yes or missing) and Source (bundled, framework, edited, created). Filters: missing image, created by me, edited by me. The header shows the source line (for example "Source: QBox items, N items, M missing images") and a **Refresh from framework** button.
+
+**New item** fields:
+
+| Field | Description |
+| - | - |
+| Name | Spawn name. Letters, numbers and <span style={{ whiteSpace: 'nowrap' }}>`_`</span> only. Duplicates are refused |
+| Label | Display name |
+| Weight | Grams |
+| Stack | Whether it stacks |
+| Close on use | Close the inventory when used |
+| Image | File name in <span style={{ whiteSpace: 'nowrap' }}>`web/images/items/`</span> |
+| Description | Text shown on hover |
+
+* A new item works in pdd_inventory at once and is sent to every player. No restart.
+* On QBox there is a checkbox **Also write it to the QBox item file**. `ox_inventory/data/custom_items.lua` is written only if it is empty, the shipped example, or already managed by this panel. A file with your own content is never touched (the item still works in pdd_inventory and the reply tells you so). The old file is backed up as `data/custom_items.bak.lua`.
+* On QB-Core and ESX, created items live in pdd_inventory only. The QB shared items file and the ESX item list are not written.
+* **Edit** any item: only the fields you really changed are stored as an override, so the framework keeps owning the rest. **Clear my edits** brings the framework values back.
+* **Delete** works only for items created in the panel. Two clicks. Shops that list the item lose it on their next save, and players who already hold it keep the stacks (shown with no definition) until you create the item again. Framework items cannot be deleted here.
+
+## Look Tab
+
+Sets the default look every player starts from. Sections:
+
+| Section | Controls |
+| - | - |
+| Theme and permissions | Default theme (Dark or Light), what players may change (Light theme, colors, effects, layout, fonts), maximum presets |
+| Colors | Every color for Dark and Light, with the in-game color picker |
+| Fonts | Heading, body and number font. 48 bundled fonts, 4 system fonts, your own files |
+| Opacity and layout | Panel and slot opacity, dim, blur, overall size, slot size, rows, side panel columns, spacing |
+
+The color picker has a saturation and brightness square, hue strip, hex box, old and new compare, presets led by colorblind-safe colors (blues, cyans, oranges, yellows, whites, grays), standard colors and a Recent row.
+
+**Locks.** Every setting has a padlock. A locked setting applies to everyone: a player's own choice for it is ignored, and the server also drops it from their saved settings and presets. Saves go live at once. **Reset to config.lua** asks first.
+
+**Your own fonts.** Copy a `.woff2`, `.woff`, `.ttf` or `.otf` file into `web/fonts/custom/`, type its file name under Your own fonts in the Look tab, and Save. Then pick it in the font lists. Restart pdd_inventory once after copying a new file.
+
+The owner look is saved in `data/ui_owner.json`.
+
+## Buttons and confirmations
+
+Every button is a solid color: green = add / save / give, blue = secondary, red = cancel / delete / remove, yellow = back to default, orange = heavier resets and clears, gray = discard. Anything destructive opens a confirm popup with a short warning (green Confirm, red Cancel) instead of a double click. Big master resets still need the typed reset word.
+
+## Icons Tab
+
+Put PNG, WebP or SVG files named after the slot into `web/images/ui/`:
+
+`tab-items`, `tab-weapons`, `tab-clothing`, `tab-glove`, `tab-trunk`, `money-cash`, `money-bank`, `money-dirty`, `tool-look`, `tool-help`
+
+Each slot shows the icon in use and has an **Upload replacement** button (owner or Ownership perms only): pick a PNG, WebP or SVG from your computer (square, under 256 KB). It shows for every player right away, no restart, and is saved as `web/images/ui/<slot>.<ext>`. **Restore default** puts our icon back. You can still drop files into the folder by hand; then restart pdd_inventory once and press **Rescan**. A missing or broken file falls back to our icon. SVG files are cleaned (scripts, event handlers and external links removed).
+
+## Help Topics
+
+The round **? Help** button opens the topic editor for the `?` card players see in the inventory.
+
+* The five built-in topics are shown read-only: Moving and using items, Right-click menu, Weapons and attachments, Clothing, Shops and stash.
+* Add your own topics (server rules, Discord link, job info). A template with examples fills in when you press **Add topic**. Move topics up or down or delete them.
+* Limits: 12 topics, 8 lines each, 160 characters per line, plain text. A line that starts with `Tip:` shows as an orange callout.
+* A live preview shows the player card.
+* **Hide the help button** with the Enabled switch (or `Config.UI.help.enabled`).
+
+## Settings
+
+The cog opens Settings, Backups and Restore, and Reset.
+
+Changes are saved in `data/config_overrides.json` and layered over `config.lua`. Each setting shows its default and a Reset button when changed. Out-of-range values are refused by the server.
+
+| Group | Settings |
+| - | - |
+| Shops | Master weapon license, hide locked shops, Cash / Bank switch, default way to use a shop (restart) |
+| Shops marker | Marker draw distance, marker height, clerk ped spawn distance (restart) |
+| Inventory | Right-click quantity box, Ctrl + drag moves one, Shift + drag moves half (restart) |
+| Robbery | Sources (pockets, clothing, glove box, trunk), vehicle rule, category switches, cash / dirty money / weapon limits, item blacklist, per-victim cooldown, progress bar, police alert, distance, confiscate on/off, protect cash |
+| Item sync | Read framework items (restart), wait after a resource start, also re-read every N seconds (restart), console warning for missing images, names shown in that warning |
+
+## Maintenance sweep (Settings)
+
+Owner only, never automatic. Pick an age (30, 60, 90, 120 or custom days since the rent lapsed) and press Dry run. It lists lapsed lockers and old locker backups with a checkbox each. Type the confirm word and run it. Before a locker is deleted its items are saved to `data/locker_backup_<time>_<id>.json`. FiveM cannot delete files, so swept backups are emptied instead. The age is also the number of days in the buyer's Auto pay warning. Anything newer than the age is never touched.
+
+## Backups and Restore
+
+| Data | Backups |
+| - | - |
+| Shops | <span style={{ whiteSpace: 'nowrap' }}>`data/shops.bak1.json`</span> to <span style={{ whiteSpace: 'nowrap' }}>`bak5`</span>, written before every save |
+| Item overrides | <span style={{ whiteSpace: 'nowrap' }}>`bak1`</span> |
+| Settings | <span style={{ whiteSpace: 'nowrap' }}>`bak1`</span> |
+
+Restore from the cog menu. Restore only accepts the backup names the panel lists.
+
+## Resets
+
+Reset scopes: Shops, Items, Settings, and Everything. A reset first lists exactly what changes and how many records, then you type the reset word (`RESET` by default, `Config.Admin.resetWord`). The server checks the word. The master reset also clears the owner look, icon switches and your help topics.
+
+<Warning>
+Players who already hold items created in the Items tab keep them after a reset of Items. They show with no definition until the item exists again.
+</Warning>
+
+## Stashes, Backpacks, Lockers and Raids Tabs
+
+Four tabs that work like the Vending tab: a short list on the left (quick-launch buttons on top), and on the right a header with the name, Save and an Enabled switch, sub-tabs, and section cards. Everything saved here is stored in `data/storage.json` and `data/lockers.json` and wins over `config.lua`.
+
+### Stashes
+
+* **New stash** opens the create popup. Each stash has General (slots, weight limit in kg, position), Users (Player only, Job or gang with a minimum grade, One player, Server admins, or Third-party script (dev required)), Pricing and Raids and Robberies. Remove has its own card in General. Assign, Edit and Delete are small buttons on the selected list row.
+* **Pricing:** one selector, Not for sale (default), Buy or Rent. The matching fields open under it: price, paid from, rental period and the Auto pay order. A for-sale stash shows a Buy or Rent prompt in the world until someone takes it; the owner opens it with the same prompt. An admin can free a bought stash on the Pricing tab (the items stay saved). Rent that runs out locks the stash and keeps everything inside.
+* **Server admins mode:** a staff stash for admins who have the Open staff stashes permission. It is never for sale, and every take and put is logged with who, item and count.
+* **Raids and robberies:** "Police can raid it" and "Civilians can rob", both off by default. "Raid needs" is Same as the Raids page, Nothing, or Choose for this place (Storm ram, Warrant and an optional custom item). Only stashes with one shared inventory (a job or gang stash) can be raided. A stash where every player has a private copy has nothing single to raid.
+* **Stash rules** (first entry): default stash size, default raid settings (Raidable by police, Can be robbed by civilians) and the blacklisted items stashes, glove boxes and trunks refuse. Its Reset leaves backpack rules alone.
+* **Assign / Edit / Delete** sit under the New stash button. Assign sets who can open the selected stash: one player (online, or a typed character ID or license), or a job or gang.
+* A fresh install ships one disabled **Sample stash** you can edit or delete. It does not come back after you delete it.
+
+### Backpacks
+
+* The Backpacks switch on top applies at once. Turning backpacks off stops them opening; their items stay saved.
+* Each bag size has General (slots, weight, most items, blacklisted items) and Search and robbery: "Police can search it" and "Civilians can rob it", both ON with no item by default. Either can ask for an item. With robbery off, robbers never see the bag. Police open it from the Backpack tab of a search.
+* **Backpack rules** (last entry): the blacklisted items backpacks refuse. Each kind of stackable item counts as one toward Most items.
+
+### Lockers
+
+* The Lockers switch on top applies at once. **New locker site** opens the create popup, **Owned lockers** opens the owned list.
+* **Locker site:** General (lockers here, per player, slots and weight per locker, position, Remove card), Pricing (Not for sale, Buy or Rent; price, money, rental period of 1, 7 or 30 days or custom days or weeks, and the Auto pay order), Users (PIN pad, jobs, gangs, an item, citizen IDs) and Raids and Robberies (same switches as a stash, off by default). A site where players own lockers cannot be removed; switch it off instead.
+* **Rent and auto pay:** rent is paid up front. Buyers can turn on Auto pay when they rent (or later at the locker); it charges at the due time while they are online, in the order set on the site. Rent that runs out only locks the locker. Nothing is deleted automatically.
+* **Owned lockers:** every owned locker by character name, site and unit, with its rent state. Open storage (view only unless you are the owner or have ownership perms; every move is logged), Delete (asks first, saves the items to `data/locker_backup_<time>_<id>.json` first) and Give a locker.
+* **PIN rules:** PIN length, wrong tries and lockout.
+
+### Raids
+
+Shared rules for every stash and locker site. The header switch turns police raids, or robberies, on for the whole server (both ship off). Each stash and site still needs its own switch.
+
+* **Police raids:** one card. Raid time, cooldown and Reset cooldowns; **Required items** (Storm ram, Warrant and an optional custom item; police carry every one that is on); warrant options (used up or kept, hours until it expires, optional only for the place it was issued for); a **Schedule** (Always on, or allowed days and from/to server time); officers online and minimum rank. Checked in this order: schedule, items, officers and rank, cooldown.
+* **Warrants:** the item `raid_warrant`. Give one from Home, Give item, or issue it with `/warrant <stash or site name> [hours]` (jobs set in Police raids; empty = nobody but admins with the Items permission) or `exports.pdd_inventory:IssueRaidWarrant(src, place, hours)`.
+* **Jobs and rank:** the police jobs and minimum grade. Police and sheriff at grade 2 by default. These jobs also search backpacks.
+* **Robberies:** item, time, success chance, item break chance, police needed online, cooldown per spot.
+* **Who can rob:** jobs and gangs that may try (empty = anyone). Police jobs never rob.
+* **Police alert:** on or off and the alert text.
+
+## Emergency jobs
+
+On the General tab of each searchable type, between the Models box and This type. The rules are global, the same for every type. Robbing vending machines is either Allowed or Blocked (on or off duty). Searching is Allowed, Off duty only, or Blocked. The jobs these rules apply to are set in Settings, Shops and street. Defaults: Allowed.

@@ -1,0 +1,89 @@
+---
+title: "Clothing and Photos"
+description: "How the clothing tab, automatic item photos and the /capture admin tools work."
+---
+
+# Clothing and Photos
+
+## Clothing Tab
+
+pdd_inventory keeps a server-side record of what each character wears. It reads the ped about 6 seconds after login (`Config.Clothing.settleSeconds`, once your clothing script has dressed the ped) and stays in sync when a clothing shop purchase or outfit change is saved. It needs `pdd_bridge` to know which clothing script you run.
+
+| Action | Result |
+| - | - |
+| Take off | The piece becomes a clothing item and the ped gets the default drawable |
+| Wear | The item is consumed and the piece is applied. A piece already worn in that slot becomes an item in the freed slot |
+| Hide / Show | The ped shows the default drawable, the piece stays in the record |
+
+The 13 slots are hat, glasses, ears, mask, top, undershirt, vest, legs, shoes, bag, chain, watch and bracelet. Items are named `clothing_<slot>`.
+
+* The server clears the worn record before creating the item and before the ped changes, so spamming Take off creates one item.
+* If the clothing script re-applies a piece the player took off within `Config.Clothing.enforceSeconds` (120) of login, it is taken off again.
+* `Config.Clothing.sellable = false` makes `CanSell` answer false for every itemized piece.
+* Clothing items can be given and robbed like any item and worn by any player of the same sex.
+
+## Photos
+
+Each piece gets a cut-out photo that shows only the piece. Photos are shot in the background on the client with a hidden studio, matted and uploaded, then stored on the server under `storage/clothing/`. Weapons get their own photos under `storage/weapon/`.
+
+* One photo per sex, slot, drawable and texture. The first player who wears it triggers the shot, everybody shares it.
+* Until a photo exists the tile shows a slot icon. Items are fully usable meanwhile.
+* The screen of the player shows a frozen frame during a shot (`Config.Photos.showCapture = false`). Set it to `true` to see the studio.
+* Photos need `screencapture` or `screenshot-basic`. See [Installation](/pdd-inventory/installation).
+
+### When Shots Happen
+
+| Trigger | Description |
+| - | - |
+| Clothing saved | After <span style={{ whiteSpace: 'nowrap' }}>`pdd_bridge`</span> reports a clothing save, worn pieces with no photo are shot in one short locked burst (up to 4 pieces, controls off, a banner shows) |
+| Self-heal | Every 2 minutes, up to 2 worn or carried pieces with no photo get a shot, outside, with menus closed |
+| Weapon added | A weapon with no photo that lands in a player's pockets is shot right away |
+| Backfill | Optional silent shots for pieces nobody has. Off by default |
+| Admin | The <span style={{ whiteSpace: 'nowrap' }}>`/capture`</span> command |
+
+Shots are refused while the player is dead, in a vehicle, in a cutscene, loading, or has a menu or the inventory open.
+
+### Throttles
+
+Defaults suit a small server: 6 captures per minute per player, 10 uploads per minute per player, 2 uploads at once server-wide, a pause above 64 players online for backfill, and a minimum gap between shot runs. Uploads are checked on the server (size, dimensions, token) and rejected when blank.
+
+### Troublesome List
+
+After `Config.Photos.maxAttemptsPerKey` (3) real failures a key goes to `data/trouble.json` with the reason, number of tries and date. Listed keys are skipped by automatic shots. A summary prints in the server console on every start. Clear one with a later successful shot, `/capture clothing <id> <slot> retake`, or `/capture trouble clear <key|all>`.
+
+### Cleanup Sweep
+
+Every 30 days (and once after start) photos unused for 90 days **and** not referenced by anything in the database are deleted. Only photos are deleted, never items. Set `Config.Photos.sweep.dryRun = true` to log without deleting.
+
+## /capture Commands
+
+Admin only (`pdd_inventory.admin`). The name is configurable in `Config.Photos.command`.
+
+| Command | Does |
+| - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture clothing <id\|me> <slot\|all> [retake]`</span> | Shoot a piece or everything worn. <span style={{ whiteSpace: 'nowrap' }}>`retake`</span> replaces an existing photo |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture weapon <id> <weapon\|all> [retake]`</span> | Shoot a weapon the player owns |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture clothing keys <id>`</span> | List the photo keys of what the player wears |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture clothing stats`</span> | Clothing photo counters |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture stats`</span> | Overall photo counters |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture sweep`</span> | Run the cleanup sweep now |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture purge all\|weapons [confirm]`</span> | Delete photos. Worn pieces are requeued. Needs <span style={{ whiteSpace: 'nowrap' }}>`confirm`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture trouble [clear <key\|all>]`</span> | Show or clear the troublesome list |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture diag [cleanup]`</span> | Step-by-step diagnosis of the studio |
+
+Purging deletes photos only. Clothing items are never deleted.
+
+## Debug Flags
+
+| Flag | Shows |
+| - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Debug`</span> | General client and server lines |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Clothing.debug`</span> | Every clothing read, change and report |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.debug`</span> | A timestamped capture trace |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.logSkips`</span> | A console line whenever a capture is skipped |
+
+With every flag off, non-admin players print nothing in F8. Admins still see their own `/capture` replies.
+
+## Public Exports
+
+For other scripts: `PhotoApiVersion()`, `PhotoKinds()`, `PhotoRequest(source, kind, key, opts)`, `PhotoExists(kind, key)` and `PhotoGet(kind, key)`.

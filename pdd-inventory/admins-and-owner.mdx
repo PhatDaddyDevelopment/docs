@@ -1,0 +1,69 @@
+---
+title: "Owner and Admins"
+description: "Who can use the admin panel and admin commands in PDD Inventory, without ACE."
+---
+
+# Owner and Admins
+
+Since 0.31.1 PDD Inventory decides who is an admin by **license**, never by ACE. A fresh install gives access to the owner and nobody else.
+
+| Role | Who | Can do |
+| - | - | - |
+| Owner | **Automatic:** the FiveM ID your server.cfg puts in <span style={{ whiteSpace: 'nowrap' }}>`group.admin`</span>. Extra owners: <span style={{ whiteSpace: 'nowrap' }}>`Config.Owner`</span>, <span style={{ whiteSpace: 'nowrap' }}>`set pdd_inventory_owner`</span>, or the console command <span style={{ whiteSpace: 'nowrap' }}>`invowner`</span>. The server console is always owner | Everything, plus the admin list, settings marked **Owner only**, and Reset EVERYTHING |
+| Admin with **Ownership perms** | An admin the server owner ticked | Everything the owner can do, except: remove or override the owner, change who the owner is, give or take ownership perms, remove someone else with ownership perms |
+| Admin | Licenses on the admin list (added by the owner in game, or listed in <span style={{ whiteSpace: 'nowrap' }}>`Config.Admins`</span>) | The admin panel and every admin command. Cannot add or remove anyone |
+
+## The Owner Is Automatic
+
+txAdmin writes this line into `server.cfg` for the account that set the server up (the one that added the license key):
+
+```
+add_principal identifier.fivem:1234567 group.admin #YourName
+```
+
+PDD Inventory asks the server's permission system whether a joining player's FiveM ID is in `group.admin` that way. If it is, that player is the owner. Nothing to add, nothing to claim. (Scripts cannot open server.cfg itself; the FiveM sandbox blocks the server folder, so the permission system is used instead.)
+
+<Warning>
+Every FiveM ID you put in `group.admin` with `add_principal identifier.fivem:...` becomes an owner. Add staff by license in the panel instead.
+</Warning>
+
+The switch **Owner from server.cfg** (Settings, Admin access, owner only) turns this off. Then use `invowner add <server id>` in the server console, `set pdd_inventory_owner "license:..."` in server.cfg, or `Config.Owner`.
+
+## Managing Admins (in game)
+
+Open `/invadmin` > **Settings** > **Manage admins** (owner, or an admin with ownership perms). Changes apply at once, no restart.
+
+* **Online players**: **Make admin** saves that player's license. The server reads it, nothing is sent from your PC.
+* **Add admin**: opens a popup. Pick an online player or type a license, then switch on what they may do under **Admin permissions**. Everything starts Disabled. Saving with nothing on shows "No permissions are set. Please update in Admin permissions." with a link to that section.
+* **Edit**: change a note or the permissions of an existing admin. Admins saved before 0.47.6 keep every permission.
+* **Permissions:** Open the admin panel (/invadmin), View pages, Money, Items, Clear inventories, Weapons, Player inventories, Master reset and restore, Maintenance sweep, Settings, Cooldowns, Edit content (shops, vending, searchables, items), Stashes and lockers, Open staff stashes, and Photo and item sync tools. The owner always has all of them and is the only one who can manage admins. Checked on the server for panel actions and commands.
+* **Remove**: click twice. Removing is permanent: they lose access at once.
+* **Ownership perms**: a checkbox only the server owner sees. Ticking it shows a warning first. Unticking applies at once.
+
+The list is saved in `data/admins.json` (one backup copy is kept). A broken file is ignored and kept as `admins.corrupt.json`; owners keep working.
+
+## Admins in config.lua
+
+`Config.Admins` in config.lua is a plain license list. At every start those licenses are **copied onto the in-game list** (marked *from config.lua*), so they show in the panel and stay admins even after an update zip replaces config.lua. Adding people in game is still the upgrade-safe way.
+
+If the owner removes a *from config.lua* admin in game, that removal is remembered: the next start does **not** add them back from config.lua (also delete the license from config.lua to keep it tidy). Adding them again in game undoes it. config.lua can never give ownership perms.
+
+## ACE
+
+ACE gives **nothing** in PDD Inventory. `pdd_inventory.admin` and `group.admin` no longer make anyone an admin. ACE is used for one thing only: finding the owner from the server.cfg line above.
+
+## Troubleshooting: the owner is not recognized
+
+Run this in the **server console** (txAdmin Live Console) while you are in game:
+
+```
+invowner check <your server id>
+```
+
+It says whether your FiveM ID is on your player (you must be signed in to a Cfx.re account in FiveM) and which server.cfg checks pass. To get in right away, whatever the reason:
+
+```
+invowner add <your server id>
+```
+
+That owner is saved in `data/owners.json` and survives updates.
