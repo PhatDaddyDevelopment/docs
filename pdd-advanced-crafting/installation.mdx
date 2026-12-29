@@ -14,7 +14,11 @@ resources/
     └── pdd_advanced-crafting/
 ```
 
-It needs `pdd_bridge` 1.17.4 or newer.
+It needs `pdd_bridge` 1.22.2 or newer.
+
+<Warning>
+  Older versions of `pdd_bridge` can refuse real gang members at gang-locked benches and recipes. If you edited `pdd_bridge/server/server_editable.lua`, change the stock `CustomServer.GetPlayerGang` to `return nil`.
+</Warning>
 
 ## Step 2: Add to server.cfg
 
@@ -62,9 +66,9 @@ These work from the server console only, not from chat or F8.
 | Command | What it does |
 |---|---|
 | <span style={{ whiteSpace: 'nowrap' }}>`craftowner who`</span> | Shows the current owner, with the ID masked |
-| <span style={{ whiteSpace: 'nowrap' }}>`craftowner reset`</span> | Clears the owner. Co-owners and admins stay |
+| <span style={{ whiteSpace: 'nowrap' }}>`craftowner reset`</span> | Clears the owner and the `add` list. Co-owners and admins stay |
 | <span style={{ whiteSpace: 'nowrap' }}>`craftowner check <id>`</span> | Shows a player's role and whether they can claim |
-| <span style={{ whiteSpace: 'nowrap' }}>`craftowner add <id>`</span> | Lets that player claim an unowned script |
+| <span style={{ whiteSpace: 'nowrap' }}>`craftowner add <id>`</span> | Lets that player claim an unowned script. Refused while there is an owner |
 | <span style={{ whiteSpace: 'nowrap' }}>`craftowner list`</span> | Lists players added with `add` |
 | <span style={{ whiteSpace: 'nowrap' }}>`craftowner remove <number>`</span> | Removes an entry from that list |
 

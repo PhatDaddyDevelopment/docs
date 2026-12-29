@@ -33,8 +33,10 @@ Config.Logging = {
 ```
 
 - **System** — `'discord'` for webhook logging, `'fivemanage'` for FiveManage integration
-- **WebhookAdminActions** — Receives admin events: XP changes, bench/recipe edits
+- **WebhookAdminActions** — Receives admin events: XP changes, bench and recipe edits, access and ownership changes, backup deletes
 - **WebhookPublicCrafting** — Receives public events: orders, failures, exploit attempts
+
+The logging switch in the tablet stops Discord, FiveManage and crafting logs. The tablet's admin log is always kept.
 
 ---
 

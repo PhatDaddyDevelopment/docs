@@ -40,6 +40,14 @@ description: "Common questions about PDD Advanced Crafting."
     Check that `alertDispatch` is enabled on the recipe and that `dispatchChance` is set above 0. Also ensure `pdd_bridge` has dispatch properly configured for your server's dispatch script.
   </Accordion>
 
+  <Accordion title="Real gang members are refused at a gang-locked bench.">
+    Update `pdd_bridge` to 1.22.2 or newer. If you edited `pdd_bridge/server/server_editable.lua`, change the stock `CustomServer.GetPlayerGang` to `return nil`.
+  </Accordion>
+
+  <Accordion title="I deleted the admin file and the admins came back.">
+    The script keeps a backup copy and restores from it. Remove people on the **Admins** page of the tablet instead.
+  </Accordion>
+
   <Accordion title="Admins can't access locked benches.">
     The owner and co-owners can open any bench at any time. Admins can too while **Settings > Gameplay > Admins skip bench locks** is on, which only the owner can change. Check that the person is listed on the **Admins** page of the tablet. A bench that is switched off is not placed in the world for anyone.
   </Accordion>
