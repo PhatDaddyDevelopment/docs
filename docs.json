@@ -50,6 +50,16 @@
                 ]
               },
               {
+                "group": "PDD Advanced Admin",
+                "expanded": false,
+                "pages": [
+                  "pdd-advanced-admin/overview",
+                  "pdd-advanced-admin/installation",
+                  "pdd-advanced-admin/configuration",
+                  "pdd-advanced-admin/commands"
+                ]
+              },
+              {
                 "group": "PDD Advanced AIServices",
                 "expanded": false,
                 "pages": [
