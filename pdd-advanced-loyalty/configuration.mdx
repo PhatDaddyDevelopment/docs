@@ -75,17 +75,15 @@ Config.Discord = {
 
 ---
 
-## Permissions
+## Admins
 
-```lua
-Config.Permissions = {
-    Licenses = {
-        "license:YOUR_LICENSE_HASH_HERE"
-    }
-}
-```
+Admins are managed in the admin panel under **Settings > Admins**, not in `config.lua`.
 
-CFX license hashes that have full admin access to the system. Add multiple entries for multiple admins.
+| Role | Starts with | Can manage |
+|---|---|---|
+| Owner | Everything | Co-owners and admins |
+| Co-owner | Every power (the owner can switch each off) | Admins, if allowed |
+| Admin | Admin panel access only | Nobody |
 
 ---
 

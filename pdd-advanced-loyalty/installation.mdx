@@ -36,16 +36,10 @@ Config.Discord = {
     TransactionWebhook  = "YOUR_TRANSACTION_WEBHOOK_HERE",
     AdminWebhook        = "YOUR_ADMIN_WEBHOOK_HERE"
 }
-
-Config.Permissions = {
-    Licenses = {
-        "license:YOUR_LICENSE_HASH_HERE"
-    }
-}
 ```
 
 <Warning>
-  Never share your `config.lua` publicly. It contains your Discord bot token and CFX license hash.
+  Never share your `config.lua` publicly. It contains your Discord bot token.
 </Warning>
 
 ## Step 4 — Add to server.cfg
@@ -65,3 +59,19 @@ Tables are created automatically on first start. No manual SQL import needed.
 <Check>
   If the resource starts without errors in the console, you're good to go.
 </Check>
+
+## Step 6 — Claim Ownership
+
+Join your server and open the admin panel. The first qualified person to open it becomes the owner.
+
+<Warning>
+  Do this yourself right after installing, before other staff join. Ownership locks to that person and can only be reset from the server console.
+</Warning>
+
+Qualified means you have the `command` ace (for example through `group.admin`), or your server ID was added from the server console:
+
+```
+loyaltyowner add <server id>
+```
+
+When updating, keep your existing `data/` folder. It holds your shop, battle pass and admin roles.

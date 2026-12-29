@@ -5,7 +5,7 @@ description: "All available commands in PDD Advanced Loyalty."
 
 ## Admin Commands
 
-All admin commands require your CFX license to be listed in `Config.Permissions.Licenses`.
+These commands work from the server console, or in game with the **Players** power in the admin panel.
 
 | Command | Usage | Description |
 |---|---|---|
@@ -17,6 +17,19 @@ All admin commands require your CFX license to be listed in `Config.Permissions.
 <Info>
   Command names are configurable in `config.lua` under `Config.Commands`.
 </Info>
+
+## Ownership Command
+
+Server console only.
+
+| Usage | Description |
+|---|---|
+| <span style={{ whiteSpace: 'nowrap' }}>`loyaltyowner who`</span> | Show the current owner |
+| <span style={{ whiteSpace: 'nowrap' }}>`loyaltyowner reset`</span> | Clear the owner so ownership can be claimed again |
+| <span style={{ whiteSpace: 'nowrap' }}>`loyaltyowner add <server id>`</span> | Let that player claim ownership |
+| <span style={{ whiteSpace: 'nowrap' }}>`loyaltyowner list`</span> | List players added this way |
+| <span style={{ whiteSpace: 'nowrap' }}>`loyaltyowner remove <n>`</span> | Remove an entry from that list |
+| <span style={{ whiteSpace: 'nowrap' }}>`loyaltyowner check <server id>`</span> | Check whether a player qualifies |
 
 ## Player Commands
 
