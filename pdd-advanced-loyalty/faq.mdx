@@ -15,7 +15,7 @@ description: "Common questions about PDD Advanced Loyalty."
   </Accordion>
 
   <Accordion title="Can I run this alongside other loyalty or VIP scripts?">
-    It depends on the other script. PDD Advanced Loyalty manages its own tables and does not modify your framework's core tables. Conflicts are only likely if another script uses identical command names — which can be resolved via `Config.Commands`.
+    It depends on the other script. PDD Advanced Loyalty manages its own tables and does not modify your framework's core tables. Conflicts are only likely if another script uses identical command names — which can be resolved under **Settings > Server > Staff commands**.
   </Accordion>
 </AccordionGroup>
 
@@ -23,7 +23,7 @@ description: "Common questions about PDD Advanced Loyalty."
 
 <AccordionGroup>
   <Accordion title="Where do I put my server logo?">
-    Drop your logo into `html/assets/` and update `Config.Branding.LogoImage` with the filename. You can also just rename your file to `server_logo.png` to replace the existing one.
+    Open **Settings > Server** and paste a picture link into **Logo picture link**. You can also drop a file into `html/assets/` and type its name there, or name it `server_logo.png` to replace the existing one.
   </Accordion>
 
   <Accordion title="How do I add admins?">
@@ -43,7 +43,7 @@ description: "Common questions about PDD Advanced Loyalty."
   </Accordion>
 
   <Accordion title="Discord webhooks aren't firing">
-    Double-check your `BotToken`, `GuildID`, and webhook URLs in `config.lua`. Ensure your bot has the correct permissions in your Discord server.
+    Open **Settings > Discord and logs** as the owner and check that the player log and admin log webhooks show **Set**. If they do, paste fresh webhook links over them and save.
   </Accordion>
 
   <Accordion title="I updated pdd_bridge but things are still broken">

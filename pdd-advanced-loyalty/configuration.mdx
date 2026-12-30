@@ -1,115 +1,54 @@
 ---
 title: "Configuration"
-description: "Full breakdown of config.lua options."
+description: "Every setting in the PDD Advanced Loyalty admin panel."
 ---
 
-## Locale
+All settings are in the in-game admin panel. You do not edit any files. Changes apply when you save, with no restart.
 
-```lua
-Config.Locale = 'en'
-```
+<Info>
+  Updating from 4.0.x? Keep a copy of your old `config.lua` and enter its values in the admin panel once.
+</Info>
 
-Sets the active language for all UI strings.
+## Server
 
-| Value | Language |
+**Settings > Server.** Needs the **Server settings** permission.
+
+| Setting | What it does |
 |---|---|
-| `en` | English |
-| `es` | Spanish |
-| `fr` | French |
-| `de` | German |
-| `it` | Italian |
-| `pt` | Portuguese |
-| `ru` | Russian |
-| `ar` | Arabic |
-| `zh` | Chinese |
-| `ja` | Japanese |
+| Server name | Shown at the top of the tablet |
+| Discord invite link | Shown on the tablet and in referral messages |
+| Language | English, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese or Japanese. The admin panel stays in English |
+| Logo picture link | A link that starts with `https://`, or a picture name from the assets folder. Leave blank to use `server_logo.png` |
+| Use a different folder | Item picture folder. Leave blank and your inventory's pictures are picked automatically |
+| Staff commands | Rename the four coin commands |
+| Remove data for deleted characters | Clears loyalty data for characters that no longer exist, when the server starts. Off by default |
 
----
+<Warning>
+  After renaming a command, update your Tebex package commands to match. The old name stops delivering.
+</Warning>
 
-## Branding
+<Note>
+  Plain ESX inventory has no item pictures. Use an inventory that includes them, such as `ox_inventory`.
+</Note>
 
-```lua
-Config.Branding = {
-    ServerName  = "Your Server Name",
-    DiscordLink = "discord.gg/yourlink",
-    LogoImage   = "assets/server_logo.png"
-}
-```
+## Discord and Logs
 
-- **ServerName** — Displayed in the UI header
-- **DiscordLink** — Shown in UI footer/links
-- **LogoImage** — Path to your server logo inside `html/assets/`
+**Settings > Discord and logs.** Owner only. Saved keys are never shown again.
 
----
-
-## Inventory Image Path
-
-```lua
-Config.InventoryImagePath = "nui://qb-inventory/html/images/"
-```
-
-Points to your inventory script's image folder for item icons in the shop.
-
-| Inventory | Path |
+| Setting | What it does |
 |---|---|
-| qb-inventory | `nui://qb-inventory/html/images/` |
-| qs-inventory | `nui://qs-inventory/html/images/` |
-
----
-
-## Discord Integration
-
-```lua
-Config.Discord = {
-    BotToken           = "YOUR_DISCORD_BOT_TOKEN_HERE",
-    GuildID            = "YOUR_GUILD_ID_HERE",
-    TransactionWebhook = "YOUR_TRANSACTION_WEBHOOK_HERE",
-    AdminWebhook       = "YOUR_ADMIN_WEBHOOK_HERE"
-}
-```
-
-- **BotToken** — Your Discord bot token for role/guild lookups
-- **GuildID** — Your Discord server ID
-- **TransactionWebhook** — Webhook URL for purchase/transaction logs
-- **AdminWebhook** — Webhook URL for admin action logs
-
----
+| Bot token | Shows Discord profile pictures |
+| Player log webhook | Purchases, rewards and codes |
+| Admin log webhook | Every change made by staff |
+| Send logs to Fivemanage | Also sends both kinds of log to Fivemanage. Off by default |
+| Logs token | Your Fivemanage (Arkser) token with the Logs scope |
 
 ## Admins
 
-Admins are managed in the admin panel under **Settings > Admins**, not in `config.lua`.
+**Settings > Admins.**
 
 | Role | Starts with | Can manage |
 |---|---|---|
 | Owner | Everything | Co-owners and admins |
-| Co-owner | Every power (the owner can switch each off) | Admins, if allowed |
+| Co-owner | Every permission (the owner can switch each off) | Admins, if allowed |
 | Admin | Admin panel access only | Nobody |
-
----
-
-## Admin Commands
-
-```lua
-Config.Commands = {
-    GiveVIP   = "givevip",
-    RemoveVIP = "removevip",
-    GivePT    = "givept",
-    RemovePT  = "removept"
-}
-```
-
-Rename any command to avoid conflicts with existing resources.
-
----
-
-## Database Sweep
-
-```lua
-Config.Database = {
-    EnableSweep      = true,
-    MainPlayerTable  = "players",
-    IdentifierColumn = "citizenid"
-}
-```
-
-When enabled, automatically purges loyalty data for players who no longer exist in your main player table. Keeps your database clean.

@@ -5,17 +5,17 @@ description: "All available commands in PDD Advanced Loyalty."
 
 ## Admin Commands
 
-These commands work from the server console, or in game with the **Players** power in the admin panel.
+These commands work from the server console, or in game with the **Players** permission in the admin panel.
 
 | Command | Usage | Description |
 |---|---|---|
-| `/givevip` | `/givevip [id] [days]` | Grant a player VIP status for X days |
-| `/removevip` | `/removevip [id]` | Remove VIP status from a player |
-| `/givept` | `/givept [id] [amount]` | Give a player playtime points |
-| `/removept` | `/removept [id] [amount]` | Remove playtime points from a player |
+| `/givevip` | `/givevip [character ID] [amount]` | Give a player VIP Coins |
+| `/removevip` | `/removevip [character ID] [amount]` | Remove VIP Coins from a player |
+| `/givept` | `/givept [character ID] [amount]` | Give a player Playtime Coins |
+| `/removept` | `/removept [character ID] [amount]` | Remove Playtime Coins from a player |
 
 <Info>
-  Command names are configurable in `config.lua` under `Config.Commands`.
+  You can rename these under **Settings > Server > Staff commands**. No restart is needed.
 </Info>
 
 ## Ownership Command
