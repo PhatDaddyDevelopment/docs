@@ -75,3 +75,19 @@ loyaltyowner add <server id>
 ```
 
 When updating, keep your existing `data/` folder. It holds your shop, battle pass and admin roles.
+
+## Step 7 — Set Up Fivemanage Logging (Optional)
+
+The script can send its logs to Fivemanage, which is now called [Arkser](https://arkser.com).
+
+1. Sign in to your Arkser dashboard.
+2. Open **API Keys** (older guides call this page **Tokens**).
+3. Create a key with the **Logs** scope and name it something you will recognize, such as `Loyalty Logs`.
+4. Copy the key.
+5. In game, open the admin panel, go to **Settings**, paste the key into the log token field and save.
+
+Logs arrive in a dataset named `loyalty`. You do not need to create it first: Arkser creates a new dataset when the first log arrives. If your plan or workspace settings block that, create a dataset named `loyalty` in the dashboard.
+
+<Warning>
+  Treat the token like a password. Never share it or post it in a screenshot.
+</Warning>
