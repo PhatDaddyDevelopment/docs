@@ -13,7 +13,7 @@ All settings are in the in-game admin panel. You do not edit any files. Changes 
 
 On a fresh install, the starting shop, deal, battle pass and referral items are matched to your inventory. An item is used only when your server has it and has a picture for it. Otherwise a bandage, phone or radio takes its place. Updates never change your own shop items.
 
-A fresh install also starts a 30-day battle pass season that renews automatically, with three ways to earn XP: a daily check-in, each hour in the city and the first shop buy of the day. Edit or remove any of them under **Battlepass**.
+A fresh install also starts a 30-day battle pass season that renews automatically, with three ways to earn XP: a daily check-in, each hour in the city and the first shop buy of the day. Edit or remove any of them under **Battlepass**. Level 1 needs 1,000 XP and each level after it needs 50 more.
 
 ## Server
 
@@ -44,10 +44,16 @@ A fresh install also starts a 30-day battle pass season that renews automaticall
 | Setting | What it does |
 |---|---|
 | Bot token | Shows Discord profile pictures |
-| Player log webhook | Purchases, rewards and codes |
-| Admin log webhook | Every change made by staff |
-| Send logs to Fivemanage | Also sends both kinds of log to Fivemanage. Off by default |
+| VIP log webhook | VIP Coin purchases, store deliveries and promo codes |
+| Playtime log webhook | Playtime Coin purchases, store deliveries and promo codes |
+| Battlepass log webhook | Reward claims, level skips, Premium Pass and XP codes |
+| Referral log webhook | Codes used and referral rewards |
+| Gift log webhook | Coins sent with Gift a Friend |
+| Admin log webhook | Every change made by staff, including coins given by hand |
+| Send logs to Fivemanage | Sends every log that has no Discord webhook to Fivemanage. Off by default |
 | Logs token | Your Fivemanage (Arkser) token with the Logs scope |
+
+Each log goes to one place. A log with a Discord webhook goes to Discord only, and a log without one goes to Fivemanage when the switch is on. Select **Install help** on the Fivemanage card for the setup steps in game.
 
 ## Admins
 

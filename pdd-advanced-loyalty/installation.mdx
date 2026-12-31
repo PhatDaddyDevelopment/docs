@@ -64,13 +64,13 @@ Open the admin panel and go to **Settings**.
 | Tab | What you set there |
 |---|---|
 | **Server** | Server name, Discord invite link, language, logo, item pictures, staff command names and cleanup |
-| **Discord and logs** | Bot token, player log webhook, admin log webhook and Fivemanage logs. Only the owner sees this tab |
+| **Discord and logs** | Bot token, six Discord log webhooks and Fivemanage logs. Only the owner sees this tab |
 
 Saved keys stay on the server and are never shown again. To change one, paste the new one over it.
 
 ## Step 8 — Set Up Fivemanage Logging (Optional)
 
-The script can send its player and admin logs to Fivemanage, which is now called [Arkser](https://arkser.com).
+The script can send its logs to Fivemanage, which is now called [Arkser](https://arkser.com). Each line holds what happened, character names, amounts and which log it belongs to. Keys and webhooks are never sent. The same steps are in game under **Install help** on the Fivemanage card.
 
 1. Sign in to your Arkser dashboard and open your workspace.
 2. Select **API Keys**.
@@ -78,6 +78,10 @@ The script can send its player and admin logs to Fivemanage, which is now called
 4. Copy the token.
 5. In game, open **Settings > Discord and logs**, paste it into **Logs token** and select **Save** on that card.
 6. Turn on **Send logs to Fivemanage**.
+
+<Info>
+  You can mix Fivemanage and Discord. Any log with a Discord webhook goes to Discord only. Leave a webhook empty to send that log to Fivemanage.
+</Info>
 
 Logs arrive in a dataset named `default`. You do not need to create it first: Arkser creates a new dataset when the first log arrives. If your plan or workspace settings block that, create a dataset named `default` in the dashboard.
 
