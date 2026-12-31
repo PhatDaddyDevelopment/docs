@@ -1,0 +1,446 @@
+---
+title: "Changelog"
+description: "Version history of PDD Inventory."
+---
+
+# Changelog
+
+Newest first. Condensed from the update logs.
+
+## 0.58.4
+
+* Trunk tab icon redrawn as a straight rear view of a car with the lid open, a bag and a box inside.
+
+## 0.58.2
+
+* Help, Settings and Admin are bare glossy icons in the top bar: a blue question mark orb, a silver cogwheel and a yellow shield. Each has its own shape and a text label on hover.
+* Trunk tab icon redrawn to match the glove box.
+
+## 0.58.1
+
+* New `/testmode` command and a Test mode button on the Vending page. The owner, or an admin who can reset cooldowns, can skip the police rules for themselves only. Police alerts still go out. It ends when they leave and at every restart.
+
+## 0.58.0
+
+* Full code and exploit check with fixes for robbery sessions, duplicated cash and ammo, slow database saves, backpack links, and renamed admin commands.
+* Vending break-in officers default is now 1. Saved machines keep their own number.
+* Player slider **Space above the taskbar** under Look > Size and Layout.
+
+## 0.57.x
+
+* Weapon wear, jams, repair kit and `/fixgun`. Off by default.
+* Trunk and glove box sizes by vehicle class and model, with an optional fixed slot.
+* Player Help has 12 topics, and the owner can edit, hide or restore them. Admin Help has a built-in admin guide with an Owners section.
+* Vending admin polish: hours dropdowns, stock ranges, cooldowns and limits for each player or the whole server.
+* Look drawer and Help pop-up use real folder tabs.
+
+## 0.56.x
+
+* Settings has a page list on the left, closed sections that open one at a time, a pinned Save bar with search, and Reset this page. Units are written in words.
+* My Screen page, Missing images pop-up and the admin shield button.
+* Item decay pauses while a player is offline unless you switch that on.
+
+## 0.55.0
+
+* Item decay with a per-item shelf life, a freshness bar, and Spoiled Food and Spoiled Drink. Off by default.
+
+## 0.54.x
+
+* The street file is gone. Street item names, the items the script creates, and robbery defaults are now in Settings > Vending and Search.
+* Missing photo files print one short summary line instead of one line each.
+* Stacks that differ only by empty details now merge. The Sort menu has five rows.
+
+## 0.53.x
+
+* Failed photo runs pause quietly and recheck on their own (default every 30 minutes). Nobody needs to relog.
+
+## 0.52.0
+
+* Sort button for bags, with an owner switch.
+
+## 0.51.0
+
+* Master item catalog: items other scripts ask for by name get the stock label, weight and image even if your server doesn't have them. Switch it off in Settings.
+
+## 0.50.1
+
+* **Importing from your old inventory:** `/itemsync import <ox|qb|esx>` is a dry run that shows how many items would be added. `/itemsync import <ox|qb|esx> apply` (owner only) adds the items pdd_inventory does not have yet. It never overwrites or deletes anything and can be repeated safely. Rename your old ox_inventory folder to `ox_inventory_old` instead of deleting it. See [Installation](/pdd-inventory/installation).
+* The install guide has a new section, Importing From Your Old Inventory: ox_inventory, ESX, QB-Core.
+* The release package no longer contains the docs folder. All documentation lives here.
+
+## 0.49.1
+
+* 40 mechanic items added (servicing, engines, EV, drivetrain, tuning, cosmetic, nitrous, repair, performance, mechanic tablet, gearbox).
+
+## 0.49.0
+
+* New layout: the files you edit are in `shared/` (`items.lua`, `weapons.lua`, `shops.lua`, `street.lua`, `clothing.lua`). Every saved JSON file is now in `data/`. The `storage/` folder holds photos only.
+* Item sync imports your framework's item list once and stamps it. Later runs only compare. `/itemsync adopt` re-imports on purpose after a framework change.
+* Saved settings from older versions are not migrated. Copy the files you want to keep from `storage/` to `data/` before the first start, and re-add your owner with `invowner add <server id>`.
+
+## 0.48.4
+
+* Robbery limits now count everything the robber can reach. A pistol or cash in the victim's trunk, glove box or backpack is no longer refused when their pockets are empty, and "all" really means all.
+* Dumpsters and vending machines can no longer be farmed by a modified client sending a slightly shifted position. Hourly search and break-in limits now follow the character, so relogging does not reset them.
+* Vending machine robbery cash is never lost with full pockets. It drops at your feet and the notice says so.
+* Staff Actions now logs chat commands (/giveitem, /removeitem, /setitem, /clearinv, /openstash), every shop change, and admin permission changes. A refused action is no longer logged as done.
+* Police searches, confiscations, returns and car break-ins are now logged to Illegal Activities.
+* Discord webhook batches stay under Discord's 6,000 character limit, a refused batch is retried in smaller pieces, a request that never answers no longer blocks its channel, and long text is cut on a whole character.
+* Errors and warnings now reach the Diagnostics channel. Its Warnings switch now really ships OFF.
+* A value you edit in config.lua is now the default the panel and the players get.
+* Auto pay for rented lockers and stashes only charges the accounts the site accepts, in the site order. The internal backpack id is no longer sent to the screen. The shop stock file stops growing.
+* Opening the Trunk tab of a robbery while it is already showing no longer closes it.
+
+## 0.48.1
+
+* **Saved before every restart.** A txAdmin restart or stop, a scheduled restart, and a resource stop now save every inventory and worn-clothing record at once, and the console shows one line per online player plus a summary (Settings > Logging, on by default).
+* Fixed item duplication while an inventory or stash is being saved and closed, and when two players open the same storage at the same moment.
+* Fixed cash being deleted when your pockets were full (QBox): it now waits, tells you, and arrives when there is room.
+* Fixed Shops off locking everyone out of /invadmin after a restart.
+* Admins now need the matching permission to search players and open vehicles and storage.
+* Fixed the ConfiscateInventory and ReturnInventory exports always returning false.
+* A site or stash changed from Rent to Buy no longer locks existing renters out. A damaged inventory row is never saved over. A failed save is retried. Sold stashes are known from the first second after a start.
+
+## 0.48.0
+
+* **Webhook logging** (Phase E). Six channels to Discord or FiveManage: Illegal Activities, Staff Actions, Money Transactions, Gives or Drops, Security Flags, Diagnostics. Each has its own card in Settings > Webhooks (owner only): switch, link, Send test, what to send, safety rules. Everything ships off. See [Webhook logging](/pdd-inventory/webhooks).
+* Nothing is stored on the server. Events leave in batches, retry with backoff, merge repeats, and drop the oldest lines if a webhook stays down.
+* Safety rules are log only. They post a flag to Security Flags and never block or punish anyone.
+* Webhook links are secrets: never shown again, never logged, and kept by Reset all defaults.
+
+## 0.47.9
+
+* Phone items renamed: `phone` is now "Classic S26" and `iphone` is "Studio 18 Max", with new descriptions. Item codes unchanged. The new names win over names read from the framework.
+
+## 0.47.8
+
+* New item `alphanumeric_pager` (Crafting Pager), with its own image. Added to the QB-Core, QBox and ESX item sets.
+
+## 0.47.7
+
+* New item `phone_cracker` (Phone Cracker Kit) for pdd_phone, with its own image. Added to the QB-Core, QBox and ESX item sets.
+* All item images recompressed (about 3 MB smaller download).
+
+## 0.47.6
+
+* Police raids is one card: raid time, cooldown, Required items (Storm ram, Warrant, custom item), warrant options, Schedule (days and server time) and limits. "After the raid / Open time" is gone.
+* New item `raid_warrant`, `/warrant` command and `IssueRaidWarrant` export. Each stash and locker site can choose its own "Raid needs".
+* Stashes and locker sites have one For sale selector: Not for sale, Buy or Rent. Stashes get a Pricing tab. Auto pay for rent (buyer toggle plus warning text).
+* Rent that runs out only locks. A new owner-run Maintenance sweep in Settings removes lapsed lockers and old locker backups (dry run, typed word, backup first).
+* New stash mode Server admins (staff stash, every take and put logged).
+* Admin permissions in the Add/Edit admin popup (Enabled/Disabled toggles, all Disabled for new admins, existing admins keep everything).
+* Includes everything from 0.47.5.
+
+## 0.47.5
+
+* Item-name lists (blacklists, per-bag blacklists and similar) are now a scrollable list: type a name and Add above, one item per row below, red X at the right of each row (with confirm). Six rows show, then it scrolls.
+* Remove stash and Remove site have their own Remove card.
+* Assign, Edit and Delete are small icon buttons on each stash and locker site row.
+* Player Look panel: Reset sits in its own section under the tabs, with a short description.
+* Renamed tabs: Users (stash and locker), Raids and Robberies, Pricing, Stock and Prices, Search and Robbery, Size and Layout. Settings areas and tab names are title case.
+* Script only is now Third-party script (dev required).
+* All break-in wording is now robbery or rob (admin panel, prompts, alerts, docs). Saved settings keep working; no config keys changed.
+* Spacing: tinted blocks and lists inside cards get the standard gap above and below.
+
+## 0.47.3
+
+* New phone items in all three item sets: Power Bank (`powerbank`), BudZ Earbuds (`earbuds_budz`), FruitPodz Earbuds (`earbuds_fruity`), and the Fruity Phone (`iphone`) for Qbox and ESX. `phone` already existed everywhere.
+* Item images refreshed from the new master set (smaller download, new phone art, 512 x 512 phone and earbuds art).
+* QB-Core items that pointed at image files we do not ship now show their picture (14 items such as Advanced Repairkit, Bag of Coke, Meth, Trojan USB). The inventory also falls back to the item name when a framework names a missing file.
+* Phones (`phone`, `iphone`) cannot be robbed or confiscated by default.
+
+## 0.47.4
+
+* Player Look panel: the Reset tab is now a real orange button with a text label (no bullet). It opens the same Reset menu.
+
+## 0.47.2
+
+Includes everything from the 0.47.1 test builds.
+
+* Popups stay open until Cancel, X, Save or Esc. Clicking outside never closes them.
+* Stash "Who can open it": Player only, Job or gang, One player, Script only. New Assign button sets it for one player (online, or a typed character ID or license) or a job or gang.
+* Stashes and Lockers: Assign, Edit and Delete under the New button. The rules entry sits first in the list. Each ships with one disabled sample you can delete.
+* Two switches per stash and locker site: Raidable by police and Can be robbed by civilians, both off by default. The rules pages set the defaults new ones start with.
+* Raid cooldown (24 hours by default, per stash or locker, kept across restarts) with Reset raid cooldowns. Break-in cooldown is kept across restarts too.
+* Raids tab: Police jobs, Who can break in (Civilians, Gangs, civilian jobs), Police alert with GPS and a map blip for officers (2 minutes by default). Alerts are now sent by the server, and stashes and lockers fire the alert event like vending machines. Vending alerts got the GPS switch too.
+* Locker sites can take Cash, Bank and Dirty money.
+* Backpacks: Blacklisted items per bag and for all bags, each kind of stackable item counts as one toward Most items, and the allow list is no longer shown.
+* Stash and locker site code names are made from the label. New export `OpenNamedStash(src, name)` opens a stash by its code name.
+* Coordinates can be typed or pasted (x, y, z) everywhere a position is set.
+* Sidebar order: Weapons, Backpacks, Stashes, Lockers, Raids, Customization.
+
+## 0.47.0
+
+* The Storage tab is now four tabs, laid out like Vending: Stashes, Backpacks, Lockers and Raids. Each has quick-launch buttons on top, a clean list, sub-tabs and section cards.
+* New Raids tab: police raid and break-in rules shared by every stash and locker site (jobs and rank, raid item, times, chances, police needed, alert).
+* Each stash and each locker site has its own "Police can raid it" and "Civilians can break in" switches (off by default), and can ask for another item instead of the storm ram, like a warrant.
+* Job and gang stashes can be raided or broken into at their spot.
+* Backpacks: police can search them and civilians can rob them through a new Backpack tab, on by default with no item. Each bag size can switch either off or ask for an item.
+* Sheriff added to the default police search jobs.
+
+## 0.46.0
+
+* Storage lockers. Make locker sites on the Storage page: position, how many lockers, lockers per player, slots and weight per locker, buy or rent, price and which money pays (cash, bank, dirty money), and a rental period of 1, 7 or 30 days or a custom number of days or weeks.
+* Sites can be limited to jobs, gangs, an item or citizen IDs. The buyer sets a 4 to 6 digit PIN, and anyone with the unit number and PIN can open the locker. Owners open their own without it.
+* Rent that runs out locks the locker. Nothing inside is ever deleted: the owner pays to open it again.
+* Police raids with the storm ram (QB-Core `police_stormram`; added for QBox and ESX when missing). Raid jobs and minimum grade are set in the panel, police and sheriff at grade 2 by default. Raids ship off.
+* Break-ins by other players, with an item, time, success chance, officers needed, police alert and a cooldown. Ships off.
+* Owned lockers list on the Storage page: Open storage (view only unless you are the owner), Delete (items are backed up to a file first) and Give a locker.
+* New config block `Config.Lockers` (off by default).
+
+## 0.45.0
+
+* New Storage tab in the admin panel. Stashes: add, edit, switch off or remove them, set slots, weight, who opens them (each player, a job or gang, or a script) and where. Backpacks: size, weight, most items and blacklisted items, plus an Enabled switch that works at once. Shared rules: default stash size and the blacklisted items a container refuses. Storage lockers show as Soon.
+* Changes are saved by the panel and win over config.lua. A reset or master reset brings back what config.lua says.
+* New config key `Config.BackpacksEnabled` (default on).
+
+## 0.44.0
+
+* Fixed: a switch you turned OFF in Settings that is ON by default showed as ON again in the panel, and players kept getting the ON value. It now shows and applies OFF.
+* Fixed: those OFF switches also came back ON after a server restart. Saved OFF switches now survive restarts.
+* Fixed: the shipped defaults file had a wrong value for the inventory actions per second limit (1000 instead of 15).
+* Settings lists (jobs, blacklists) are now copied when applied, so another script editing a list can no longer change the saved default.
+
+## 0.43.1
+
+* The Emergency jobs rules moved to sit between the Models box and the This type card on each searchable type. They are still global.
+* New refusal lines: "Seriously, officer?" or "Badge on. Hands off." (random) when an emergency job is blocked from robbing a vending machine, and "Trash can wait, officer." when blocked from searching.
+
+## 0.43.0
+
+* Emergency jobs (police, EMS, fire) get two rules at the top of the Searchables page. Robbing vending machines: Allowed or Blocked, on or off duty. Searching: Allowed, Off duty only, or Blocked. Both are checked on the server, and both default to Allowed.
+* The job list the rules apply to is in Settings, Shops and street.
+
+## 0.42.0
+
+* Facing a search or break-in: you now turn toward the middle of the object and the final heading is set outright, so the animation never starts facing away.
+* Capture prop: matches only what the beam really hits, uses the same ray as the worldsearch picker, shows the real model name and hash, says "That is part of the map. It cannot be picked." for baked-in map pieces, and press H to list everything near the beam (also printed to F8).
+* Master reset now copies the shops list, shop stock, searchables and vending types, and who searched what, along with settings, item edits and the server look, before it wipes anything.
+* Help: the ENABLED / DISABLED switch applies instantly.
+* Renamed: New vending model, New searchable model, New custom searchable (and Add vending model on Home).
+* Settings: space between the search bar and the first card. One shared spacing rule now covers bars, search rows and cards on every page.
+* Home: Commands (bigger) sits beside Recent actions.
+
+## 0.41.0
+
+* Dumpsters is now Searchables everywhere you read it (sidebar, Home, popups, messages). Existing container types stay as they are.
+* Searchables and Vending: "Clear search history" is now "Reset cooldowns". Reset all defaults and Reset cooldowns open a confirm popup that names what they do. The testing card is one even row (Reset nearest model, Reset mine, Reset all players) with a short line under each, and the typed RESET now lives in the confirm popup.
+* Weapons page: the cards read "Weapons carried by `<player>`" and "Give a weapon to `<player>`".
+* Help page: an ENABLED / DISABLED knob sits on the Save row. Disabled hides the ? button for players as soon as you save, and it survives restarts.
+* The black number circles are gone from every section header.
+* Settings: a Save and Exit without saving bar stays pinned at the top while you scroll. Changes are staged until you press Save. "Tablet (this PC only)" is now "Tablet settings (your view only)". Even spacing between intro lines and the first card on every page.
+* Capture prop now finds bushes, trees and other map objects, switches to first person while you aim, and draws a thick bright beam with an impact dot and ring.
+* Searching a container or search spot, and breaking into a vending machine, now turns you to face it and fixes your spot. Standing in the air, in a vehicle, or stepping away cancels it.
+
+## 0.40.0
+
+* New admin Weapons page: pick any player online (name, ID, job, weapon count) to see the weapons they carry with serial number, loaded ammo, condition and attachments. Give a weapon (with starting ammo) or take one away. Every action is logged in Recent actions and takes the weapon's slot and serial, never an internal ID.
+* Owner and stolen flags show on a weapon once that data exists. Weapon ownership tracking is planned for a later update.
+* Sidebar is now Home, Items, Shops, Vending, Dumpsters, Weapons, Customization (Help and Settings stay pinned). The Clothing "Soon" tab is gone: clothing photos stay on the commands and Home quick actions.
+* Home "Add weapon" now opens the Weapons page.
+
+## 0.39.3
+
+* Customization > Look: Reset to defaults now resets only the server look (colors, fonts, sizes, theme, what players may change, locks), after two warnings. Settings, shops, items, icons and help topics are never touched. The only total reset is Settings > Reset EVERYTHING.
+* Customization > Icons: new Reset all icons to default (owner). Our default icons are built in and never deleted; an upload only replaces the active icon.
+* Settings: clicking an area tab no longer jumps the page. Any redraw on the same page now keeps its scroll position.
+* Settings layout: Tablet card with the controls on the right, Photos buttons in an even 2 x 2 grid, area tabs in their own "Settings areas" card, and the resets in their own card with a red divider before Reset EVERYTHING.
+
+## 0.39.2
+
+* New item popup: Stacks and Close the inventory after use sit side by side with a short hint under each; the QBox file option has its own row below.
+* Customization: the Dark/Light theme colors drop-down and the Presets box are much narrower (the Presets box holds two digits).
+* "Clear break-in history" on Vending is now "Reset break-in cooldown" (one line, wider button).
+
+## 0.39.1
+
+* New item and New shop popups are tidier: grouped options line up on the left with a short hint under each, and the QBox file detail moved into an info hover.
+* Vending and container types: "Reset this type to default" is now "Reset all defaults", and the confirm names the type ("you are about to reset all defaults to Drink machine").
+* Shops list: Search now sits under Previous and Next, above Teleport.
+* Customization: "Discard changes" is now "Exit without saving" (drops unsaved edits and goes Home), also on Help topics. "Reset to config.lua" is now "Reset to defaults" (owner only): it takes the whole inventory back to out of the box after two warnings, and saves copies of the wiped settings, item edits and server look in the storage folder first.
+* Small boxes and drop-downs no longer stretch across the whole admin window.
+
+## 0.39.0
+
+* One create popup for everything the panel creates: New item, New vending type, New container type, New search spot and New shop. The same popup opens from the page button and from the Home quick actions. It holds the creation fields only; stock, prices, loot and break-in stay on the page and are filled in after Create. Create closes the popup and selects the new entry in the list. Esc or X cancels, Enter creates, and long forms scroll inside the popup.
+* The old side panel for new items and the inline name box for new vending and container types are gone.
+* Commands list: the code sits on its own line with the description full width underneath, so rows are about half as tall.
+* Command runner: toggle fields (like Retake) line up with the other boxes in every form.
+* Shipped settings baseline (`storage/config_defaults.json`) now lists every setting in the panel.
+
+## 0.38.0
+
+* Command runner: on Home, Commands, tap a subcommand (Fill in) and a form opens with one box per argument: player ID (with Me and an online list), slot or weapon with an All button, Retake and Confirm toggles, item name with autofill. A preview line shows the exact command, Run sends it. Risky ones (purge confirm, /clearinv) ask first. It runs the same code and permission check as the chat command and the result shows in the form and in Recent actions. Runnable today: /capture, /itemsync, /giveitem, /removeitem, /setitem, /clearinv. New commands get a form by adding an argument spec when they register.
+* Quick actions are solid buttons with the real admin icons on contrasting fills, with a text label on each.
+* Clear break-in history on Home is now Clear all cooldowns: vending break-in cooldowns, dumpster and container search history, and search spot refill timers. Vending and Dumpsters keep their own single clears.
+* Light mode only: New vending type, New container type and New search spot are solid dark blue. Home section cards have a soft translucent tint (strength is one value, `--home-tint` in web/style.css).
+* Popups stay above the taskbar gap.
+
+## 0.37.0
+
+* Search spots: searchable points on the map that are not tied to a prop (leaf pile, mailbox, anything), with a dumpster-style loot table. Capture my position, or Capture prop (aim, Enter to take, Esc to cancel, arrows to cycle nearby objects). New section on the Dumpsters page.
+* Pick an object replaces "Add the closest object next to me" with the same aim-and-confirm picker.
+* Customization is now light gray, Settings and Help a darker steel gray.
+* Customization > Icons: short intro, its own toolbar row, and the file rules moved into info hovers.
+* Language pass over everything players and admins read: shorter, plainer wording, no repeated information.
+
+## 0.36.0
+
+* Settings: about 150 more options now live in the panel (player pockets and keys, giving, dropped bags, throwing, notifications, police search, robbery details, vehicle storage, car break-in, weapons, clothing, photos, shops, security, admin give limits) plus the inventory save delay (5 to 300 seconds, live).
+* Settings are sorted into areas (chips at the top); search looks through all areas. Section cards are numbered.
+
+## 0.35.0
+
+* Admin panel: every page has one flat bright accent color (Shops yellow, Vending blue, Dumpsters orange, Items lime, Customization pink, Settings and Help silver). Sections are numbered cards with a header strip; pages with one section use the same card.
+* Commands on Home: one card per command with one line per subcommand. The filter matches any word, forgives typos and variants (resync / re-sync, pants photos), ranks best first and shows 8 with Show more.
+* Home > Add item opens the new item form directly, also the first time Items loads.
+* Bottom bar is Android style: bare back arrow, white home pill, plain red X.
+* Shops: the list always highlights the open shop and scrolls to it.
+* Less white-on-blue text in Items, Dumpsters Loot, Customization and Settings.
+
+## 0.34.1
+
+* Admin panel polish: every button is solid and color coded, round-knob toggles (green ENABLED / red DISABLED), more color and contrast in dark and light.
+* Confirm popups replace double-click confirms. Home quick actions open popups or the exact add form.
+* Give item has Remove. Players online are sorted owner, admin, everyone else with text tags.
+* Customization > Icons: Upload replacement and Restore default (instant for everyone).
+* "Close the inventory after use" audited for all shipped items; Clear break-in history on Vending, Clear search history on Dumpsters; the break-in notice shows the cash amount. "Drinks machine" is now "Drink machine".
+
+## 0.34.0
+
+* **Tablet admin panel.** `/invadmin` opens a tablet with a sidebar, Home screen, Back / Home / Close bar, swipe back, Dark and Light themes.
+* Home: status strip, quick actions, Give item, Give money (add or remove), players online with Open inventory (view only for admins, editable for the owner), commands list, recent actions.
+* Vending and Dumpsters: New type and Delete type (custom types only).
+* Admin actions are logged with the admin name (`Config.Logging.admin`).
+
+## 0.31.3
+
+* Fix: the automatic owner was not found on servers where the resource may not run `add_ace` (the usual case). Owner detection now also uses the `command` permission that server.cfg gives `group.admin` by default.
+* Anyone without access who runs an admin command now sees "You do not have permission to access this feature." and the console logs the attempt (masked license).
+* Server console `invowner check <server id>` explains why a player has or lacks access.
+
+## 0.31.2
+
+* Console: one line when an owner or admin joins (name, server id, how they got access). Identifiers in admin-access console lines are masked (`license:abcd...1234`). Startup line shows admins from config.lua vs added in game vs ownership perms.
+
+## 0.31.1
+
+* **Admin access without ACE.** The server owner is automatic: the FiveM ID that server.cfg puts in `group.admin` (the `add_principal identifier.fivem:... group.admin` line txAdmin writes). No setup, no claim.
+* Admins, mods and staff are added **by license only**, in game: Settings > Manage admins (Online players > Make admin, or type a license). No restart. See [Owner and Admins](/pdd-inventory/admins-and-owner).
+* **Owner only on install.** Nobody but the owner has access until the owner adds them. ACE gives nothing (`pdd_inventory.admin` and `group.admin` no longer make admins).
+* `Config.Admins` (license list in config.lua) is copied onto the in-game list at start, so it survives update zips. Removing someone in game is remembered.
+* **Ownership perms** checkbox (server owner only, with a warning): that admin gets every owner power except removing or overriding the owner and changing anyone's ownership perms.
+* Owner only: the admin list, settings marked Owner only, Reset EVERYTHING.
+* Settings are now cards with a search box. New setting types (text, lists, colors, keys, rows) for the coming config move. `Config.AdminAce`, `Config.Commands.restricted` and `Config.Photos.adminAce` were removed.
+
+## 0.27.0
+
+* **Robbery reworked and simplified.** One **Rob** prompt (E or third eye) on a player with hands up, cuffed or dead. After a short progress bar the robber gets the victim's inventory in the right pop-out with tabs: **Items** (pockets, weapons, money), **Clothing**, **Glove box**, **Trunk**. The old strip bar is gone for robbers (officers keep the search view with Confiscate and Return).
+* Glove box and trunk: owned vehicles only by default, or any vehicle in or beside. A vehicle that is not allowed shows no tab and no message.
+* Config and admin panel (Settings, Robbery): per-source switches (pockets, clothing, glove box, trunk, stashes and lockers reserved), per-category switches (weapons, ammo, cash, dirty money, food, drugs, tools, medical, clothing, other), your own item blacklist, limits for cash, dirty money and weapons (all, max or percent), per-victim cooldown (default 30 minutes), progress bar time, optional police alert.
+* Server rules on every take: hidden items never sent, caps fixed when the robbery starts, cooldown by character, distance and state re-checked. The inventory closes by itself when the robber walks away, goes down, or the victim lowers their hands or leaves. One log line per take through a single function (webhook layer can plug in later).
+* Changed defaults: `cooldownSec` is now per victim and 1800. Removed `allowClothing` and `allowBackpack` (use `sources.clothing`).
+
+## 0.26.0
+
+* New: **vending machines** (drinks, snacks, coffee, water) and **searchable containers** (dumpsters, trash cans, recycling bins, trash bags). Every object of those GTA models in the world works, no coordinates. See [Vending machines and containers](/pdd-inventory/vending-and-containers).
+* Vending machines open as a shop (per-machine stock that refills). Containers show a progress bar and roll an editable loot table, once per player until a reset time. Rare finds (10-carat chain, Rolex, diamond ring) ship at low percentages.
+* Break-ins for vending machines: hours (24 h, night only or a custom window), officers needed on duty, tool, skill check, cooldowns, limits, police alert.
+* New admin panel tab **Street** and five new Settings. New file `storage/street.json` (types) and `storage/street_state.json` (hashed search history).
+* Items the frameworks name differently are swapped automatically (for example `tosti` on QB-Core, `10kgoldchain` on Qbox). Items no framework has (e-Cola, chips...) are created inside pdd_inventory.
+* Needs pdd_bridge 1.12.0 (new `InteractModel` export). 
+
+## 0.25.0
+
+* ESX (ox mode) and QB-Core support built against the official framework sources: the `ox_inventory` shim now also answers ESX (`setPlayerInventory`, `CanSwapItem`), a new `qb-inventory` shim answers qb-core and qb scripts, ESX accounts and QB-Core `PlayerData.items` follow the inventory.
+* Cash is an inventory item on ESX too (`Config.Money` `itemFrameworks`).
+* New admin command `/fwcheck` writes `storage/framework_check.txt` (setup problems, missing exports, balance mismatches).
+* Fix: item sync no longer reads its own list back as ESX items (it multiplied weights by 1000 in ESX ox mode).
+* Needs pdd_bridge 1.11.3.
+* New [Frameworks](/pdd-inventory/frameworks) page with dependencies and start order per framework.
+
+## 0.24.1
+
+* New switch **Protect cash from confiscation** (admin panel Settings, Robbery group, and `Config.Confiscate.protectCash`). Shipped off.
+
+## 0.24.0
+
+* Robbery strip bar: searching or robbing a player shows their worn clothing as tiles; click to take a piece.
+* Confiscate and Return for police and admins (`storage/confiscated.json`), plus server exports `ConfiscateInventory`, `ReturnInventory`, `GetConfiscatedCount`.
+* Admin panel Settings: new Robbery group.
+* Trunk and hood prompt zone measured from the bumper and scaled to the car.
+
+## 0.23.0
+
+* Release-quiet defaults: `Config.Debug`, `Config.Clothing.debug`, `Config.Photos.debug` and `Config.Photos.logSkips` ship `false`.
+* The "backfill disabled" skip line is no longer logged.
+
+## 0.22.3
+
+* Player Look drawer: section cards, live color strip, cyan sliders, orange Undo, blue Done.
+* Fonts show in their own font in the closed list.
+* Help card with colored topic tabs, keycap chips and Tip callouts.
+* Admin panel soft rounded look. The item type-ahead is now an in-game list (the game browser does not draw the native one).
+
+## 0.22.2
+
+* In-game color picker for players and owners.
+* Admin Look tab redesigned. Help editor moved to the round **? Help** button. Icons tab previews draw the icon in use.
+
+## 0.22.1
+
+* Fonts per role (heading, body, numbers): 48 bundled free fonts, system fonts and your own files.
+* Admin Look tab with a lock per setting. Icon override folder and Icons tab.
+* `?` Help card with five built-in topics and your own topics.
+* Give target picker with names and distances.
+
+## 0.22.0
+
+* Per-player Look drawer (gear button): Dark and Light themes, any color, opacity, blur, sizes, layout, presets, saved per player on the server.
+* Optional `/uistyle` command.
+
+## 0.21.x
+
+* Admin panel (`/invadmin`) with Shops, Items, Settings, backups, restore and typed-word resets.
+* Items tab: create, edit and delete custom items. Settings stored as JSON over `config.lua`.
+* Screenshot adapter: `screencapture` or `screenshot-basic`, found at runtime.
+* Shop accounts (Cash, Bank, Black money) per shop, per-shop category editor, default stock limits, ped and blip independent, shipped shops not deletable.
+
+## 0.20.0
+
+* Item auto-sync from QB-Core, ESX and QBox, merged with overrides, no restart. `/itemsync`.
+
+## 0.19.x
+
+* Quantity row for Give, Drop, Throw, Split and Buy. Ctrl-drag one, Shift-drag half.
+* Shop types, blips by type, world marker with ground probe, Ammu-Nation visibility fix.
+
+## 0.18.0
+
+* Shop engine: server-validated purchases, locks, stock and restock, peds, blips, 37 shipped shops, editor.
+
+## 0.17.x
+
+* Locked burst: a whole outfit is photographed in one short session.
+* Weapon photos from the real weapon model.
+
+## 0.16.0
+
+* Save-driven photos, self-healing photos, troublesome list (`storage/trouble.json`), silent client prints, `Config.Clothing.sellable`, photo exports.
+
+## 0.15.x
+
+* Clothing tab: worn record, take off, wear, hide, photos on tiles.
+* Matte alignment fixes for photo cut-outs.
+
+## 0.14.x
+
+* Clothing photo system: studio capture, matting, upload and storage on the server.
+
+## 0.13.x
+
+* New top tab bar with custom icons. Money as icons on the bar. Automatic fit from 4:3 to 32:9. Compact mode.
+
+## 0.12.0 and Earlier
+
+* Core slot and weight inventory, persistence, stashes, trunks, glove boxes, drops, weapons with attachments, backpacks, search and robbery, ox_inventory style exports and the `ox_inventory` shim for QBox.

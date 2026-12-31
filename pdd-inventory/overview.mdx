@@ -1,0 +1,78 @@
+---
+title: "Overview"
+description: "What is PDD Inventory?"
+---
+
+# PDD Inventory
+
+**Version:** 0.58.4 | **Requires:** pdd_bridge 1.17.2 or newer | **Framework:** QBox, QB-Core, ESX | **Author:** PhatDaddy Development
+
+PDD Inventory is a slot and weight inventory for FiveM with a top tab bar (Items, Weapons, Clothing, Glove box, Trunk), weapon attachments, a clothing tab with automatic item photos, stashes, trunks, shops, ground drops and a complete in-game admin panel. Shops, items, the look of the inventory and most settings are managed live through the admin panel and saved to JSON files. No restarts for day-to-day changes.
+
+## Features
+
+<CardGroup cols={2}>
+  <Card title="Items and Weight" icon="box">
+    Slot and weight based pockets, stackable items, metadata per slot, a protected lock slot, hotbar, drag, split, give, drop and throw.
+  </Card>
+  <Card title="Weapons" icon="gun">
+    Weapons tab with attachment sockets, tints, serial numbers, durability, ammo from your inventory, and holsters shown on the body.
+  </Card>
+  <Card title="Clothing Tab" icon="shirt">
+    See what you wear, hide or take off any piece as an item, wear it again, and give or carry clothing. Pieces get a photo automatically.
+  </Card>
+  <Card title="Clothing Photos" icon="camera">
+    Cut-out photos of each piece, shot in the background and stored on the server. Failed shots retry on their own, and pieces that keep failing go on a list for you to review.
+  </Card>
+  <Card title="Shops" icon="store">
+    Shop engine with locks (job, gang, item, license, citizen ID, FiveM license), stock and restock timers, peds, blips and Cash, Bank or Dirty Money.
+  </Card>
+  <Card title="Stashes, Trunks, Glove Boxes" icon="warehouse">
+    Owned vehicle storage, registered stashes with job and gang access, backpacks, ground drops and player searches.
+  </Card>
+  <Card title="Robbery and Confiscation" icon="handcuffs">
+    One Rob prompt opens the victim's items, clothing, glove box and trunk with owner-set limits, categories and a blacklist. Police can confiscate pockets and give them back, with an option to protect cash.
+  </Card>
+  <Card title="Item Sync" icon="arrows-rotate">
+    Reads your framework's item list live and merges it in. New items from other scripts show up without a restart.
+  </Card>
+  <Card title="Admin Panel" icon="screwdriver-wrench">
+    One in-game panel for shops, items, look, icons, help topics, settings, backups and resets. No file editing.
+  </Card>
+  <Card title="Item Decay" icon="clock">
+    Food and drink can spoil on a shelf-life timer you set per item. Stacks show a freshness bar and turn into Spoiled Food or Spoiled Drink. Off by default.
+  </Card>
+  <Card title="Weapon Wear and Repair" icon="wrench">
+    Weapons wear with every shot, jam when worn down, and are fixed with a repair kit or `/fixgun`. Off by default.
+  </Card>
+  <Card title="Sorting" icon="arrow-down-a-z">
+    One Sort button merges stacks and orders a bag by name, weight, stack size or type. The owner can switch it off.
+  </Card>
+  <Card title="Player Look" icon="palette">
+    Every player can change theme, colors, fonts, sizes and layout, with presets. You can set the defaults and lock any setting.
+  </Card>
+  <Card title="Works on Any Resolution" icon="display">
+    Fits from 4:3 to 32:9 and scrolls when a player makes it bigger than the screen.
+  </Card>
+</CardGroup>
+
+Update log: [Changelog](/pdd-inventory/changelog).
+
+## Dependencies
+
+| Resource | Required |
+| - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`pdd_bridge`</span> 1.17.2 or newer | ✅ Yes: framework link, money, jobs, licenses, clothing, markers |
+| <span style={{ whiteSpace: 'nowrap' }}>`oxmysql`</span> | ✅ Yes: storage |
+| <span style={{ whiteSpace: 'nowrap' }}>`ox_lib`</span> | ✅ Yes: shared utilities and commands |
+| <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> shim (ships with the script) | ✅ QBox and ESX (ESX: start it before <span style={{ whiteSpace: 'nowrap' }}>`es_extended`</span>) |
+| <span style={{ whiteSpace: 'nowrap' }}>`qb-inventory`</span> shim (ships with the script) | ✅ QB-Core only. Delete the real qb-inventory, keep <span style={{ whiteSpace: 'nowrap' }}>`qb-shops`</span> stopped, never on QBox |
+| <span style={{ whiteSpace: 'nowrap' }}>`screencapture`</span> or <span style={{ whiteSpace: 'nowrap' }}>`screenshot-basic`</span> | Optional, only for clothing and weapon photos |
+
+Per-framework details: [Frameworks](/pdd-inventory/frameworks) and [Installation](/pdd-inventory/installation).
+
+QBox, QB-Core and ESX are supported through `pdd_bridge`. After installing, run `/fwcheck` to confirm the setup. Details are in [Frameworks](/pdd-inventory/frameworks).
+
+## What Is Stored Where
+
+Shops, owner look, item overrides, settings and photo data are saved by the script in its own data and storage folders. Player inventories are saved through `oxmysql`.

@@ -1,0 +1,182 @@
+---
+title: "Installation"
+description: "How to install PDD Inventory on QBox, QB-Core and ESX."
+---
+
+**Version:** 0.58.4 | **Requires:** `pdd_bridge` <span style={{ whiteSpace: 'nowrap' }}>1.17.2</span> or newer | **Author:** PhatDaddy Development
+
+Copy the folders in, add the `ensure` lines, start the server. No SQL import and no config edits. Everything else is set in game with `/invadmin`.
+
+## Step 1 — Install Dependencies
+
+| Resource | Needed for |
+|---|---|
+| `oxmysql` | Storage |
+| `ox_lib` | Shared utilities |
+| `pdd_bridge` | Framework link, money, jobs, clothing, markers |
+| `screencapture` or `screenshot-basic` | Optional. Clothing and weapon photos only. Everything else works without one |
+
+A screenshot resource is optional and only needed for clothing and weapon photos. QBox and QB-Core servers normally already run `screencapture` or `screenshot-basic`, so there is nothing to add. On ESX or a hand-built server, start one of them if you want photos. PDD Inventory finds it on its own, and `screencapture` also answers to the `screenshot-basic` name.
+
+## Step 2 — Remove Your Old Inventory
+
+Stop `ox_inventory`, `qb-inventory`, `ps-inventory`, `qs-inventory` and similar, and remove their `ensure` lines. Never run a real inventory next to PDD Inventory.
+
+<Warning>
+  Rename the old folder instead of deleting it if you want to keep your custom items. See [Importing Your Old Items](#importing-your-old-items) below.
+</Warning>
+
+## Step 3 — Add the Resources
+
+PDD Inventory ships with a small compatibility folder (the shim) that answers to your old inventory's name, so your framework and other scripts keep working. Add `pdd_inventory` plus the shim for **your** framework only:
+
+| Framework | Shim folder |
+|---|---|
+| QBox | <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> |
+| ESX | <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> |
+| QB-Core | <span style={{ whiteSpace: 'nowrap' }}>`qb-inventory`</span> |
+
+```
+resources/
+└── [pdd]/
+    ├── pdd_bridge/
+    ├── pdd_inventory/
+    └── ox_inventory/      <- the shim (QB-Core: qb-inventory)
+```
+
+The server must be able to write to the script's data and storage folders.
+
+<Warning>
+  QBox: never install the `qb-inventory` shim, `qbx_core` raises errors while a `qb-inventory` is started. QB-Core: delete the real `qb-inventory` first and keep `qb-shops` stopped. ESX: don't run any other inventory resource next to this one.
+</Warning>
+
+<Note>
+  Standalone downloads: [ox_inventory shim](https://github.com/PhatDaddyDevelopment/ox_inventory-shim) and [qb-inventory shim](https://github.com/PhatDaddyDevelopment/qb-inventory_shim).
+</Note>
+
+## Step 4 — QBox Only: Add Dirty Money
+
+QBox has no dirty money account by default. In `qbx_core`, open `config/server.lua` and add `black_money = 0` to `moneyTypes`. Keep your existing entries:
+
+```lua
+moneyTypes = { cash = 500, bank = 5000, crypto = 0, black_money = 0 },
+```
+
+Skip this step on QB-Core and ESX.
+
+## Step 5 — Add to server.cfg
+
+Order matters. Use the block for your framework.
+
+**QBox**
+
+```
+ensure oxmysql
+ensure ox_lib
+ensure pdd_bridge
+ensure pdd_inventory
+ensure ox_inventory       # the shim
+ensure qbx_core
+```
+
+**QB-Core**
+
+```
+ensure oxmysql
+ensure ox_lib
+ensure qb-core
+ensure pdd_bridge
+ensure pdd_inventory
+ensure qb-inventory       # the shim
+```
+
+**ESX**
+
+```
+ensure oxmysql
+ensure ox_lib
+ensure pdd_bridge
+ensure pdd_inventory
+ensure ox_inventory       # the shim, BEFORE es_extended
+ensure es_extended
+```
+
+<Warning>
+  If you restart only `pdd_inventory`, `ensure` the shim again afterward.
+</Warning>
+
+## Step 6 — Start Your Server
+
+Tables are created on first start and items are read from your framework automatically.
+
+<Check>
+  Press `TAB` in game and the inventory opens. As an admin, run `/fwcheck` and look for "no problems found".
+</Check>
+
+## Step 7 — Owner and Admins
+
+Nothing to set up. The owner is the FiveM account that txAdmin put in your `server.cfg` as `group.admin`:
+
+```
+add_principal identifier.fivem:YOUR_FIVEM_ID group.admin
+```
+
+That person is the owner the moment they join. Add everyone else in game: `/invadmin` > Settings > **Manage admins** > **Make admin**.
+
+<Warning>
+  Don't add staff to `group.admin` by FiveM ID. That makes them owners too.
+</Warning>
+
+## Importing Your Old Items
+
+Optional. Do this after PDD Inventory has started once.
+
+1. Rename your existing `ox_inventory` folder to `ox_inventory_old` before adding the shim. QB-Core and ESX items are read from the framework, so nothing needs renaming. Keep the old folder out of `server.cfg`.
+2. Run `/itemsync import ox` (or `qb`, or `esx`). This is a dry run and changes nothing.
+3. If the count looks right, run `/itemsync import ox apply`. Owner only, and only after a dry run.
+4. Copy the old item images into the `web/images/items` folder of `pdd_inventory`.
+
+<Info>
+  Items you already have are never overwritten and nothing is deleted. Weapons, item-use code, stashes, shops, trunks and player inventories are not imported. Recreate stashes and shops in `/invadmin`.
+</Info>
+
+## Install Settings
+
+| Key | Default | What it does |
+|---|---|---|
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Locale`</span> | `'en'` | Language |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Owner`</span> | empty | Extra owners, only if needed |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Admins`</span> | empty | Admin licenses, copied onto the in-game list at start |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.captureResource`</span> | `'auto'` | `'auto'`, `'screencapture'` or `'screenshot-basic'` |
+
+Everything else is in `/invadmin` > Settings. See [Configuration](/pdd-inventory/configuration).
+
+## Commands and Exports
+
+| Command | Who | What it does |
+|---|---|---|
+| <span style={{ whiteSpace: 'nowrap' }}>`/invadmin`</span> | Admin | Admin panel |
+| <span style={{ whiteSpace: 'nowrap' }}>`/fwcheck`</span> | Admin | Framework and setup check |
+| <span style={{ whiteSpace: 'nowrap' }}>`/itemsync`</span> | Admin | Refresh or import items |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture`</span> | Admin | Photo tools |
+| <span style={{ whiteSpace: 'nowrap' }}>`invowner`</span> | Console | List, add or remove owners |
+
+All commands and exports: [Commands](/pdd-inventory/commands).
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="TAB does nothing after restarting pdd_inventory alone">
+    `ensure` the shim again, or restart the server.
+  </Accordion>
+  <Accordion title="Console says no screenshot resource">
+    Photos are off and everything else works. To turn photos on, start `screencapture` or `screenshot-basic`. Photos switch on without a restart.
+  </Accordion>
+  <Accordion title="/fwcheck shows SETUP WARNING or MISSING lines">
+    Each line says what to fix. Usually the wrong shim or a wrong start order.
+  </Accordion>
+</AccordionGroup>
+
+## Updating
+
+Replace the `pdd_inventory` folder with the new version and restart it, then `ensure` the shim. Settings made in `/invadmin` are kept. See the [update log](/pdd-inventory/changelog).

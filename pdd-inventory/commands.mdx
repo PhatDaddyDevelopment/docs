@@ -1,0 +1,62 @@
+---
+title: "Commands"
+description: "All commands, keys and permissions in PDD Inventory."
+---
+
+# Commands
+
+Admin command names are configurable, never contain the script name, and are checked against every registered command at start. If a name is taken by another resource, the first free alternate is used and the console prints a warning.
+
+## Permissions
+
+Admin commands and the admin panel are for the **owner** and the **admins** on the admin list. No ACE is needed. See [Owner and Admins](/pdd-inventory/admins-and-owner).
+
+| Console command | Description |
+| - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`invowner`</span> | Server console only. <span style={{ whiteSpace: 'nowrap' }}>`invowner list`</span>, <span style={{ whiteSpace: 'nowrap' }}>`invowner add <server id or license:...>`</span>, <span style={{ whiteSpace: 'nowrap' }}>`invowner remove <license:...>`</span>, <span style={{ whiteSpace: 'nowrap' }}>`invowner check <server id>`</span>. Alternates <span style={{ whiteSpace: 'nowrap' }}>`inventoryowner`</span>, <span style={{ whiteSpace: 'nowrap' }}>`invowners`</span> |
+
+## Admin Commands
+
+| Command | Usage | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`/invadmin`</span> | | Admin panel. Alternates <span style={{ whiteSpace: 'nowrap' }}>`invpanel`</span>, <span style={{ whiteSpace: 'nowrap' }}>`storeadmin`</span>, <span style={{ whiteSpace: 'nowrap' }}>`adminlab`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`/shopeditor`</span> | | Admin panel on the Shops tab. Alternates <span style={{ whiteSpace: 'nowrap' }}>`shopedit`</span>, <span style={{ whiteSpace: 'nowrap' }}>`storeeditor`</span>, <span style={{ whiteSpace: 'nowrap' }}>`shoplab`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`/capture`</span> | see [Clothing and Photos](/pdd-inventory/clothing-photos) | Photo tools. Alternates <span style={{ whiteSpace: 'nowrap' }}>`snapcap`</span>, <span style={{ whiteSpace: 'nowrap' }}>`photocap`</span>, <span style={{ whiteSpace: 'nowrap' }}>`piccap`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`/itemsync`</span> | <span style={{ whiteSpace: 'nowrap' }}>`refresh`</span>, <span style={{ whiteSpace: 'nowrap' }}>`missing [count]`</span>, <span style={{ whiteSpace: 'nowrap' }}>`info <item>`</span>, <span style={{ whiteSpace: 'nowrap' }}>`stats`</span>, <span style={{ whiteSpace: 'nowrap' }}>`adopt`</span>, <span style={{ whiteSpace: 'nowrap' }}>`import <source> [apply]`</span> (source: ox, qb or esx) | Item sync. Alternates <span style={{ whiteSpace: 'nowrap' }}>`syncitems`</span>, <span style={{ whiteSpace: 'nowrap' }}>`itemrefresh`</span>, <span style={{ whiteSpace: 'nowrap' }}>`refreshitems`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`/giveitem`</span> / <span style={{ whiteSpace: 'nowrap' }}>`/additem`</span> | <span style={{ whiteSpace: 'nowrap' }}>`[id] [item] [count] [metadata]`</span> | Give an item |
+| <span style={{ whiteSpace: 'nowrap' }}>`/fwcheck`</span> | none | Admin: checks the framework link (shims, exports, ESX / QB-Core balances) and saves a report file |
+| <span style={{ whiteSpace: 'nowrap' }}>`/removeitem`</span> | <span style={{ whiteSpace: 'nowrap' }}>`[id] [item] [count]`</span> | Remove an item |
+| <span style={{ whiteSpace: 'nowrap' }}>`/setitem`</span> | <span style={{ whiteSpace: 'nowrap' }}>`[id] [item] [count]`</span> | Set the total amount a player holds |
+| <span style={{ whiteSpace: 'nowrap' }}>`/clearinv`</span> | <span style={{ whiteSpace: 'nowrap' }}>`[id]`</span> | Clear an inventory |
+| <span style={{ whiteSpace: 'nowrap' }}>`/openstash`</span> | <span style={{ whiteSpace: 'nowrap' }}>`[id]`</span> | Open any stash. No id lists them |
+| <span style={{ whiteSpace: 'nowrap' }}>`/openvehicle`</span> | <span style={{ whiteSpace: 'nowrap' }}>`[trunk\|glovebox]`</span> | Open the trunk or glove box of the nearest vehicle |
+| <span style={{ whiteSpace: 'nowrap' }}>`/storagecheck`</span> | | Explains why the Vehicle tab or trunk does or does not open here |
+| <span style={{ whiteSpace: 'nowrap' }}>`/testmode`</span> | `on` or `off` | Test mode for yourself only: skips police rules at vending machines so you can test them. Owner, or an admin with the Reset cooldowns permission. Ends when you leave. Alternates `policetest`, `robtest` |
+| <span style={{ whiteSpace: 'nowrap' }}>`/fixgun`</span> | `[number]` | Repairs the weapon in your hand. Admins and the owner can add a number to set any condition up to the limit. Name is configurable |
+
+## Player and Job Commands
+
+| Command | Default key | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`/search`</span> | | Search the nearest restrained player. Admins can use <span style={{ whiteSpace: 'nowrap' }}>`/search [id]`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`/handsup`</span> | <span style={{ whiteSpace: 'nowrap' }}>`X`</span> | Toggle hands up |
+| <span style={{ whiteSpace: 'nowrap' }}>`/holster`</span> | | Put the weapon in your hands away |
+| <span style={{ whiteSpace: 'nowrap' }}>`/holsterstyle`</span> | | Police: switch pistol carry between belt and leg |
+| <span style={{ whiteSpace: 'nowrap' }}>`/reloadweapon`</span> | <span style={{ whiteSpace: 'nowrap' }}>`R`</span> | Reload from inventory ammo |
+| <span style={{ whiteSpace: 'nowrap' }}>`/uistyle`</span> | | Open the Look drawer. Alternates <span style={{ whiteSpace: 'nowrap' }}>`invstyle`</span>, <span style={{ whiteSpace: 'nowrap' }}>`invlook`</span>. Set <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.customization.command.name`</span> to <span style={{ whiteSpace: 'nowrap' }}>`''`</span> for the gear button only |
+
+`/holstertune <position> x y z rx ry rz` (enabled by `Config.Holster.tuning`) moves a holster live and prints a config line to paste.
+
+## Key Bindings
+
+| Binding | Default | Description |
+| - | - | - |
+| Open inventory | <span style={{ whiteSpace: 'nowrap' }}>`TAB`</span> | Rebindable in GTA key bindings |
+| Hotbar slots | <span style={{ whiteSpace: 'nowrap' }}>`1`</span> to <span style={{ whiteSpace: 'nowrap' }}>`6`</span> | Use the slot |
+| Show hotbar | <span style={{ whiteSpace: 'nowrap' }}>`Z`</span> | Hold |
+| Reload | <span style={{ whiteSpace: 'nowrap' }}>`R`</span> | |
+| Hands up | <span style={{ whiteSpace: 'nowrap' }}>`X`</span> | |
+
+## Exports (Server)
+
+The `ox_inventory`-style exports are available for other scripts through `pdd_inventory` (and the `ox_inventory` shim on QBox): `AddItem`, `RemoveItem`, `Search`, `GetItemCount`, `GetItem`, `GetSlotsWithItem`, `GetSlotIdWithItem`, `GetSlot`, `GetInventoryItems`, `GetInventory`, `SetMetadata`, `CanCarryItem`, `SetMaxWeight`, `Items`, `SetItem`, `ClearInventory`, `RegisterStash`, `RegisterShop`, `forceOpenInventory`, `openStash`, `RegisterUsableItem`, `CanSell`, `HasItem`, `GetItemByName`, `GetItemsByName`, `CanAddItem`, `SearchPlayer`, `RobPlayer`, `GetWornClothing`, `GetItemList`, `GetItemSource`, `SyncItems`, plus the photo exports.

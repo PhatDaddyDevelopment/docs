@@ -50,6 +50,27 @@
                 ]
               },
               {
+                "group": "PDD Inventory",
+                "expanded": false,
+                "pages": [
+                  "pdd-inventory/overview",
+                  "pdd-inventory/installation",
+                  "pdd-inventory/frameworks",
+                  "pdd-inventory/configuration",
+                  "pdd-inventory/admin-panel",
+                  "pdd-inventory/shops",
+                  "pdd-inventory/vending-and-containers",
+                  "pdd-inventory/webhooks",
+                  "pdd-inventory/player-guide",
+                  "pdd-inventory/clothing-photos",
+                  "pdd-inventory/item-sync",
+                  "pdd-inventory/commands",
+                  "pdd-inventory/admins-and-owner",
+                  "pdd-inventory/faq",
+                  "pdd-inventory/changelog"
+                ]
+              },
+              {
                 "group": "PDD Advanced AIServices",
                 "expanded": false,
                 "pages": [
