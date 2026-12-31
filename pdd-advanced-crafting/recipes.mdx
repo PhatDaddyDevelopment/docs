@@ -5,85 +5,218 @@ description: "How recipes and categories work in PDD Advanced Crafting."
 
 ## Categories
 
-Categories are the tabs shown in the crafting UI. Each recipe belongs to one category.
+Categories are the groups players browse on the crafting tablet. Each recipe belongs to one category, and each bench picks which categories it offers.
 
-Default categories shipped with the script:
+| Category | Icon |
+|---|---|
+| Materials | `fas fa-recycle` |
+| Items | `fas fa-box` |
+| Tools | `fas fa-wrench` |
+| Medical | `fas fa-briefcase-medical` |
+| Illegal | `fas fa-skull-crossbones` |
+| Ammunition | `fas fa-box-open` |
+| Weapons | `fas fa-gun` |
 
-| Key | Label | Icon |
-|---|---|---|
-| `materials` | Materials | `fas fa-recycle` |
-| `items` | Items | `fas fa-box` |
-| `tools` | Tools | `fas fa-wrench` |
-| `medical` | Medical | `fas fa-briefcase-medical` |
-| `illegal` | Illegal | `fas fa-skull-crossbones` |
-| `ammo` | Ammunition | `fas fa-box-open` |
-| `weapons` | Weapons | `fas fa-gun` |
+Add, rename, turn off or delete categories on the **Categories** page. Deleting a category also deletes its recipes.
 
-Categories are managed entirely through the admin panel and saved to `data/crafting_categories.json`.
+## Recipe settings
 
----
+| Tab | Settings |
+|---|---|
+| General | Item crafted, category, amount made, craft time, level needed, XP given, description, blueprint and picture |
+| Needs | Up to 30 ingredients: items, cash, bank or black money |
+| Locks | Job, gang and item locks. These are a backup only and are ignored when the bench has any lock on |
+| Dispatch | Police alert on or off, chance and message |
 
-## Recipes
+Turn a recipe off to hide it without deleting it. Item names are picked from your inventory.
 
-Recipes are grouped by category and managed through the admin panel. They save to `data/crafting_recipes.json`.
+## Ordering
 
-### Default Recipe Examples
+Players add recipes to a work order and submit it at the bench. The server checks the bench, level, blueprint and ingredients, then takes the ingredients. The order crafts in the background, and the player is told when it is ready to collect at a bench. XP is given on collection.
 
-**Materials**
-| Recipe | Level | Ingredients | Result |
-|---|---|---|---|
-| Plastic | 0 | 2x Metal Scrap | 1x Plastic |
-| Rubber | 0 | 3x Metal Scrap | 1x Rubber |
-| Steel | 2 | 5x Metal Scrap | 1x Steel |
-
-**Medical**
-| Recipe | Level | Ingredients | Result |
-|---|---|---|---|
-| Bandage | 1 | 2x Plastic, 3x Rubber | 1x Bandage |
-| Painkillers | 2 | 2x Plastic, 2x Aluminum Powder | 2x Painkillers |
-| First Aid Kit | 3 | 3x Bandage, 2x Plastic, 1x Rubber | 1x First Aid Kit |
-
-**Tools**
-| Recipe | Level | Ingredients | Result |
-|---|---|---|---|
-| Electronic Kit | 2 | 4x Copper, 3x Plastic | 1x Electronic Kit |
-| Drill | 5 | 10x Metal Scrap, 5x Plastic | 1x Drill |
-| Thermite | 8 | 3x Steel, 4x Aluminum Powder, 2x Copper | 1x Thermite |
-
-**Illegal**
-| Recipe | Level | Ingredients | Result |
-|---|---|---|---|
-| Lockpick | 1 | 4x Metal Scrap, 2x Plastic | 1x Lockpick |
-| Advanced Lockpick | 5 | 2x Lockpick, 2x Steel, 1x Rubber | 1x Advanced Lockpick |
-
-**Weapons** *(dispatch alert enabled)*
-| Recipe | Level | Ingredients | Result |
-|---|---|---|---|
-| Pistol | 15 | 25x Metal Scrap, 10x Plastic, $50k Dirty Money | 1x Pistol |
-| Sawn-Off Shotgun | 20 | 30x Metal Scrap, 5x Steel, 4x Rubber, $75k Dirty Money | 1x Sawn-Off Shotgun |
-| SMG | 25 | 40x Metal Scrap, 8x Steel, 15x Plastic, $100k Dirty Money | 1x SMG |
-
----
+- One work order holds up to 20 different recipes, and up to 100 of each.
+- Higher levels craft faster, up to 60% faster at the max level.
+- Cancelling the setup progress bar gives the ingredients back. While a minigame is still open, it counts as a failed attempt.
 
 ## Blueprints
 
-Any recipe can optionally require a blueprint item in the player's inventory before the recipe is visible or craftable. Set the `blueprint` field to the item name in the recipe config.
+A recipe can require a blueprint item. The player must be carrying it to order. It is not used up.
 
----
+## Police Alerts
 
-## Dispatch Alerts
+A recipe with the alert on has a set chance to send a dispatch call. The three starter weapons have it on, from 75% to 85%.
 
-Recipes with `alertDispatch = true` have a configurable chance to trigger a dispatch alert when crafted. The alert message and trigger percentage are set per recipe in the admin panel.
+## Starter Recipes
 
-Weapon recipes default to 75–85% dispatch chance. Material and medical recipes default to 0%.
+Added on first start to match your framework. Change or delete any of them. Level 0 and level 1 recipes are open to new players.
 
----
+<AccordionGroup>
+  <Accordion title="QB-Core starter recipes">
 
-## Fail Penalty & Material Loss
+    **Materials**
 
-Per recipe and per location, you can configure:
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Plastic</span> | 0 | <span style={{ whiteSpace: 'nowrap' }}>5x Water Bottle</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Rubber</span> | 0 | <span style={{ whiteSpace: 'nowrap' }}>3x Plastic</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Steel</span> | 0 | <span style={{ whiteSpace: 'nowrap' }}>3x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Iron</span> | 1 |
 
-- **Fail Penalty** — Applies an XP penalty when a craft fails
-- **Material Loss** — Consumes ingredients even when the craft fails
+    **Medical**
 
-Both default to `false` and are configured independently per bench location in the admin panel.
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Bandage</span> | 1 | <span style={{ whiteSpace: 'nowrap' }}>1x Cleaning Kit</span> | 2 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Painkillers</span> | 2 | <span style={{ whiteSpace: 'nowrap' }}>1x Oxy</span> | 4 |
+    | <span style={{ whiteSpace: 'nowrap' }}>First Aid Kit</span> | 3 | <span style={{ whiteSpace: 'nowrap' }}>3x Bandage</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Plastic</span> | 1 |
+
+    **Items**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Repair Kit</span> | 1 | <span style={{ whiteSpace: 'nowrap' }}>4x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>$250 cash</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Radio</span> | 3 | <span style={{ whiteSpace: 'nowrap' }}>3x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Glass</span>, <span style={{ whiteSpace: 'nowrap' }}>$300 cash</span> | 1 |
+
+    **Tools**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Electronic Kit</span> | 2 | <span style={{ whiteSpace: 'nowrap' }}>4x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Plastic</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Drill</span> | 5 | <span style={{ whiteSpace: 'nowrap' }}>3x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>5x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Rubber</span>, <span style={{ whiteSpace: 'nowrap' }}>$1,500 cash</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Thermite</span> | 8 | <span style={{ whiteSpace: 'nowrap' }}>4x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Steel</span> | 1 |
+
+    **Illegal**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Lockpick</span> | 1 | <span style={{ whiteSpace: 'nowrap' }}>4x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Plastic</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Advanced Lockpick</span> | 5 | <span style={{ whiteSpace: 'nowrap' }}>2x Lockpick</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Rubber</span> | 1 |
+
+    **Ammunition**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Pistol Ammo</span> | 5 | <span style={{ whiteSpace: 'nowrap' }}>10x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>5x Copper</span> | 8 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Shotgun Shells</span> | 7 | <span style={{ whiteSpace: 'nowrap' }}>12x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>6x Copper</span> | 10 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Rifle Ammo</span> | 10 | <span style={{ whiteSpace: 'nowrap' }}>15x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>8x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Steel</span> | 8 |
+
+    **Weapons**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Pistol</span> | 15 | <span style={{ whiteSpace: 'nowrap' }}>8x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>6x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>8x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>10x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>$50,000 cash</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Sawn-Off Shotgun</span> | 20 | <span style={{ whiteSpace: 'nowrap' }}>12x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>10x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Rubber</span>, <span style={{ whiteSpace: 'nowrap' }}>10x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>$75,000 cash</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>SMG</span> | 25 | <span style={{ whiteSpace: 'nowrap' }}>14x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>10x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>12x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>15x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>$100,000 cash</span> | 1 |
+  </Accordion>
+  <Accordion title="QBox starter recipes">
+
+    **Materials**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Plastic</span> | 0 | <span style={{ whiteSpace: 'nowrap' }}>5x Water</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Rubber</span> | 0 | <span style={{ whiteSpace: 'nowrap' }}>3x Plastic</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Steel</span> | 0 | <span style={{ whiteSpace: 'nowrap' }}>3x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Iron</span> | 1 |
+
+    **Medical**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Bandage</span> | 1 | <span style={{ whiteSpace: 'nowrap' }}>1x Cleaning Kit</span> | 2 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Painkillers</span> | 2 | <span style={{ whiteSpace: 'nowrap' }}>1x Oxy</span> | 4 |
+    | <span style={{ whiteSpace: 'nowrap' }}>First Aid Kit</span> | 3 | <span style={{ whiteSpace: 'nowrap' }}>3x Bandage</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Plastic</span> | 1 |
+
+    **Items**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Repair Kit</span> | 1 | <span style={{ whiteSpace: 'nowrap' }}>4x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>$250 cash</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Radio</span> | 3 | <span style={{ whiteSpace: 'nowrap' }}>3x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Glass</span>, <span style={{ whiteSpace: 'nowrap' }}>$300 cash</span> | 1 |
+
+    **Tools**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Electronic Kit</span> | 2 | <span style={{ whiteSpace: 'nowrap' }}>4x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Plastic</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Drill</span> | 5 | <span style={{ whiteSpace: 'nowrap' }}>3x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>5x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Rubber</span>, <span style={{ whiteSpace: 'nowrap' }}>$1,500 cash</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Thermite</span> | 8 | <span style={{ whiteSpace: 'nowrap' }}>4x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Steel</span> | 1 |
+
+    **Illegal**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Lockpick</span> | 1 | <span style={{ whiteSpace: 'nowrap' }}>4x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Plastic</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Advanced Lockpick</span> | 5 | <span style={{ whiteSpace: 'nowrap' }}>2x Lockpick</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Rubber</span> | 1 |
+
+    **Ammunition**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Pistol Ammo</span> | 5 | <span style={{ whiteSpace: 'nowrap' }}>10x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>5x Copper</span> | 250 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Shotgun Shells</span> | 7 | <span style={{ whiteSpace: 'nowrap' }}>12x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>6x Copper</span> | 100 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Rifle Ammo</span> | 10 | <span style={{ whiteSpace: 'nowrap' }}>15x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>8x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Steel</span> | 250 |
+
+    **Weapons**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Pistol</span> | 15 | <span style={{ whiteSpace: 'nowrap' }}>8x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>6x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>8x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>10x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>$50,000 dirty money</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Sawn-Off Shotgun</span> | 20 | <span style={{ whiteSpace: 'nowrap' }}>12x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>10x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Rubber</span>, <span style={{ whiteSpace: 'nowrap' }}>10x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>$75,000 dirty money</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>SMG</span> | 25 | <span style={{ whiteSpace: 'nowrap' }}>14x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>10x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>12x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>15x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>$100,000 dirty money</span> | 1 |
+  </Accordion>
+  <Accordion title="ESX starter recipes">
+
+    **Materials**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Plastic</span> | 0 | <span style={{ whiteSpace: 'nowrap' }}>5x Water</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Rubber</span> | 0 | <span style={{ whiteSpace: 'nowrap' }}>3x Plastic</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Steel</span> | 0 | <span style={{ whiteSpace: 'nowrap' }}>5x Iron</span> | 1 |
+
+    **Medical**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Bandage</span> | 1 | <span style={{ whiteSpace: 'nowrap' }}>2x Fabric</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Painkillers</span> | 2 | <span style={{ whiteSpace: 'nowrap' }}>2x Cannabis</span> | 2 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Medikit</span> | 3 | <span style={{ whiteSpace: 'nowrap' }}>3x Bandage</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Cloth</span> | 1 |
+
+    **Items**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Repair Kit</span> | 1 | <span style={{ whiteSpace: 'nowrap' }}>3x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>$250 cash</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Radio</span> | 3 | <span style={{ whiteSpace: 'nowrap' }}>3x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>$300 cash</span> | 1 |
+
+    **Tools**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Electronic Kit</span> | 2 | <span style={{ whiteSpace: 'nowrap' }}>4x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Plastic</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Drill</span> | 5 | <span style={{ whiteSpace: 'nowrap' }}>3x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>5x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Rubber</span>, <span style={{ whiteSpace: 'nowrap' }}>$1,500 cash</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Thermite</span> | 8 | <span style={{ whiteSpace: 'nowrap' }}>4x Aluminum</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Steel</span> | 1 |
+
+    **Illegal**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Lockpick</span> | 1 | <span style={{ whiteSpace: 'nowrap' }}>4x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Plastic</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Advanced Lockpick</span> | 5 | <span style={{ whiteSpace: 'nowrap' }}>2x Lockpick</span>, <span style={{ whiteSpace: 'nowrap' }}>2x Steel</span>, <span style={{ whiteSpace: 'nowrap' }}>1x Rubber</span> | 1 |
+
+    **Ammunition**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Pistol Ammo</span> | 5 | <span style={{ whiteSpace: 'nowrap' }}>10x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>5x Copper</span> | 250 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Shotgun Shells</span> | 7 | <span style={{ whiteSpace: 'nowrap' }}>12x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Plastic</span>, <span style={{ whiteSpace: 'nowrap' }}>6x Copper</span> | 100 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Rifle Ammo</span> | 10 | <span style={{ whiteSpace: 'nowrap' }}>15x Metal Scrap</span>, <span style={{ whiteSpace: 'nowrap' }}>8x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>3x Steel</span> | 250 |
+
+    **Weapons**
+
+    | Recipe | Level | Ingredients | Makes |
+    |---|---|---|---|
+    | <span style={{ whiteSpace: 'nowrap' }}>Pistol</span> | 15 | <span style={{ whiteSpace: 'nowrap' }}>20x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>6x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>4x Wood</span>, <span style={{ whiteSpace: 'nowrap' }}>$50,000 dirty money</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>Sawn-Off Shotgun</span> | 20 | <span style={{ whiteSpace: 'nowrap' }}>25x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>8x Wood</span>, <span style={{ whiteSpace: 'nowrap' }}>$75,000 dirty money</span> | 1 |
+    | <span style={{ whiteSpace: 'nowrap' }}>SMG</span> | 25 | <span style={{ whiteSpace: 'nowrap' }}>30x Iron</span>, <span style={{ whiteSpace: 'nowrap' }}>10x Copper</span>, <span style={{ whiteSpace: 'nowrap' }}>6x Wood</span>, <span style={{ whiteSpace: 'nowrap' }}>$100,000 dirty money</span> | 1 |
+  </Accordion>
+</AccordionGroup>

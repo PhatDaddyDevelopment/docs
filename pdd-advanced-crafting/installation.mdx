@@ -14,7 +14,7 @@ resources/
     └── pdd_advanced-crafting/
 ```
 
-It needs `pdd_bridge` 1.22.2 or newer.
+It needs `pdd_bridge` 1.22.2 or newer, set up for your inventory, interaction, progress bar, money, phone and dispatch scripts. For bench minigames, also run a minigame script such as `boii_minigames`.
 
 <Warning>
   Older versions of `pdd_bridge` can refuse real gang members at gang-locked benches and recipes. If you edited `pdd_bridge/server/server_editable.lua`, change the stock `CustomServer.GetPlayerGang` to `return nil`.
@@ -58,6 +58,16 @@ On the **Admins** page, pick a player and choose a permission type.
 | Admin | Menu access only | Nobody |
 
 The owner and co-owners can open any crafting bench at any time, including outside its open hours. Admins can too while **Settings > Gameplay > Admins skip bench locks** is on. It is on by default, and only the owner can turn it off.
+
+## Step 5: Check your items
+
+Starter recipes are added on first start to match your framework (QB-Core, QBox or ESX). Open the admin tablet's **Home** page and look at **Item check**. It lists any recipe item your inventory does not have.
+
+The default portable benches also use their own items. See [Portable Benches](/pdd-advanced-crafting/portable-benches).
+
+## Step 6: Add the pager item (optional)
+
+The pager popup works without an item. To require one, turn on **Needs an item** in **Settings > World > Pager**, then add the item. The `INSTALL_ME` folder inside the resource has the item picture and the item entry for QBox, QB-Core and ESX.
 
 ## Server console commands
 

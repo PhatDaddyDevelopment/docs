@@ -1,124 +1,80 @@
 ---
 title: "Admin Panel"
-description: "Managing crafting through the in-game admin panel."
+description: "Managing crafting through the in-game admin tablet."
 ---
 
-## Accessing the Admin Panel
+## Opening it
 
-Open the admin panel with `/craftadmin`. Only the owner and the people on the **Admins** page can open it. See [Installation](/pdd-advanced-crafting/installation) for how the owner is claimed.
+Use `/craftadmin`, or the shield button on the player crafting tablet. Only the owner and the people on the **Admins** page can open it. See [Installation](/pdd-advanced-crafting/installation) for how the owner is claimed.
 
-Players use the crafting tablet by interacting with a bench in the world.
+What an admin sees depends on their permissions. Buttons they can't use show a lock.
 
----
+## Pages
 
-## Settings
-
-The global settings tab controls system-wide behavior. All changes save automatically to `data/crafting_settings.json`.
-
-| Setting | Description |
+| Page | What you do there |
 |---|---|
-| XP Multiplier | Global multiplier applied to all XP rewards |
-| Max Level | Maximum crafting level players can reach |
-| Base XP | Starting XP threshold for level 1 |
-| Max Level XP | XP required per level at the cap |
-| Use Minigames | Master toggle for crafting minigames |
-| Use Portable Benches | Enable/disable portable bench system |
-| Use Black Money | Allow `black_money` as a crafting ingredient |
-| Use Target | Use ox_target/qb-target for bench interaction instead of proximity |
-| Clear Abandoned Orders | Minutes before an unfinished order is auto-cancelled |
-| Log Auto Delete | Auto-delete logs after X days |
-| Pager | Enable/disable the pager notification system |
-| Markers | Configure marker type, color, size, and draw distance |
-| Webhooks | Discord webhook URLs for admin and public crafting logs |
+| Home | Versions, players online, item check, quick actions and recent admin actions |
+| Benches | Create and edit world benches |
+| <span style={{ whiteSpace: 'nowrap' }}>Portable benches</span> | Create and edit item-placed benches |
+| Categories | Add, rename, turn off or delete categories |
+| Recipes | Create and edit recipes |
+| Queue | See, finish, cancel and restart orders |
+| <span style={{ whiteSpace: 'nowrap' }}>Players and XP</span> | Check levels and add, remove, set or reset XP |
+| Minigames | Pick a minigame for each bench |
+| Logs | Admin actions and player crafting |
+| Settings | Global settings. See [Configuration](/pdd-advanced-crafting/configuration) |
+| Admins | Co-owners and admins |
 
----
+## Benches
 
-## Categories
+Click **New bench**, give it a name, click **Use my position** and pick its categories. Then fine-tune it on these tabs.
 
-Manage crafting categories — the tabs shown in the crafting UI. Each category has a label and a Font Awesome icon.
+| Tab | Settings |
+|---|---|
+| General | Categories it can craft, icon, third eye targeting, marker, duplicate and delete |
+| Location | Coordinates and heading, **Use my position** and teleport |
+| Access | Locks for jobs, gangs, items, licenses and Discord IDs |
+| Hours | Open and close times in game time |
+| Animation | Crafting animation and the shortest and longest progress bar |
 
-Default categories: `materials`, `items`, `tools`, `medical`, `illegal`, `ammo`, `weapons`
+With more than one lock on, a player has to pass all of them. Inside one lock, any entry on its list will do. With every lock off, anyone can use the bench.
 
-You can add custom categories, rename existing ones, or disable them entirely.
+New installs include five benches: Kortz Center, Backlot, Palmer Power Station, Hippy Camp Paleto and Harmony Workshop. Edit, turn off or delete them as you like.
 
----
+Portable benches are covered on their [own page](/pdd-advanced-crafting/portable-benches).
 
 ## Recipes
 
-Add, edit, or delete recipes per category. Each recipe supports:
+Recipes are covered on [Recipes & Categories](/pdd-advanced-crafting/recipes).
 
-| Field | Description |
+## Minigames
+
+Turn on **Minigames** in Settings, then set each bench on the Minigames page.
+
+| Setting | Options |
 |---|---|
-| Label | Display name |
-| Description | Flavor text shown in the UI |
-| Category | Which category tab this recipe appears under |
-| Ingredients | List of items + amounts required |
-| Result Amount | How many of the item are produced |
-| Craft Time | Duration in milliseconds |
-| Required Level | Minimum crafting level to unlock |
-| XP Given | XP awarded on successful craft |
-| Blueprint | Optional blueprint item required to access the recipe |
-| Alert Dispatch | Whether to trigger a dispatch alert on craft |
-| Dispatch Chance | Percentage chance the alert fires (0–100) |
-| Dispatch Message | Message sent to dispatch |
-| Fail Penalty | Whether failing removes materials |
-| Image Override | Custom image filename for the recipe result |
+| <span style={{ whiteSpace: 'nowrap' }}>Minigame script</span> | None, Auto detect, ox_lib, ps-ui, qb-lock, boii_minigames or Custom |
+| Game | For boii_minigames: skill circle, skill bar, safe crack, wire cut, pin code, chip hack, button mash, key drop, hangman or anagram |
+| Difficulty | Easy, Medium or Hard |
+| Lose materials | Takes 5% to 100% of the ingredients when the player fails |
 
----
+## Queue
 
-## Locations (Fixed Benches)
-
-Add or edit fixed world bench locations. Each location supports:
-
-| Field | Description |
+| Action | What it does |
 |---|---|
-| Label | Display name |
-| Coords | World position (x, y, z, w) |
-| Icon | Font Awesome icon |
-| Recipes | Which recipe categories are available here |
-| Jobs Enabled | Restrict to specific job names |
-| Gangs Enabled | Restrict to specific gang names |
-| Items Enabled | Require specific item(s) in inventory |
-| Licenses Enabled | Require specific license(s) |
-| Discord Enabled | Restrict by Discord role ID |
-| Time Lock | Restrict to specific in-game hours |
-| Craft Animation | Animation to play during crafting |
-| Anim Min/Max Time | Random craft animation duration range |
-| Enable Material Loss | Consume materials even on failure |
-| Enable Fail Penalty | Apply XP penalty on failure |
-| Use Target | Use target system for this bench specifically |
-| Show Marker | Show a world marker at this location |
-| Zone Size | Size of the interaction zone |
+| Finish now | Makes the order ready to collect |
+| Cancel | Removes the order and gives the ingredients back, unless you choose not to |
+| Restart | Restarts a cancelled order while it is still listed |
 
----
+## Players and XP
 
-## Portable Benches
+Pick an online player to add, remove, set or reset their XP. The same can be done with commands. Both need the XP permission and Players view.
 
-Configure item-spawned benches. Players place these in the world by using the designated item. Each portable bench has:
-
-| Field | Description |
+| Command | What it does |
 |---|---|
-| Label | Display name |
-| Item | Item name that spawns this bench |
-| Prop | GTA V prop model to spawn |
-| Recipes | Available recipe categories |
-| Access rules | Same job/gang/item/time options as fixed locations |
-| Show Marker | Whether a marker appears on the prop |
-| Use Target | Whether ox_target/qb-target is used for interaction |
-
----
-
-## XP Management
-
-Admins can manually add or remove XP from players via commands or the admin panel. Both need the XP permission and Players view.
-
-| Command | Usage | Description |
-|---|---|---|
-| `/addcraftxp` | `/addcraftxp [id] [amount]` | Add XP to a player |
-| `/removecraftxp` | `/removecraftxp [id] [amount]` | Remove XP from a player |
-
----
+| <span style={{ whiteSpace: 'nowrap' }}>`/addcraftxp [id] [amount]`</span> | Add XP to a player |
+| <span style={{ whiteSpace: 'nowrap' }}>`/removecraftxp [id] [amount]`</span> | Remove XP from a player |
 
 ## Logs
 
-The logs tab displays admin actions and public crafting events with timestamps and player names. The admin log is kept even when logging is switched off. Logs can be auto-deleted after a configurable number of days.
+The Logs page has two lists, **Admin actions** and **Player crafting**, with search. It keeps the newest 100 lines per list. The admin log is kept even when logging is switched off.
