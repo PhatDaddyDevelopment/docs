@@ -1,113 +1,113 @@
 ---
 title: "Configuration"
-description: "Full breakdown of config.lua for PDD Advanced Crafting."
+description: "config.lua and the in-game settings for PDD Advanced Crafting."
 ---
 
-## Discord Bot Token
+Almost everything is set in game under **Settings** in the admin tablet. `config.lua` only holds your logging and Discord keys.
 
-```lua
-Config.DiscordBotToken = ""
-```
-
-Used for Discord avatar fetching in logs. Leave blank to disable.
-
----
-
-## Logging
+## config.lua
 
 ```lua
 Config.Logging = {
-    Enabled               = true,
-    System                = '',         -- 'discord' or 'fivemanage'
-    FivemanageToken       = '',
-    WebhookAdminActions   = '',
-    WebhookPublicCrafting = '',
-    UILogAutoDelete       = false,
-    UILogDeleteDays       = 30,
+    System                  = '',       -- 'discord' or 'fivemanage'
+    FivemanageToken         = '',
+    WebhookAdminActions     = '',
+    WebhookPublicCrafting   = '',
     Colors = {
-        CraftSuccess = 65280,       -- Green
-        CraftFail    = 16711680,    -- Red
-        Security     = 16776960,    -- Yellow
+        CraftSuccess    = 65280,
+        CraftFail       = 16711680,
+        Security        = 16776960
     }
 }
+
+Config.DiscordBotToken = ""
 ```
 
-- **System** — `'discord'` for webhook logging, `'fivemanage'` for FiveManage integration
-- **WebhookAdminActions** — Receives admin events: XP changes, bench/recipe edits
-- **WebhookPublicCrafting** — Receives public events: orders, failures, exploit attempts
-
----
-
-## Admins
-
-```lua
-Config.Admins = {
-    "license:YOUR_LICENSE_HASH_HERE",
-}
-```
-
-License identifiers with full admin panel access. Server-side only. Add multiple entries for multiple admins.
-
-```lua
-Config.AdminAccessAlways = true
-```
-
-When `true`, admins bypass all bench restrictions — time locks, job/gang/item locks, etc.
-
----
-
-## Commands
-
-```lua
-Config.Commands = {
-    AddXP      = 'addcraftxp',
-    RemoveXP   = 'removecraftxp',
-    AdminPanel = 'craftadmin'
-}
-```
-
-Rename any command to avoid conflicts with existing resources.
-
----
-
-## UI
-
-```lua
-Config.UI = {
-    Logo          = 'img/server_logo.png',
-    ServerName    = 'Your Server Name',
-    Description   = 'Underground Manufacturing',
-    DiscordLink   = 'discord.gg/yourlink',
-    InventoryPath = 'nui://qb-inventory/html/images/',
-    MoneyLabels = {
-        ['cash']        = 'Cash',
-        ['bank']        = 'Bank',
-        ['black_money'] = 'Dirty Money'
-    }
-}
-```
-
-- **Logo** — Path relative to `html/`. Drop your logo into `html/img/`
-- **InventoryPath** — Points to your inventory script's image folder for item icons
-
-| Inventory | Path |
+| Key | What it does |
 |---|---|
-| qb-inventory | `nui://qb-inventory/html/images/` |
-| qs-inventory | `nui://qs-inventory/html/images/` |
+| <span style={{ whiteSpace: 'nowrap' }}>`System`</span> | `'discord'` for webhooks or `'fivemanage'` for FiveManage |
+| <span style={{ whiteSpace: 'nowrap' }}>`FivemanageToken`</span> | Your FiveManage token |
+| <span style={{ whiteSpace: 'nowrap' }}>`WebhookAdminActions`</span> | Admin events: XP changes, bench and recipe edits, access and ownership changes, backup deletes |
+| <span style={{ whiteSpace: 'nowrap' }}>`WebhookPublicCrafting`</span> | Crafting events: orders, failures and exploit attempts |
+| <span style={{ whiteSpace: 'nowrap' }}>`Colors`</span> | Embed colors for Discord messages |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.DiscordBotToken`</span> | Used to fetch Discord avatars. Leave blank to turn it off |
 
----
+FiveManage logs go to your default dataset. To keep them apart, create a dataset named `pdd_advanced-crafting` in FiveManage and restart the resource.
 
-## Runtime Data
+<Warning>
+  Never share `config.lua` with your webhooks or tokens in it.
+</Warning>
 
-The following are populated at runtime from `data/` JSON files and the admin panel. **Do not edit these in config.lua** — changes will be overwritten:
+## Settings tabs
 
-```lua
-Config.CategoryLabels  = {}
-Config.Locations       = {}
-Config.PortableBenches = {}
-Config.Recipes         = {}
-Config.Locales         = {}
-Config.Pager           = {}
-```
+Click **Save all** to keep your changes.
 
-All of these are managed through the in-game admin panel.
+### Server
+
+| Setting | What it does | Default |
+|---|---|---|
+| Server name | Shown on the player tablet | Your Server Name |
+| Line under the name | Short tagline | Underground Manufacturing |
+| Discord link | Shown to players | discord.gg/yourlink |
+| Logo file name | A picture you put in `html/img` | server_logo.png |
+| Item pictures | **Auto** finds your inventory. **Custom** takes a folder path | Auto |
+| Space above the taskbar | Starting value for everyone, in pixels | 48 |
+| Money names | What cash, bank and black money are called | Cash, Bank, Dirty Money |
+
+### Gameplay
+
+| Setting | What it does | Default |
+|---|---|---|
+| Third eye for new benches | New benches start with target interaction | Off |
+| Black money | Allows black money as an ingredient. When off, that cost is dropped from recipes | On |
+| Portable benches | Lets players place benches from items | On |
+| Minigames | Runs the bench minigame before a craft starts | Off |
+| 24-hour clock | Time format on the tablets and pager | Off |
+| Refund on disconnect | Holds a craft that is still being set up when a player leaves | On |
+| Wait before refunding | Minutes the craft is held | 30 |
+| Admins skip bench locks | Admins open any bench. Only the owner can change it | On |
+| Max level | Highest crafting level | 100 |
+| XP required for second level | XP needed to reach level 2 | 50 |
+| Level multiplier | How much more XP each level needs | 1.5 |
+| Max XP required | Cap on the XP needed for one level | 700 |
+| Abandoned order cleanup | Removes orders nobody collected | Off |
+| Clear abandoned orders after | Days an order waits | 10 |
+| Keep cancelled orders for | Minutes a cancelled order can still be restarted | 30 |
+
+### World
+
+| Setting | What it does | Default |
+|---|---|---|
+| Pager | Pings players when an order is ready and the crafting menu is closed | On |
+| Where it shows | One of nine screen positions | Bottom right |
+| Show for | Seconds on screen | 6 |
+| Needs an item | Only players carrying the pager item get pinged | Off |
+| Bench marker | Type, size, color and view distance, with an in-game preview | Type 2 |
+
+### Commands
+
+Rename the commands that open the admin tablet, give XP and take XP. A new name works after you restart crafting.
+
+### Logs
+
+| Setting | What it does | Default |
+|---|---|---|
+| Logging | Crafting logs, Discord and FiveManage. The tablet's admin log is always kept | On |
+| Auto-delete | Removes old log lines | Off |
+| Delete lines older than | Days | 30 |
+| Admin debug | Prints admin changes to the server console | Off |
+| Player debug | Prints craft attempts and queue activity. Very busy | Off |
+
+### Backups and reset
+
+| Action | What it does |
+|---|---|
+| Automatic backups | Saves settings, categories, benches, portable benches, recipes and minigames on a schedule |
+| Back up now | Makes a backup right away |
+| Manage backups | Restore or delete a backup |
+| Restart | Reloads the script. Saved data stays |
+| Factory reset | Puts benches, categories, recipes and settings back to default. A backup is made first. Player XP, the queue and minigame settings stay |
+
+<Note>
+  **My tablet** at the top of Settings changes theme, size and lift for your own view only.
+</Note>

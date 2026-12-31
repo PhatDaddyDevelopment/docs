@@ -5,42 +5,74 @@ description: "Common questions about PDD Advanced Crafting."
 
 <AccordionGroup>
   <Accordion title="Where is all the configuration stored?">
-    Everything except `config.lua` static settings is stored in the `data/` folder as JSON files. The admin panel reads and writes these files directly. You should never manually edit them — changes made outside the admin panel will be overwritten on the next save.
+    Logging and Discord keys are in `config.lua`. Everything else is set in the admin tablet and saved in the `data/` folder. Change it in the tablet rather than editing those files.
   </Accordion>
 
   <Accordion title="Do I need to restart the resource after making changes in the admin panel?">
-    No. All admin panel changes take effect immediately and save automatically. No restart required.
+    No. Changes apply when you save. The one exception is renaming a chat command, which needs a restart.
   </Accordion>
 
   <Accordion title="How do I add a new bench location?">
-    Open `/craftadmin` → Locations tab → Add New Location. Fill in the coords, access rules, and recipe categories. The bench goes live immediately.
+    Open `/craftadmin` → **Benches** → **New bench**. Name it, click **Use my position** and pick its categories.
   </Accordion>
 
   <Accordion title="How do I add a new recipe?">
-    Open `/craftadmin` → Recipes tab → select the category → Add New Recipe. Fill in ingredients, craft time, XP, level requirement, and dispatch settings.
+    Open `/craftadmin` → **Recipes** and create a new recipe. Pick the item it makes, add ingredients and set the time, level and XP.
   </Accordion>
 
   <Accordion title="Can players craft at any bench or only specific ones?">
-    Each bench location and portable bench has its own recipe category list. A player can only craft recipes assigned to the bench they're at. Job, gang, item, and time restrictions further limit who can access each bench.
+    Each bench offers only the categories you turn on for it. Locks and opening hours limit who can use it.
   </Accordion>
 
   <Accordion title="What happens to materials if a craft fails?">
-    By default, materials are returned on failure. If `Enable Material Loss` is turned on for that bench location, ingredients are consumed regardless of success or failure.
+    They are given back, unless the bench minigame has **Lose materials** on. Then the set percentage is lost.
   </Accordion>
 
   <Accordion title="How do blueprints work?">
-    If a recipe has a blueprint set, the player must have that item in their inventory for the recipe to appear in the crafting menu. The blueprint is not consumed — it just gates access.
+    The player must carry the blueprint item to order that recipe. It is not used up.
   </Accordion>
 
   <Accordion title="Can I use dirty money as a crafting ingredient?">
-    Yes. Enable `useBlackMoney` in the global settings. Once enabled, `black_money` can be added as an ingredient to any recipe via the admin panel.
+    Yes. Keep **Black money** on under **Settings > Gameplay** and add it as an ingredient. Some frameworks have no dirty money of their own; the tablet shows a note if yours needs setting up.
   </Accordion>
 
   <Accordion title="The dispatch alert isn't firing.">
-    Check that `alertDispatch` is enabled on the recipe and that `dispatchChance` is set above 0. Also ensure `pdd_bridge` has dispatch properly configured for your server's dispatch script.
+    Check that the alert is on for the recipe and the chance is above 0. Also check that `pdd_bridge` is set up for your dispatch script.
+  </Accordion>
+
+  <Accordion title="Real gang members are refused at a gang-locked bench.">
+    Update `pdd_bridge` to 1.22.2 or newer. If you edited `pdd_bridge/server/server_editable.lua`, change the stock `CustomServer.GetPlayerGang` to `return nil`.
+  </Accordion>
+
+  <Accordion title="I deleted the admin file and the admins came back.">
+    The script keeps a backup copy and restores from it. Remove people on the **Admins** page of the tablet instead.
+  </Accordion>
+
+  <Accordion title="How many recipes fit in the cart?">
+    Up to 20 different recipes in one work order.
+  </Accordion>
+
+  <Accordion title="What happens to placed benches if I delete a portable bench type?">
+    Placed benches of that type are removed and each owner gets the item back, right away or on their next visit.
   </Accordion>
 
   <Accordion title="Admins can't access locked benches.">
-    Set `Config.AdminAccessAlways = true` in `config.lua`. This bypasses all bench restrictions — time locks, job/gang locks, item requirements — for players in `Config.Admins`.
+    The owner and co-owners can open any bench at any time. Admins can too while **Settings > Gameplay > Admins skip bench locks** is on, which only the owner can change. Check that the person is listed on the **Admins** page of the tablet. A bench that is switched off is not placed in the world for anyone.
+  </Accordion>
+
+  <Accordion title="A recipe says Missing item.">
+    Your inventory does not have that item. Add it to your inventory, or edit the recipe to use one you have. **Home > Item check** lists them all.
+  </Accordion>
+
+  <Accordion title="A player left while crafting. What happens?">
+    If the order was already placed, it keeps going. If they were still setting it up and **Refund on disconnect** is on, the craft is held. Back in time, it carries on. Later, the ingredients are refunded at login.
+  </Accordion>
+
+  <Accordion title="What if the inventory is full when something is given back?">
+    It is held for the player. They make space and open a bench to get it.
+  </Accordion>
+
+  <Accordion title="Do placed portable benches survive a restart?">
+    Yes. Only the player who placed one can pack it up.
   </Accordion>
 </AccordionGroup>

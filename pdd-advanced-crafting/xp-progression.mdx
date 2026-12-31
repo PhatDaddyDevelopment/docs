@@ -5,35 +5,31 @@ description: "How the crafting XP and level system works."
 
 ## Overview
 
-Every player has a crafting XP total stored in `data/crafting_xp.json` keyed by their license identifier. XP is earned by successfully completing crafts and is used to unlock higher-tier recipes.
-
----
+Every player has their own crafting XP and level. Players start at level 1. XP is given when a finished order is collected, and higher levels unlock more recipes and craft faster.
 
 ## XP Settings
 
-Configured in the admin panel under Settings:
+Set these under **Settings > Gameplay**.
 
-| Setting | Default | Description |
+| Setting | Default | What it does |
 |---|---|---|
-| XP Multiplier | `1.5` | Global multiplier applied to all XP rewards |
-| Base XP | `50` | XP required to reach level 1 |
-| Max Level | `100` | Maximum level players can reach |
-| Max Level XP | `700` | XP required per level at the cap |
+| Max level | 100 | Highest level a player can reach |
+| XP required for second level | 50 | XP needed to reach level 2 |
+| Level multiplier | 1.5 | Each level needs this much more XP than the one before |
+| Max XP required | 700 | No single level needs more than this |
 
----
+With the defaults, level 2 needs 50 XP, level 3 needs 75 more, then 112, and so on until it levels off at 700 per level.
 
 ## Level Gates
 
-Each recipe has a `requiredLevel` field. Players below that level cannot see or craft that recipe.
+Each recipe has a **Level needed**. Recipes above a player's level show as locked.
 
-Example level thresholds from the default recipe set:
-
-| Level | Unlocks |
+| Level | Starter recipes it unlocks |
 |---|---|
-| 0 | Plastic, Rubber |
-| 1 | Bandage, Repair Kit, Lockpick |
-| 2 | Steel, Painkillers, Electronic Kit |
-| 5 | Drill, Advanced Lockpick, Advanced Repair Kit |
+| 1 | Plastic, Rubber, Steel, Bandage, Repair Kit, Lockpick |
+| 2 | Painkillers, Electronic Kit |
+| 3 | First Aid Kit (Medikit on ESX), Radio |
+| 5 | Drill, Advanced Lockpick, Pistol Ammo |
 | 7 | Shotgun Shells |
 | 8 | Thermite |
 | 10 | Rifle Ammo |
@@ -41,15 +37,15 @@ Example level thresholds from the default recipe set:
 | 20 | Sawn-Off Shotgun |
 | 25 | SMG |
 
----
-
 ## Admin XP Commands
 
-Admins can manually adjust player XP:
-
-| Command | Usage |
+| Command | What it does |
 |---|---|
-| `/addcraftxp [id] [amount]` | Add XP to a player |
-| `/removecraftxp [id] [amount]` | Remove XP from a player |
+| <span style={{ whiteSpace: 'nowrap' }}>`/addcraftxp [id] [amount]`</span> | Add XP to a player |
+| <span style={{ whiteSpace: 'nowrap' }}>`/removecraftxp [id] [amount]`</span> | Remove XP from a player |
 
-Command names are configurable in `config.lua` under `Config.Commands`.
+Both need the XP permission and Players view. Rename them under **Settings > Commands**.
+
+## Exports
+
+This script has no exports for other resources.

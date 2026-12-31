@@ -1,47 +1,36 @@
 ---
 title: "Portable Benches"
-description: "How portable item-spawned crafting benches work."
+description: "How portable item-placed crafting benches work."
 ---
 
 ## Overview
 
-Portable benches are crafting stations that players spawn in the world by using a specific item. Each bench spawns a GTA V prop at the player's location and opens as an interactive crafting station.
+A portable bench is placed in the world by using its item. The item leaves the player's inventory, and only the player who placed the bench can pack it up and get it back. Placed benches stay after a server restart.
 
-Portable benches are enabled globally via the `usePortableBenches` setting in the admin panel.
+Players can't place one from inside a vehicle. A bench can be placed outside its opening hours, but not used until it opens.
 
----
+Turn portable benches on or off under **Settings > Gameplay**.
 
 ## Default Portable Benches
 
-| Bench | Item | Prop | Access |
+| Bench | Item | Categories | Access |
 |---|---|---|---|
-| Field Workshop | `portable_workbench` | `prop_tool_bench01` | Open to all |
-| Ballas Workshop | `ballas_bench_kit` | `prop_toolchest_01` | Ballas gang only |
-| Police Evidence Bench | `police_evidence_kit` | `prop_toolchest_03` | Police/Sheriff job |
-| Heist Field Kit | `security_case` | `prop_cash_case_01` | Open to all |
+| <span style={{ whiteSpace: 'nowrap' }}>Field Workshop</span> | <span style={{ whiteSpace: 'nowrap' }}>`portable_workbench`</span> | All | Open to all |
+| <span style={{ whiteSpace: 'nowrap' }}>Gang Workshop</span> | <span style={{ whiteSpace: 'nowrap' }}>`ballas_bench_kit`</span> | Weapons, Illegal, Ammunition | Ballas gang only |
+| <span style={{ whiteSpace: 'nowrap' }}>Evidence Bench</span> | <span style={{ whiteSpace: 'nowrap' }}>`police_evidence_kit`</span> | Materials, Items, Tools, Medical | Police and sheriff jobs |
+| <span style={{ whiteSpace: 'nowrap' }}>Field Kit</span> | <span style={{ whiteSpace: 'nowrap' }}>`security_case`</span> | Illegal, Weapons, Ammunition, Items | Open to all |
 
----
+<Note>
+  These items are not added to your inventory for you. Create them, or edit each bench to use an item you already have.
+</Note>
 
-## Portable Bench Configuration
+## Settings
 
-Each portable bench is configured in the admin panel and saved to `data/crafting_portable_benches.json`.
-
-| Field | Description |
+| Tab | Settings |
 |---|---|
-| Label | Display name shown when interacting |
-| Item | Item name in the player's inventory that spawns this bench |
-| Prop | GTA V prop model spawned in the world |
-| Recipes | Which recipe categories are available at this bench |
-| Jobs Enabled | Restrict to specific job names |
-| Gangs Enabled | Restrict to specific gang names |
-| Items Enabled | Require additional item(s) in inventory |
-| Licenses Enabled | Require specific license(s) |
-| Discord Enabled | Restrict by Discord role ID |
-| Time Lock | Restrict to specific in-game hours |
-| Use Target | Use ox_target/qb-target for interaction |
-| Show Marker | Show a marker on the spawned prop |
-| Craft Animation | Animation played during crafting |
+| General | Prompt players see, item that places it, model (pick one or type your own), categories, icon, third eye targeting and marker |
+| Access | Locks for jobs, gangs, items, licenses and Discord IDs |
+| Hours | Open and close times in game time |
+| Animation | Crafting animation and the shortest and longest progress bar |
 
-<Info>
-  Portable benches do not persist across server restarts. The prop and bench session exist only for the duration the player keeps it active.
-</Info>
+Deleting a portable bench type removes its placed benches and returns the item to each owner, right away or on their next visit.

@@ -5,41 +5,52 @@ description: "What is PDD Advanced Crafting?"
 
 # PDD Advanced Crafting
 
-**Version:** 1.0.0 | **Framework:** QBCore, QBX, ESX | **Author:** PhatDaddy Development
+**Version:** 1.10.7 | **Framework:** QBCore, QBX, ESX | **Author:** PhatDaddy Development
 
-PDD Advanced Crafting is a fully modular, multi-framework crafting system with dynamic UI, XP progression, blueprint support, portable benches, dispatch integration, and a complete in-game admin panel. All configuration — recipes, locations, categories, settings — is managed live through the admin panel and saved to JSON. No restarts required for day-to-day changes.
+PDD Advanced Crafting is a multi-framework crafting system with a player crafting tablet, XP progression, crafting queues, portable benches and a complete in-game admin tablet. Benches, recipes, categories and settings are all managed in game. The only thing left in `config.lua` is your logging and Discord keys.
 
 ## Features
 
 <CardGroup cols={2}>
+  <Card title="Player Crafting Tablet" icon="tablet-screen-button">
+    Browse categories, build a work order and track it. Classic and Studio styles, dark and light themes, and size and lift sliders.
+  </Card>
   <Card title="Crafting Locations" icon="map-pin">
-    Fixed world locations with job, gang, item, license, Discord role, and time-lock access control. Fully configurable per location.
+    World benches with job, gang, item, license, Discord ID and opening-hour locks.
   </Card>
   <Card title="Portable Benches" icon="toolbox">
-    Item-spawned benches players can place in the world. Each bench has its own prop, recipe list, and access rules.
+    Benches players place from an item and pack up again. Each has its own model, categories and locks.
+  </Card>
+  <Card title="Work Orders" icon="clock">
+    Orders craft in the background. Players collect them at a bench when they are ready.
   </Card>
   <Card title="XP Progression" icon="chart-line">
-    Per-player crafting XP with configurable level cap, XP multiplier, and per-recipe XP rewards. Level gates on recipes.
+    Crafting levels with level gates on recipes and faster crafting as players level up.
   </Card>
-  <Card title="Recipe System" icon="flask">
-    Categorized recipes with ingredients, craft times, result amounts, dispatch alerts, fail penalties, and material loss toggles.
+  <Card title="Minigames" icon="gamepad">
+    Optional minigame per bench, with difficulty and material loss on a failed attempt.
   </Card>
-  <Card title="Blueprint Support" icon="scroll">
-    Optional blueprint item requirement per recipe — players must have the blueprint in their inventory to unlock the craft.
+  <Card title="Pager" icon="bell">
+    Optional on-screen pager when an order is ready. Choose where it shows and whether it needs an item.
   </Card>
-  <Card title="Dispatch Integration" icon="radio">
-    Per-recipe configurable dispatch alerts with custom messages and trigger chance percentages.
+  <Card title="Police Alerts" icon="radio">
+    Per-recipe dispatch alerts with your own message and chance.
   </Card>
-  <Card title="Admin Panel" icon="screwdriver-wrench">
-    Full in-game admin UI for managing benches, recipes, categories, XP, settings, and logs — no file editing required.
+  <Card title="Admin Tablet" icon="screwdriver-wrench">
+    Manage benches, recipes, categories, the queue, players, logs, backups and staff without editing files.
   </Card>
-  <Card title="Pager System" icon="bell">
-    Optional pager notification on craft start. Configurable position, duration, and optional item requirement.
+  <Card title="Multi-Language" icon="globe">
+    Player screens and messages in 10 languages. The admin tablet is in English.
   </Card>
 </CardGroup>
 
 ## Dependencies
 
-| Resource | Required |
-|---|---|
-| `pdd_bridge` | ✅ Yes — inventory, interaction, progress bar, money, phone, dispatch |
+| Resource | Required | Used for |
+|---|---|---|
+| <span style={{ whiteSpace: 'nowrap' }}>`pdd_bridge`</span> 1.22.2 or newer | Yes | Framework, inventory, interaction, progress bar, money, phone and dispatch |
+| <span style={{ whiteSpace: 'nowrap' }}>`boii_minigames`</span> or another minigame script | Optional | Bench minigames |
+
+## Update Log
+
+See the [changelog](/changelog) for what changed in each version.
