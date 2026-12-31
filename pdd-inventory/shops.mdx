@@ -1,0 +1,86 @@
+---
+title: "Shops"
+description: "How the shop engine, the shop editor, locks and accounts work."
+---
+
+# Shops
+
+Shops open only when a player uses the shop's marker, prompt, ped or third eye. They never open by themselves. The first start fills the shop list with the shipped shops, and after that you edit shops in game. No database is needed.
+
+Open the editor with `/invadmin` (Shops tab). Changes reach online players at once: prompts, peds, blips and open shop windows update without a restart.
+
+<Note>
+Every shipped shop is flagged "Check location" until you save it. The coordinates are approximate. Stand at the shop, press **Use my position** and Save to confirm.
+</Note>
+
+## Shipped Shops
+
+24/7 stores, liquor stores, Ammu-Nation (weapon license), hardware, pharmacies, police, sheriff, state police and EMS armories (job locked, on duty), mechanic parts, a black market (off) and a sample gang shop (off). Shipped shops cannot be deleted, only edited, disabled or reset to default.
+
+## Editor Fields
+
+| Field | Description |
+| - | - |
+| Name, Enabled | Display name and on/off switch |
+| Type | 24/7, liquor, gun / ammo, hardware, pharmacy, armory, mechanic, black market, other |
+| Accounts | Cash, Bank and Black money checkboxes. One account = no switch for the player |
+| Radius | How close a player must be |
+| Location | Coordinates and heading, **Use my position**, **Teleport** |
+| How players use it | Marker, bridge prompt, ped, or third eye. Per shop, or follow the default |
+| Ped | Model, scenario, position. The ped exists only while a player is near |
+| Blip | Auto (uses the type's look), Custom (sprite, color, scale, name) or Off |
+| Locks | See below |
+| Items | Item, price, category, max stock, restock timer, per-item locks |
+| Categories | Tabs shown in the shop pop-out |
+
+Buttons: Add, **Copy** (the copy starts off), Delete, **Reset this shop to default**, Previous and Next (select the previous or next shop in the filtered list).
+
+## Locks
+
+Locks work at shop level and per item. **Any one match opens the shop.** With no locks, everybody can use it. Locks are re-checked at purchase.
+
+| Lock | Match |
+| - | - |
+| Job | Job name, minimum grade, optional on duty |
+| Gang | Gang name, minimum rank |
+| Item | Player carries the item |
+| License | Any license name your framework knows (weapon, driver, hunting, ...) |
+| Citizen ID | A specific character |
+| FiveM | A specific player (license, license2 or fivem identifier) |
+
+Job, gang and license changes show up within `Config.Shops.accessRefreshSeconds` (20 seconds).
+
+With `Config.Shops.hideLocked = true`, players who fail every lock never see the shop's prompt, ped or blip. Shop types with `showLocked` (gun shops) stay visible and tell the player what they need.
+
+### Firearm License
+
+Applies at purchase time only and only to firearms. Melee, ammo and everything else never need it. Each shop chooses **Follow the master setting** (default), **Always require** or **Never require**. The master switch is `Config.Shops.requireWeaponLicense` (or in Settings). The control shows only in shops that sell a firearm.
+
+## Accounts
+
+Each shop lists the accounts it accepts. The shop pop-out shows a Cash / Bank switch when a shop accepts both, and the server checks the chosen account against the shop's list. Defaults: every shop accepts Cash and Bank (including armories). The black market and the sample gang shop accept Cash and Black money.
+
+## Categories
+
+Every shop has its own category tabs. Add, rename, reorder or remove them in the editor. Each item picks from its shop's list. Removing a used category warns and moves those items to Auto. **Add category to all shops** adds one to every shop that does not have it yet (save open edits first). One category means no tab bar.
+
+## Stock and Restock
+
+Stock is unlimited by default. Set a max stock and a restock timer per item (every N seconds, plus M pieces). Timers count in real time and survive restarts. Admins can also restock a shop on the spot from the editor.
+
+## For Players
+
+* Walk up to the shop and use its prompt.
+* Double-click an item to buy one, or right-click it and choose **Buy** to pick an amount. The total updates live.
+* Drag an item to your pockets to buy it.
+* Sold-out items show SOLD OUT. Shops never buy items from players.
+
+Purchases are checked on the server at the moment of purchase: price, stock, locks, distance, room (weight and slots) and money. The client never sends a price.
+
+## Saving
+
+Shops, stock and restock timers are saved by the script. The editor keeps backup copies before every save. A file that cannot be read is set aside and the shipped defaults are used.
+
+## Script Shops
+
+Other scripts can register runtime shops with `exports.pdd_inventory:RegisterShop(id, { name, inventory, locations, groups })`. These are not saved.

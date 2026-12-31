@@ -1,0 +1,75 @@
+---
+title: "Webhook logging"
+description: "Send robberies, admin actions, money, gives and drops, safety flags and errors to Discord or FiveManage. Six channels, nothing stored on the server."
+---
+
+# Webhook logging
+
+pdd_inventory can post what happens on your server to **Discord** or **FiveManage**. There are six channels. Each one has its own link, so you can send them to different places or leave any of them off.
+
+| Channel | What it logs |
+|---|---|
+| **Illegal Activities** | Player robberies, vending machine break-ins, stash and locker break-ins, police raids, warrants. |
+| **Staff Actions** | What admins do: item, shop, stash, locker and vending edits, gives and removes (items, money, weapons), opening player inventories, admin list changes, settings changes, resets. |
+| **Money Transactions** | Every cash, bank and dirty money movement: shop and vending buys, locker and stash payments, admin add and remove. |
+| **Gives or Drops** | Gives between players, drops, pickups and throws. Moving items inside your own inventory is not logged. |
+| **Security Flags** | Log-only safety rules (below). A flag is a line saying a pattern is worth a look. |
+| **Diagnostics** | Errors, and optionally warnings, from pdd_inventory. Off by default. |
+
+<Note>
+Everything ships **off**. A channel does nothing until you switch it on and save a link.
+</Note>
+
+## Set up a channel
+
+1. Open `/invadmin`, **Settings**, area **Webhooks**. Only the owner can change these.
+2. On the channel's card, tick **Send to this channel**.
+3. Paste a **Discord webhook URL** (`https://discord.com/api/webhooks/...`) or a **FiveManage API token** into the link box. FiveManage takes one token per channel. Press **Save** at the top.
+4. Press **Send test**. A test line should appear in the channel within a few seconds. The test uses the saved link, so save first.
+
+The link is a secret. It is stored only in the settings file, is never sent back to the panel (the box only says "Saved"), and is removed from any log line. **Reset all defaults** and the master reset keep your links. To remove one, press **Clear** on its box and Save.
+
+## What each card holds
+
+* **Channel**: the switch, the link, and Send test.
+* **What to send**: one switch per kind of event (for example Robberies, Vending machine break-ins, Police raids). Turn off what you do not want.
+* **Safety rules (log only)**: each rule has an on/off switch and its numbers. See below.
+
+The **Webhook delivery** card holds the shared timing: how often events are sent, how long identical lines are merged, the most posts per minute for each channel, the longest waiting list, and whether player lines show a masked license.
+
+## How events are delivered
+
+* Events wait in memory and leave in batches every few seconds. Discord gets up to 10 messages per post, FiveManage gets one list.
+* **Nothing is written to disk.** There is no log file and no database table, so a slow disk or a busy VPS is not affected.
+* If a webhook is down, events are retried with a growing wait (5 s up to 5 min). The waiting list is capped; when it is full the oldest lines are dropped and the next post says how many.
+* Identical lines inside the merge window are counted instead of repeated ("x5 in 10 min").
+* Each Discord message is one embed with a color **and** a text tag in its title (`[ILLEGAL]`, `[STAFF]`, `[MONEY]`, `[GIVES]`, `[FLAG]`, `[DIAG]`), so nothing depends on telling colors apart.
+* Player lines show the character name and server ID, plus a shortened license if you leave that on. Full identifiers, links and tokens are never sent.
+
+## Safety rules (Security Flags)
+
+Safety rules only **log**. They never block, kick, ban or punish anyone. When a rule trips, one flag is posted to **Security Flags** with the rule, the numbers, the player, and the player's latest logged events. One burst makes one flag: the same rule for the same player waits (default 5 minutes) before it can flag again.
+
+The rules run only while Security Flags is switched on, and they keep short counters in memory only.
+
+| Rule | Lives on card | Default |
+|---|---|---|
+| Rapid pickups and drops | Gives or Drops | 15 actions in 30 s |
+| Big stack in one give or drop | Gives or Drops | 500 items |
+| Repeat trading between the same two players | Gives or Drops | 6 gives in 10 min |
+| Drop-and-grab loop | Gives or Drops | 4 cycles in 2 min |
+| Large single transaction | Money Transactions | $100,000 |
+| Many transactions in a short time | Money Transactions | 10 in 60 s |
+| Large total per hour | Money Transactions | $1,000,000 |
+| Repeat robber | Illegal Activities | 5 attempts in 2 h |
+| Crime right after a raid or warrant | Illegal Activities | within 10 min |
+| Burst of admin gives and removes | Staff Actions | 10 in 60 s |
+| Error rate | Diagnostics | 10 errors in 60 s |
+
+Every number is a setting. The Security Flags card also has switches for which families of flags are sent.
+
+## Notes
+
+* The Staff Actions channel carries everything the admin Home screen lists under Recent actions, plus setting changes with the label and new value (links are shown as "hidden").
+* Diagnostics only sees lines pdd_inventory prints as warnings or errors. A failing webhook never writes to Diagnostics, so it cannot loop.
+* No pdd_bridge change is needed.

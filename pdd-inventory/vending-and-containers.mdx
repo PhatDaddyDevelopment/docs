@@ -1,0 +1,81 @@
+---
+title: "Vending machines and containers"
+description: "Vending machines, dumpsters, trash cans, recycling bins and trash bags: what they do, how players use them, and how to edit everything in the admin panel."
+---
+
+# Vending machines and containers
+
+Both features find their objects by GTA **model**, so every vending machine, dumpster, trash can, recycling bin and trash bag in the world works without placing anything. Nothing needs coordinates.
+
+<Note>
+If an object does nothing, stand next to it, open `/invadmin`, Vending or Dumpsters tab, General, and press **Pick an object**. Aim at it and press Enter. The real model number is added.
+</Note>
+
+Needs **pdd_bridge 1.17.2** or newer.
+
+## How players use them
+
+| Mode (<span style={{ whiteSpace: 'nowrap' }}>`Config.Street.interactMode`</span>) | What the player sees |
+| - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`bridge`</span> (default) | Follows pdd_bridge's interaction style: its text prompt on the right (<span style={{ whiteSpace: 'nowrap' }}>`E`</span> uses it) or third eye. There is no world marker, so the objects stay a quiet find |
+| <span style={{ whiteSpace: 'nowrap' }}>`target`</span> | Third eye (ox_target or qb-target through the bridge). Choose **Use** or **Rob** |
+
+The same setting is in the admin panel Settings (Vending and Search page).
+
+## Vending machines
+
+Four types ship: **Drink machine** (e-Cola, Sprunk, water), **Snack machine** (chips, candy bar, sandwich), **Coffee machine** and **Water machine**. Using one opens a shop window. Each machine has its **own shelf**: stock fills to the maximum the first time somebody uses it and refills over time. Players pay with the accounts you tick (Cash and Bank by default).
+
+Per type you can edit the use distance, models, accepted accounts and the item list (price, stock, restock every N seconds, restock amount).
+
+### Robberies
+
+Players with the tool can rob a machine (`G` in the text prompt style, **Rob** in third eye). Everything is a setting per machine type (Vending tab, Robbery):
+
+| Setting | What it does |
+| - | - |
+| Hours | 24 hours a day, only at night (22 to 5), or a custom window. Uses the server clock |
+| Officers needed | How many on-duty officers of the listed jobs must be online. 0 = none |
+| Tool | Item needed (default <span style={{ whiteSpace: 'nowrap' }}>`lockpick`</span>) and the chance it breaks |
+| Time and skill check | Progress bar length, then the bridge skill check (easy, medium, hard) |
+| Loot | Cash range from the coin box, plus a few kinds of stock taken from the machine |
+| Limits | Same machine again after N minutes, machine out of order for N minutes, per player cooldown, per player per hour, whole server per hour |
+| Police alert | When (start, success, always, never), chance, message |
+
+The alert goes to your dispatch through the bridge, notifies on-duty officers, and fires the server event `pdd_inventory:server:streetBreakIn` (and `Config.Street.alertEvent` if set) for scripts that dispatch on the server.
+
+<Note>
+The skill check result comes from the player's game client, like every client side minigame. The progress time, tool, hours, officers and limits are all checked on the server.
+</Note>
+
+## Containers
+
+Four types ship: **Dumpster**, **Trash can**, **Recycling bin** and **Trash bag**, each with its own models, search time, loot table and reset time.
+
+* Searching shows a progress bar, then each loot row is rolled **once** with its own chance (0.01 to 100 percent). At most "most different items per search" come out.
+* Each container (model and place) can be searched **once per player**. After the reset time that player can search it again. The history is saved, so restarting the server does not reset it.
+* If the pockets are full the roll is still used up (no re-rolling for a better result).
+* Rare finds (gold chain, luxury watch, diamond ring) ship at 0.3 to 1.5 percent. They are printed in the server console when found.
+
+## Search spots
+
+A search spot is a searchable point on the map that is not tied to a prop: a leaf pile, a mailbox, anything. Add them under `/invadmin`, **Dumpsters**, **Search spots**, **New search spot**. None exist until you add them.
+
+* **Capture my position** stores where you stand, with the ground height worked out so the spot is never in the floor or above head height.
+* **Capture prop** closes the panel. Aim at an object, read the banner at the top, press **Enter** to take it or **Esc** to cancel. Left and Right arrows pick another object within about 10 m. The prop's ground position is filled in for you.
+* The loot table works exactly like a dumpster's. Each player can search a spot once, then it refills for them after the refill time (default 60 minutes). Restarting the server does not reset it.
+* Prompt text, use distance, search time, marker and map blip (both off by default) are set per spot.
+
+Settings for the picker and the prompt height are in `Config.Street.spots`.
+
+## Items
+
+The defaults use names that exist on most frameworks. When a framework calls an item differently the right one is used automatically (for example `tosti` on QB-Core, `10kgoldchain` on Qbox, `water_bottle` on QB-Core). Items no framework has at all (e-Cola, chips, candy bar, empty can, toasty and similar) are created inside pdd_inventory; the server console lists them at start. Create them in the Items tab too if your framework scripts need them.
+
+## Test mode
+
+Owners, and admins with the Reset cooldowns permission, can switch on test mode for themselves with `/testmode` or the button on the Vending page. While it is on, that person skips the police rules (officers needed, break-in hours, cooldowns, limits, chances, skill check) so they can try a machine at once. Police alerts still go out. It never affects anyone else and ends when they leave or the server restarts.
+
+## Admin panel
+
+`/invadmin`, **Vending** and **Dumpsters** tabs. Pick a type on the left. Vending types have General, Stock and prices and Robbery; containers have General and Loot. **Reset this type to default** asks in a confirm popup. The Vending page has **Clear robbery history** (cooldowns and out-of-order machines), the Dumpsters page has **Clear search history**; both confirm first. Saving applies at once to everybody, no restart. A backup is kept before every save.

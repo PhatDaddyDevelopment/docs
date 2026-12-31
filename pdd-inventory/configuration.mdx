@@ -1,0 +1,313 @@
+---
+title: "Configuration"
+description: "Full breakdown of config.lua for PDD Inventory."
+---
+
+# Configuration
+
+Most day-to-day settings are in the [admin panel](/pdd-inventory/admin-panel). `config.lua` holds everything else. The file is safe to overwrite on update: every release ships it with all keys set.
+
+<Note>
+Settings changed in the admin panel (cog, Settings) are saved by the script and layered over `config.lua`. `config.lua` itself is never rewritten.
+</Note>
+
+## General and Player
+
+```lua
+Config.Locale = 'en'
+Config.Debug  = false
+```
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Player.slots`</span> | <span style={{ whiteSpace: 'nowrap' }}>`42`</span> | Pocket slots (6 across, 7 tall) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Player.maxWeight`</span> | <span style={{ whiteSpace: 'nowrap' }}>`120000`</span> | Carry limit in grams (120 kg) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Player.hotbarSlots`</span> | <span style={{ whiteSpace: 'nowrap' }}>`6`</span> | Hotbar slots, used with the number keys |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Player.openKey`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'TAB'`</span> | Open key. Players can rebind it in GTA key bindings |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Player.blockWeaponWheel`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Tab also blocks the GTA weapon wheel |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Player.hotbarKey`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'Z'`</span> | Hold to show the hotbar |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Player.lockSlot`</span> | <span style={{ whiteSpace: 'nowrap' }}>`42`</span> | Protected slot. Its contents cannot be dropped, thrown, given, moved out or robbed. <span style={{ whiteSpace: 'nowrap' }}>`false`</span> disables it |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Player.blockWhenBusy`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Cuffed players cannot open their inventory |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.StartItems`</span> | water, bandage, small backpack, pistol, 9mm ammo | Items a new character receives. Edit or clear before going live |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.ItemAliases`</span> | <span style={{ whiteSpace: 'nowrap' }}>`ammo_9 → ammo-9`</span> | Old item names in saved inventories renamed on load |
+
+## Give, Drops and Throw
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Give.maxDistance`</span> | <span style={{ whiteSpace: 'nowrap' }}>`3.0`</span> | Meters. Re-checked on the server when the player confirms |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Give.picker`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Ask who gets the item. <span style={{ whiteSpace: 'nowrap' }}>`false`</span> = hand to the nearest player |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Give.maxTargets`</span> | <span style={{ whiteSpace: 'nowrap' }}>`5`</span> | People listed in the picker, nearest first |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Give.anonymous`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> = Player 1, Player 2 instead of first names |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Give.handleSeconds`</span> | <span style={{ whiteSpace: 'nowrap' }}>`30`</span> | How long a picker list stays valid |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Drops.slots`</span> / <span style={{ whiteSpace: 'nowrap' }}>`maxWeight`</span> | <span style={{ whiteSpace: 'nowrap' }}>`30`</span> / <span style={{ whiteSpace: 'nowrap' }}>`100000`</span> | Size of a ground bag |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Drops.expireMinutes`</span> | <span style={{ whiteSpace: 'nowrap' }}>`10`</span> | Untouched drops are deleted |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Throw.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Right-click Throw |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Throw.distance`</span> | <span style={{ whiteSpace: 'nowrap' }}>`4.0`</span> | Meters in front of the player |
+
+## Items
+
+```lua
+Config.Items = {
+    set = 'auto',          -- 'auto' | 'qbox' | 'qbcore' | 'esx' | 'none'
+    extraSets = {},
+    useFrameworkUsables = true,
+}
+```
+
+`useFrameworkUsables` runs items that other scripts registered as usable with the framework. See [Item Sync](/pdd-inventory/item-sync) for `Config.ItemSync`.
+
+## Money Bar
+
+`Config.Money` is a list of accounts shown as icon + amount at the top right of the tab bar.
+
+```lua
+{ account = 'cash',        label = 'Cash',        item = 'money',       itemFrameworks = { 'qbox', 'esx' }, color = '#22c55e' },
+{ account = 'bank',        label = 'Bank',        color = '#facc15' },
+{ account = 'black_money', label = 'Dirty Money', item = 'black_money', color = '#ef4444' },
+```
+
+`item` means the balance is the count of that inventory item. `itemFrameworks` lists where cash is that item (QBox and ESX); QB-Core keeps cash in its money table. `color` is any CSS color. Balances come from `pdd_bridge`.
+
+## Admin
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Admin.command`</span> | <span style={{ whiteSpace: 'nowrap' }}>`invadmin`</span> (alternates <span style={{ whiteSpace: 'nowrap' }}>`invpanel`</span>, <span style={{ whiteSpace: 'nowrap' }}>`storeadmin`</span>, <span style={{ whiteSpace: 'nowrap' }}>`adminlab`</span>) | Admin panel command. Collision-checked at start |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Admin.resetWord`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'RESET'`</span> | The word an admin types to confirm a big reset. Checked on the server |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Admin.licenseTypes`</span> | weapon, driver, hunting, fishing, business | Suggestions for the License lock row |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Owner`</span> | <span style={{ whiteSpace: 'nowrap' }}>`{}`</span> | Extra owners only (license, license2 or fivem). The server owner is automatic from the <span style={{ whiteSpace: 'nowrap' }}>`add_principal identifier.fivem:... group.admin`</span> line in server.cfg. Also <span style={{ whiteSpace: 'nowrap' }}>`set pdd_inventory_owner "..."`</span> in server.cfg or the console command <span style={{ whiteSpace: 'nowrap' }}>`invowner`</span>. See [Owner and Admins](/pdd-inventory/admins-and-owner) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Admin.tablet.theme`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'dark'`</span> | Default tablet theme (<span style={{ whiteSpace: 'nowrap' }}>`dark`</span> or <span style={{ whiteSpace: 'nowrap' }}>`light`</span>). Each admin can switch on their PC |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Admin.tablet.bottomOffsetPx`</span> | <span style={{ whiteSpace: 'nowrap' }}>`48`</span> | Space under the tablet in pixels (keeps it above the taskbar). Admins can change it in Settings > Tablet |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Admin.give.maxCount`</span> / <span style={{ whiteSpace: 'nowrap' }}>`confirmCount`</span> | <span style={{ whiteSpace: 'nowrap' }}>`1000`</span> / <span style={{ whiteSpace: 'nowrap' }}>`100`</span> | Most items per give / from this count the admin types the count again |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Admin.give.maxMoney`</span> / <span style={{ whiteSpace: 'nowrap' }}>`confirmMoney`</span> | <span style={{ whiteSpace: 'nowrap' }}>`10000000`</span> / <span style={{ whiteSpace: 'nowrap' }}>`100000`</span> | Most money per give or remove / from this amount the admin types it again |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Logging.admin`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | One console line per admin action (gives, inventory edits, resets) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Logging.saves`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | While everything is saved before a restart or stop: one console line per online player and a summary |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Admins`</span> | <span style={{ whiteSpace: 'nowrap' }}>`{}`</span> | Admin licenses. Copied onto the in-game admin list at every start (survives updates). A person removed in game is not added back. Never gives ownership perms |
+
+ACE does not make admins. Use the admin list (see [Owner and Admins](/pdd-inventory/admins-and-owner)). Settings shown in the admin panel are saved by the script; keys missing from `config.lua` fall back to the shipped defaults.
+
+## Shops
+
+See [Shops](/pdd-inventory/shops) for how the editor works. Main keys:
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Master switch |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.command`</span> | <span style={{ whiteSpace: 'nowrap' }}>`shopeditor`</span> | Alias that opens the admin panel on Shops |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.useSeed`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | First start fills the shop list from the shipped shops |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.backups`</span> | <span style={{ whiteSpace: 'nowrap' }}>`5`</span> | Rotating backup copies kept |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.maxPerPurchase`</span> | <span style={{ whiteSpace: 'nowrap' }}>`100`</span> | Most pieces of one item per purchase |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.maxItems`</span> | <span style={{ whiteSpace: 'nowrap' }}>`80`</span> | Most items one shop may list |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.hideLocked`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Players who fail every lock never see that shop's marker, ped or blip |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.accessRefreshSeconds`</span> | <span style={{ whiteSpace: 'nowrap' }}>`20`</span> | How often each player's shop list is re-checked |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.interactMode`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'marker'`</span> | <span style={{ whiteSpace: 'nowrap' }}>`marker`</span>, <span style={{ whiteSpace: 'nowrap' }}>`prompt`</span>, <span style={{ whiteSpace: 'nowrap' }}>`ped`</span> or <span style={{ whiteSpace: 'nowrap' }}>`target`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.payToggle`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Cash / Bank switch in the shop pop-out |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.requireWeaponLicense`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Master: shops set to "follow the master" need the license to buy firearms |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.firearmLicenseName`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'weapon'`</span> | License name checked |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.blips`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Master switch for shop blips |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Shops.log`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Print every purchase in the server console |
+
+`Config.Shops.marker` controls the world marker (draw distance, type, scale, color, bobbing, height above the floor, ground probe). `Config.Shops.types` sets the default blip per shop type. `Config.Shops.categories` sets the default category tabs per type.
+
+## Vending and Search (machines and containers)
+
+See [Vending machines and containers](/pdd-inventory/vending-and-containers). The types themselves (models, stock, loot, robbery rules) are edited in the admin panel; these keys are the server-wide switches.
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Street.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Master switch |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Street.interactMode`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'bridge'`</span> | <span style={{ whiteSpace: 'nowrap' }}>`bridge`</span> (pdd_bridge's own style, no world marker) or <span style={{ whiteSpace: 'nowrap' }}>`target`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Street.interact`</span> | <span style={{ whiteSpace: 'nowrap' }}>`E`</span> / <span style={{ whiteSpace: 'nowrap' }}>`G`</span> | Use key and robbery key (marker and prompt modes) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Street.scanMs`</span> | <span style={{ whiteSpace: 'nowrap' }}>`600`</span> | How often the client looks for an object near the player |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Street.openPad`</span> | <span style={{ whiteSpace: 'nowrap' }}>`1.5`</span> | The server accepts an action this far beyond the type distance (m) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Street.actionGapSeconds`</span> | <span style={{ whiteSpace: 'nowrap' }}>`1.5`</span> | Shortest time between two street actions of one player |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Street.searchesPerHour`</span> | <span style={{ whiteSpace: 'nowrap' }}>`40`</span> | Most searches per player per hour (0 = no limit) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Street.utcOffsetHours`</span> | <span style={{ whiteSpace: 'nowrap' }}>`nil`</span> | Shifts the clock used for robbery hours (server local time when nil) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Street.alertEvent`</span> | <span style={{ whiteSpace: 'nowrap' }}>`nil`</span> | Server event fired on a robbery alert |
+
+## Storage, Vehicles and Stashes
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Storage.trunk.zone`</span> | length <span style={{ whiteSpace: 'nowrap' }}>`1.0`</span>, halfWidth <span style={{ whiteSpace: 'nowrap' }}>`1.1`</span>, widthScale <span style={{ whiteSpace: 'nowrap' }}>`0.85`</span>, behind <span style={{ whiteSpace: 'nowrap' }}>`0.25`</span> | Trunk and hood prompt zone, measured from the bumper edge. Width scales to the car (about headlight to taillight), capped by <span style={{ whiteSpace: 'nowrap' }}>`halfWidth`</span>. Tune these if the prompt feels too tight or too wide |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Vehicles`</span> | by class | <span style={{ whiteSpace: 'nowrap' }}>`{ trunkSlots, trunkWeight, gloveSlots, gloveWeight }`</span> per vehicle class |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.VehicleStorage.openDistance`</span> | <span style={{ whiteSpace: 'nowrap' }}>`5.0`</span> | Meters from the vehicle |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.VehicleStorage.requireUnlocked`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Locked vehicles cannot be opened |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.VehicleStorage.allowUnowned`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> = only plates the player owns |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.VehicleStorage.policeCanOpen`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Police can open a vehicle next to a cuffed player |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Storage`</span> | | Prompt text, icon and interaction mode for trunk, stash, player search and glove box |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.CarTheft.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Optional lockpick robbery to open someone else's storage |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.StashDefaults`</span> | <span style={{ whiteSpace: 'nowrap' }}>`50`</span> slots, <span style={{ whiteSpace: 'nowrap' }}>`100000`</span> g | Default stash size |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Stashes`</span> | empty | Stashes registered on start (id, label, slots, weight, owner, groups, coords) |
+
+```lua
+{ id = 'police_evidence', label = 'Evidence Locker', slots = 100, maxWeight = 500000, groups = { police = 2 }, coords = vec3(0.0, 0.0, 0.0) },
+{ id = 'home_locker',     label = 'Personal Locker', slots = 60,  maxWeight = 150000, owner = true,           coords = vec3(0.0, 0.0, 0.0) },
+```
+
+`owner = true` gives each player their own instance. `groups = { job = minGrade }` works for jobs and gangs. Scripts can also call `exports.pdd_inventory:RegisterStash(...)`.
+
+## Storage Lockers
+
+`Config.Lockers` is off by default. Most servers set lockers up in the admin panel (Lockers and Raids tabs). `raid` and `breakin` are the shared rules for every stash and locker site. The panel wins over this block.
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| <span style={{ whiteSpace: 'nowrap' }}>`enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Locker prompts on or off. Same as the Lockers switch in the panel. |
+| <span style={{ whiteSpace: 'nowrap' }}>`distance`</span> / <span style={{ whiteSpace: 'nowrap' }}>`text`</span> / <span style={{ whiteSpace: 'nowrap' }}>`icon`</span> | <span style={{ whiteSpace: 'nowrap' }}>`2.0`</span> / <span style={{ whiteSpace: 'nowrap' }}>`'[E] Storage lockers'`</span> | The prompt at each site. |
+| <span style={{ whiteSpace: 'nowrap' }}>`pin`</span> | <span style={{ whiteSpace: 'nowrap' }}>`min 4, max 6, tries 5, lockoutSeconds 300`</span> | PIN length and wrong-PIN lockout. |
+| <span style={{ whiteSpace: 'nowrap' }}>`defaults`</span> | 50 slots, 200 kg, 20 lockers, buy, free, bank, 7 days | What a new site starts with. |
+| <span style={{ whiteSpace: 'nowrap' }}>`raid`</span> | off, <span style={{ whiteSpace: 'nowrap' }}>`police_stormram`</span>, police + sheriff grade 2, <span style={{ whiteSpace: 'nowrap' }}>`window`</span> 120 s | Police raids. <span style={{ whiteSpace: 'nowrap' }}>`mode = 'take'`</span> opens it only for the officer. |
+| <span style={{ whiteSpace: 'nowrap' }}>`breakin`</span> | off, <span style={{ whiteSpace: 'nowrap' }}>`lockpick`</span>, 20 s, 50 %, 1 officer, alert on, 30 min cooldown | Robberies by other players. Empty <span style={{ whiteSpace: 'nowrap' }}>`jobs`</span> and <span style={{ whiteSpace: 'nowrap' }}>`gangs`</span> = anyone may try. |
+
+The storm ram is `police_stormram` on QB-Core. QBox and ESX do not ship one, so PDD Inventory adds a Storm Ram item with that name when it is missing (it also accepts `stormram`, `storm_ram` and `battering_ram`).
+
+## Backpacks and Containers
+
+`Config.Backpacks` defines each backpack size: `slots`, `maxWeight`, `maxItems` (gear that does not stack counts one each; each kind of stackable item counts as one), `bag` drawable per sex, `whitelist` and `blacklist`. `Config.Containers.noStackItems` is the blacklist per container type (the admin panel calls it Blacklisted items).
+
+## Search and Robbery
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Search.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Police and admin search |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Search.command`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'search'`</span> | <span style={{ whiteSpace: 'nowrap' }}>`/search`</span> (nearest player) or <span style={{ whiteSpace: 'nowrap' }}>`/search [id]`</span> for admins |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Search.jobs`</span> | police, bcso, sahp | Jobs allowed to search |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Search.distance`</span> | <span style={{ whiteSpace: 'nowrap' }}>`3.0`</span> | Meters |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Search.requireRestrained`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Target must be cuffed, dead or in last stand. Admins ignore this |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Player to player robbery, no police needed |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.requireHandsUp`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Target must be cuffed, dead, in last stand or have hands up. <span style={{ whiteSpace: 'nowrap' }}>`false`</span> = robber must aim a gun at them |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.maxDistance`</span> | <span style={{ whiteSpace: 'nowrap' }}>`2.0`</span> | Meters |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.cooldownSec`</span> | <span style={{ whiteSpace: 'nowrap' }}>`1800`</span> | Per VICTIM (by character). After a robbery starts nobody can rob them again for this long. <span style={{ whiteSpace: 'nowrap' }}>`0`</span> = no cooldown |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.sessionSec`</span> | <span style={{ whiteSpace: 'nowrap' }}>`300`</span> | The robber who started may reopen the same robbery for this long; caps and what was taken carry over |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.progressMs`</span> | <span style={{ whiteSpace: 'nowrap' }}>`3000`</span> | Progress bar before the inventory opens. <span style={{ whiteSpace: 'nowrap' }}>`0`</span> = at once |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.alertPolice`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Police alert (pdd_bridge <span style={{ whiteSpace: 'nowrap' }}>`SendPoliceAlert`</span>) when a robbery starts. Also fires the server event <span style={{ whiteSpace: 'nowrap' }}>`pdd_inventory:server:robbery`</span> and <span style={{ whiteSpace: 'nowrap' }}>`alertEvent`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.sources`</span> | pockets, clothing, glovebox, trunk on; stashes, lockers off | Where the robber may take from. <span style={{ whiteSpace: 'nowrap' }}>`stashes`</span> and <span style={{ whiteSpace: 'nowrap' }}>`lockers`</span> are reserved for later |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.vehicleRule`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'owned'`</span> | Glove box and trunk: <span style={{ whiteSpace: 'nowrap' }}>`'owned'`</span> = only vehicles the victim owns, <span style={{ whiteSpace: 'nowrap' }}>`'any'`</span> = any vehicle the victim is in or beside. A vehicle that is not allowed shows no tab and no message |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.categories`</span> | all <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | <span style={{ whiteSpace: 'nowrap' }}>`weapons, ammo, cash, dirty, food, drugs, tools, medical, clothing, other`</span>. <span style={{ whiteSpace: 'nowrap' }}>`false`</span> hides that category from the robber and refuses it on every take |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.limits`</span> | cash all, dirty all, weapons max 1 | Per category <span style={{ whiteSpace: 'nowrap' }}>`{ mode = 'all' / 'max' / 'percent', amount, percent }`</span>. Worked out on the server when the robbery starts from what the victim carries, rounded down, at least 1 |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.protectedItems`</span> | <span style={{ whiteSpace: 'nowrap' }}>`{ 'phone' }`</span> | Item names never visible or takeable in a robbery (the locked pocket is always protected) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.blacklist`</span> | <span style={{ whiteSpace: 'nowrap' }}>`{}`</span> | Your own extra item names nobody can rob. Editable in the admin panel with an item type-ahead |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.log`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | One console line per robbery start, take and end. A log or webhook layer can listen to the server event <span style={{ whiteSpace: 'nowrap' }}>`pdd_inventory:server:robberyLog`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.vehicleRadius`</span>, <span style={{ whiteSpace: 'nowrap' }}>`trunkReach`</span>, <span style={{ whiteSpace: 'nowrap' }}>`rearOffset`</span> | <span style={{ whiteSpace: 'nowrap' }}>`6.0`</span>, <span style={{ whiteSpace: 'nowrap' }}>`3.0`</span>, <span style={{ whiteSpace: 'nowrap' }}>`2.4`</span> | Meters: how close a car must be to the victim, how close the robber stands to its rear, and where the rear is |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.immuneJobs`</span> | police, bcso, sahp, ambulance, ems | Cannot be robbed while on duty |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Robbery.handsUpKey`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'X'`</span> | <span style={{ whiteSpace: 'nowrap' }}>`/handsup`</span> toggle key |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Confiscate.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Police and admins get Confiscate and Return buttons when searching |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Confiscate.keepItems`</span> | <span style={{ whiteSpace: 'nowrap' }}>`{ 'phone' }`</span> | Item names never confiscated (the locked pocket is always kept) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Confiscate.protectCash`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> = the cash item is never confiscated. Also a switch in the admin panel Settings |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.FrameworkCheck`</span> | <span style={{ whiteSpace: 'nowrap' }}>`{ enabled, name = 'fwcheck', alternates }`</span> | The <span style={{ whiteSpace: 'nowrap' }}>`/fwcheck`</span> admin command |
+
+The lock slot is never shown or taken in a robbery. `Config.Storage.player` holds the prompt texts: civilians see **Rob**, officers and admins see **Search**.
+
+<Note>
+  Street item names, the items the script creates for itself, and the robbery defaults are set in `/invadmin` > Settings > Vending and Search. They are no longer in `config.lua` or a street file.
+</Note>
+
+## Item Decay
+
+Off by default. Shelf lives are set per item in the admin panel. See [Admin Panel](/pdd-inventory/admin-panel).
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Decay.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Master switch |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Decay.offlineCounts`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | A player's pockets keep aging while they are offline |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Decay.mergeBandPercent`</span> | <span style={{ whiteSpace: 'nowrap' }}>`10`</span> | Stacks merge when their ages differ by less than this share of the shelf life |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Decay.warnPercent`</span> | <span style={{ whiteSpace: 'nowrap' }}>`25`</span> | Freshness at which a stack shows LOW |
+
+## Weapons and Holsters
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.serialPrefix`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'PDD'`</span> | Prefix of generated serial numbers |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.durabilityEnabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Weapons wear down (off until the owner switches it on) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.reloadKey`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'R'`</span> | Reload from inventory ammo |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.clipSize`</span> | by class | Magazine size per weapon class |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.tintEnabled`</span> / <span style={{ whiteSpace: 'nowrap' }}>`maxTint`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> / <span style={{ whiteSpace: 'nowrap' }}>`7`</span> | Tint buttons in the Weapons tab |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.holsterOnUse`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Using the equipped weapon again puts it away |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Holster.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Weapon props on the body and draw/holster animations |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Holster.networked`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Other players see carried weapons |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Holster.police.jobs`</span> | police, bcso, sahp | Jobs that get the duty belt or leg holster |
+
+Long guns in your pockets show on your back. In a backpack they are hidden and cannot be used.
+
+### Weapon wear and repair
+
+Off by default. Per-weapon values and locks are in the admin panel.
+
+| Key | Description |
+| - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.wearPerShot`</span> | Wear per shot for all weapons (0 = each weapon's own value) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.jamBelowDurability`</span> | Weapon jams at or below this condition |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.warnPercent`</span> | Warn once when condition falls to this |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.repairEnabled`</span> | Repair switch |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.repairItem`</span> | Repair kit item (`weapon_repair_kit`) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.repairCount`</span> | Kits used per repair |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.repairSeconds`</span> | Repair time in seconds |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.repairCommand`</span> | Chat command name (`fixgun`) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Weapons.overRepairMax`</span> | Highest condition an admin can set with the command |
+
+### Test mode
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.TestMode.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Switch for the test mode command and button |
+
+
+## Clothing and Photos
+
+See [Clothing and Photos](/pdd-inventory/clothing-photos) for the behavior. Main keys:
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Clothing.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Clothing tab |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Clothing.sellable`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> = itemized clothing is never sellable (<span style={{ whiteSpace: 'nowrap' }}>`CanSell`</span> answers false) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Clothing.allowSelfItemize`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Players can take their own clothes off into the inventory |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Clothing.settleSeconds`</span> | <span style={{ whiteSpace: 'nowrap' }}>`6`</span> | After login, wait this long for the clothing script to dress the ped |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Clothing.enforceSeconds`</span> | <span style={{ whiteSpace: 'nowrap' }}>`120`</span> | A piece taken off is taken off again if the clothing script re-applies it in this window |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Clothing.photoTrigger`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'auto'`</span> | <span style={{ whiteSpace: 'nowrap' }}>`auto`</span>, <span style={{ whiteSpace: 'nowrap' }}>`save`</span> or <span style={{ whiteSpace: 'nowrap' }}>`poll`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Photo system |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.captureEnabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> = no shots at all (storage and serving still work) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.captureResource`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'auto'`</span> | <span style={{ whiteSpace: 'nowrap' }}>`auto`</span>, <span style={{ whiteSpace: 'nowrap' }}>`screencapture`</span> or <span style={{ whiteSpace: 'nowrap' }}>`screenshot-basic`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.selfHeal`</span> | on, every 120 s, 2 per scan | Pieces with no photo get a throttled shot |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.maxAttemptsPerKey`</span> | <span style={{ whiteSpace: 'nowrap' }}>`3`</span> | Failed tries before a key goes on the troublesome list |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.troubleFile`</span> | default file | Troublesome list |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.showCapture`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> = the player sees a frozen frame while the studio shot runs |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.backfill`</span> | off | Silent shots of pieces nobody has a photo for. Throttled for cheap VPS servers |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.sweep`</span> | on, every 30 days, unused 90 days | Deletes only unused photos, never items |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.command`</span> | <span style={{ whiteSpace: 'nowrap' }}>`capture`</span> | Admin photo command |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.debug`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Step by step capture trace in F8 and the server console |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Photos.logSkips`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Console line whenever a capture is skipped |
+
+## Interface
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.columns`</span> | <span style={{ whiteSpace: 'nowrap' }}>`6`</span> | Slot columns |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.help.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Round <span style={{ whiteSpace: 'nowrap' }}>`?`</span> help button |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.icons.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Use icon files from <span style={{ whiteSpace: 'nowrap' }}>`web/images/ui/`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.quantity`</span> | flyout, ctrl-drag one, shift-drag half | Quantity picker options |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.colors`</span> | Dark theme | Colors of the default Dark theme |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.customization.enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Player Look drawer (gear button) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.customization.command`</span> | <span style={{ whiteSpace: 'nowrap' }}>`uistyle`</span> | Optional command that opens the Look drawer |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.customization.defaultTheme`</span> | <span style={{ whiteSpace: 'nowrap' }}>`'dark'`</span> | <span style={{ whiteSpace: 'nowrap' }}>`dark`</span> or <span style={{ whiteSpace: 'nowrap' }}>`light`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.customization.allowLight`</span> / <span style={{ whiteSpace: 'nowrap' }}>`allowColorPicker`</span> / <span style={{ whiteSpace: 'nowrap' }}>`allowEffects`</span> / <span style={{ whiteSpace: 'nowrap' }}>`allowLayout`</span> / <span style={{ whiteSpace: 'nowrap' }}>`allowFonts`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | What players may change |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.customization.fonts`</span> | Oswald | Default heading, body and number fonts |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.customization.maxPresets`</span> | <span style={{ whiteSpace: 'nowrap' }}>`8`</span> | Named presets per player (max 20) |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.customization.layout`</span> / <span style={{ whiteSpace: 'nowrap' }}>`effects`</span> | | Owner defaults for size, rows, side columns, opacity, dim and blur |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.UI.customization.lightColors`</span> | | Colors of the Light theme |
+
+All the owner defaults above can be changed in the admin panel Look tab, with a lock per setting. See [Admin Panel](/pdd-inventory/admin-panel).
+
+All default colors use a colorblind-safe palette of blues, cyans, oranges, yellows, whites and grays.
+
+## Notifications and Saving
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Notify.nui`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Built-in toast at the top center |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Notify.bridge`</span> | <span style={{ whiteSpace: 'nowrap' }}>`false`</span> | Also send through <span style={{ whiteSpace: 'nowrap' }}>`pdd_bridge`</span> Notify |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Notify.toastMs`</span> | <span style={{ whiteSpace: 'nowrap' }}>`3000`</span> | Toast time |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Save.debounceSeconds`</span> | <span style={{ whiteSpace: 'nowrap' }}>`30`</span> | Changed inventories are saved every this many seconds. Everything is also saved right before any restart or stop |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Security.actionsPerSecond`</span> | <span style={{ whiteSpace: 'nowrap' }}>`15`</span> | Inventory actions allowed per player per second |
+| <span style={{ whiteSpace: 'nowrap' }}>`Config.Security.maxOpenDistance`</span> | <span style={{ whiteSpace: 'nowrap' }}>`5.0`</span> | Meters |

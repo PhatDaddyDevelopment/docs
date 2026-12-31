@@ -1,0 +1,68 @@
+---
+title: "Item Sync"
+description: "How pdd_inventory reads your framework's items and how to override them."
+---
+
+# Item Sync
+
+pdd_inventory reads your framework's live item list at start and again 3 seconds after **any** resource starts. New items from other scripts show up without restarting the inventory, and connected players get them at once.
+
+## Sources
+
+| Framework | Source |
+| - | - |
+| QB-Core | <span style={{ whiteSpace: 'nowrap' }}>`Shared.Items`</span> from <span style={{ whiteSpace: 'nowrap' }}>`qb-core`</span> (live, also re-read on <span style={{ whiteSpace: 'nowrap' }}>`QBCore:Server:UpdateObject`</span>) |
+| ESX | The <span style={{ whiteSpace: 'nowrap' }}>`items`</span> table through <span style={{ whiteSpace: 'nowrap' }}>`oxmysql`</span> and <span style={{ whiteSpace: 'nowrap' }}>`ESX.GetItems()`</span> (catches <span style={{ whiteSpace: 'nowrap' }}>`ESX.AddItems`</span> at runtime). ESX weights are multiplied by <span style={{ whiteSpace: 'nowrap' }}>`Config.ItemSync.esxWeightScale`</span> (1000) to get grams |
+| QBox | ox-format files: <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory/data/custom_items.lua`</span> (the shim folder) and <span style={{ whiteSpace: 'nowrap' }}>`qbx_core/shared/items.lua`</span> |
+
+The framework is detected through `pdd_bridge`.
+
+## How Items Merge
+
+From weakest to strongest: bundled base items, the last seen framework state, the live framework list, then your overrides from the admin panel. A higher layer replaces only the fields it has (label, weight, stack, close, image, description). Gaps are filled from the base set, then from `Config.ItemSync.defaults` (weight 100).
+
+* Built-in typed items (weapons, ammo, components, backpacks, clothing) keep their type data.
+* Items that disappear from the framework stay defined as "legacy". Nothing in a player's inventory is ever dropped. The last framework state is remembered.
+
+## Imported Once
+
+The first start on a framework imports its item list once and remembers the framework name and date. Later starts only compare the framework list with what was saved: new items are added, changed items are updated, items that vanished stay as legacy, nothing is deleted. Your own edits (the overrides) always win.
+
+If the saved framework differs from the one detected now, nothing is changed and a warning is printed. Run `/itemsync adopt` to re-import on purpose.
+
+Standalone servers (no framework) have nothing to import: add your items straight to `shared/items.lua`.
+
+## Importing From an Old Inventory
+
+`/itemsync import <ox|qb|esx>` adds the items of the old inventory you are replacing. It is a dry run until you add `apply`, never overwrites an item that exists, and never deletes. Steps and limits are in [Installation](/pdd-inventory/installation).
+
+## Overrides
+
+Edit items in the admin panel Items tab (see [Admin Panel](/pdd-inventory/admin-panel)). Your edits always win.
+
+## Images
+
+Item images are files in `web/images/items/<name>.png`, `.webp` or `.svg`, or the file named in the item's `image` field. At start the console lists items that have no image (`Config.ItemSync.warnMissingImages`, `listMax`). Items without an image show a placeholder.
+
+## Command
+
+`/itemsync` (admin only): `refresh` (default), `missing [count]`, `info <item>`, `stats`, `adopt`, `import <ox|qb|esx> [apply]` (owner applies). See [Installation](/pdd-inventory/installation) for the import steps. See [Commands](/pdd-inventory/commands).
+
+## Config
+
+| Key | Default | Description |
+| - | - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`enabled`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Master switch |
+| <span style={{ whiteSpace: 'nowrap' }}>`debounceMs`</span> | <span style={{ whiteSpace: 'nowrap' }}>`3000`</span> | Wait after any resource start before re-reading |
+| <span style={{ whiteSpace: 'nowrap' }}>`bootDelayMs`</span> | <span style={{ whiteSpace: 'nowrap' }}>`2000`</span> | Pause before the first read |
+| <span style={{ whiteSpace: 'nowrap' }}>`pollSeconds`</span> | <span style={{ whiteSpace: 'nowrap' }}>`0`</span> | Also re-read on a timer (0 = off) |
+| <span style={{ whiteSpace: 'nowrap' }}>`esxWeightScale`</span> | <span style={{ whiteSpace: 'nowrap' }}>`1000`</span> | ESX weight multiplier |
+| <span style={{ whiteSpace: 'nowrap' }}>`warnMissingImages`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Console warning |
+| <span style={{ whiteSpace: 'nowrap' }}>`listMax`</span> | <span style={{ whiteSpace: 'nowrap' }}>`15`</span> | Names listed in that warning |
+| <span style={{ whiteSpace: 'nowrap' }}>`defaults`</span> | <span style={{ whiteSpace: 'nowrap' }}>`{ weight = 100 }`</span> | Used when nothing else has a value |
+| <span style={{ whiteSpace: 'nowrap' }}>`qbox.files`</span> | <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory/data/custom_items.lua`</span> | QBox item files |
+| <span style={{ whiteSpace: 'nowrap' }}>`qbox.readQbxShared`</span> | <span style={{ whiteSpace: 'nowrap' }}>`true`</span> | Also read <span style={{ whiteSpace: 'nowrap' }}>`qbx_core/shared/items.lua`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`import.ox`</span> | <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory_old/data/items.lua`</span> | Old ox item file(s) for <span style={{ whiteSpace: 'nowrap' }}>`/itemsync import ox`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`import.qb`</span> | <span style={{ whiteSpace: 'nowrap' }}>`qb-core/shared/items.lua`</span>, <span style={{ whiteSpace: 'nowrap' }}>`qb-core_old/shared/items.lua`</span> | QB-Core item file(s) for <span style={{ whiteSpace: 'nowrap' }}>`/itemsync import qb`</span> |
+
+Exports for other scripts: `GetItemList()`, `GetItemSource(name)`, `SyncItems()`.

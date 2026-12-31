@@ -1,0 +1,89 @@
+---
+title: "FAQ and Troubleshooting"
+description: "Common questions, console messages and fixes for PDD Inventory."
+---
+
+# FAQ and Troubleshooting
+
+## Questions
+
+<AccordionGroup>
+  <Accordion title="Where is all the configuration stored?">
+    Static settings are in `config.lua`. Everything you change in the admin panel is saved by the script: shops, item overrides, settings, the owner look, player looks and the troublesome photo list. Don't edit those files by hand while the server runs, the panel overwrites them on the next save.
+  </Accordion>
+  <Accordion title="Do I need to restart after changes in the admin panel?">
+    No. Shop, item, look and most setting changes reach online players at once. A setting tagged "restart" needs a restart to take effect. Copying new font or icon files needs one restart.
+  </Accordion>
+  <Accordion title="Can I use this with my existing inventory data?">
+    pdd_inventory stores inventories through `oxmysql`. Old item names found in saved inventories can be renamed on load with `Config.ItemAliases` (only when the new name exists).
+  </Accordion>
+  <Accordion title="Does it work without a screenshot resource?">
+    Yes. Photos stay off, the console prints one line, and everything else works. Tiles show slot icons.
+  </Accordion>
+  <Accordion title="How do I add a custom item?">
+    Open `/invadmin`, Items tab, New item. On QBox you can also write it to the QBox item file. On QB-Core and ESX the item lives in pdd_inventory only. You can also add items in your framework's own item list, and Item Sync picks them up.
+  </Accordion>
+  <Accordion title="How do I add an item image?">
+    Put `<itemname>.png`, `.webp` or `.svg` in `web/images/items/`, or put the file name in the item's `image` field. Restart pdd_inventory once so the file is streamed to players.
+  </Accordion>
+  <Accordion title="How do I stop players changing the look?">
+    In the admin panel Look tab, turn off what players may change (Light theme, colors, effects, layout, fonts) or lock single settings with the padlock. A locked setting is also removed from saved presets.
+  </Accordion>
+  <Accordion title="Can I change the keys?">
+    Players can rebind the open key, reload and hands up in GTA key bindings. The defaults are `Config.Player.openKey`, `Config.Player.hotbarKey`, `Config.Weapons.reloadKey` and `Config.Robbery.handsUpKey`.
+  </Accordion>
+  <Accordion title="Can the police take everything from a searched player?">
+    Yes, with **Confiscate pockets** in the search pop-out. Everything except the locked pocket and `Config.Confiscate.keepItems` (default `phone`) is held safely, and **Return belongings** gives it back. To keep cash out of it turn on **Protect cash from confiscation** in the admin panel Settings (or `Config.Confiscate.protectCash = true`).
+  </Accordion>
+  <Accordion title="Why can a player not open a trunk?">
+    By default only plates the player owns open, the vehicle must be unlocked, and the player must stand in the trunk zone. As an admin run `/storagecheck` next to the vehicle, it explains the reason.
+  </Accordion>
+  <Accordion title="A shop is not showing for a player.">
+    The player fails every lock of that shop and `Config.Shops.hideLocked` is on. Check the shop's Locks in the editor. Job, gang and license changes take up to 20 seconds to show.
+  </Accordion>
+  <Accordion title="A shop marker floats or is buried.">
+    Shipped shop locations are starting points. Stand at the shop and save with **Use my position**. The marker height is `Config.Shops.marker.height`, and the floor is probed when you get near.
+  </Accordion>
+</AccordionGroup>
+
+## Photos Are Not Appearing
+
+1. **Check the screenshot resource.** The console prints which one was found at start. If it says none is running, start `screencapture` or `screenshot-basic`.
+2. **Check capture is on.** `Config.Photos.captureEnabled` must be `true`. Run `/capture stats` for the reason when it is off.
+3. **Look at the troublesome list.** `/capture trouble` lists keys that failed 3 times. Retake one with `/capture clothing <id> <slot> retake`, or clear with `/capture trouble clear <key|all>`.
+4. **Take a shot by hand.** `/capture clothing <id> all` shoots everything the player wears. It tells you why when it declines (menu open, in a vehicle, dead, loading screen).
+5. **Turn on the trace.** Set `Config.Photos.debug = true`, restart, and run the capture again. The trace shows every step in F8 and the server console.
+
+<Note>
+After `/capture purge all confirm` worn pieces are re-shot automatically. Photos for items in stashes and trunks fill in by self-heal when a player opens them.
+</Note>
+
+## Console Messages
+
+| Message | Meaning |
+| - | - |
+| <span style={{ whiteSpace: 'nowrap' }}>`Command "x" and every alternate are taken by other resources`</span> | Set a free name in the command's config block |
+| <span style={{ whiteSpace: 'nowrap' }}>`/giveitem is provided by your framework, not registering ours`</span> | Your framework owns the name. Use <span style={{ whiteSpace: 'nowrap' }}>`/additem`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`Item sync: <framework> N items (...)`</span> | Normal. Items without an image are listed after it |
+| A storage file was damaged | The script uses the defaults and keeps a copy of the damaged file. Fix or delete it |
+| <span style={{ whiteSpace: 'nowrap' }}>`Photo ... put on the troublesome list`</span> | A key failed 3 times. See <span style={{ whiteSpace: 'nowrap' }}>`/capture trouble`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`no screenshot resource is started`</span> | Photos are off. Start <span style={{ whiteSpace: 'nowrap' }}>`screencapture`</span> or <span style={{ whiteSpace: 'nowrap' }}>`screenshot-basic`</span> to turn them on |
+
+## Framework Problems
+
+| Symptom | Fix |
+| - | - |
+| Red <span style={{ whiteSpace: 'nowrap' }}>`No such export ... setPlayerInventory`</span> on ESX | The <span style={{ whiteSpace: 'nowrap' }}>`ox_inventory`</span> folder is the real one or an old shim. Install the shim from this version and start it before <span style={{ whiteSpace: 'nowrap' }}>`es_extended`</span> |
+| ESX balances stay 0 or items missing for other ESX scripts | Run <span style={{ whiteSpace: 'nowrap' }}>`/fwcheck`</span>. <span style={{ whiteSpace: 'nowrap' }}>`MISMATCH`</span> means the shim is not the one running, or another ESX inventory resource is started |
+| <span style={{ whiteSpace: 'nowrap' }}>`attempt to call a nil value (field 'AddItem')`</span> on QB-Core | <span style={{ whiteSpace: 'nowrap' }}>`pdd_bridge`</span> is older than 1.11.3 |
+| QB-Core scripts say <span style={{ whiteSpace: 'nowrap' }}>`No such export ... qb-inventory`</span> | The <span style={{ whiteSpace: 'nowrap' }}>`qb-inventory`</span> shim is not installed or not started after <span style={{ whiteSpace: 'nowrap' }}>`pdd_inventory`</span> |
+| <span style={{ whiteSpace: 'nowrap' }}>`qb-shops`</span> does not open | Expected. Stop <span style={{ whiteSpace: 'nowrap' }}>`qb-shops`</span> and use the admin panel Shops tab |
+| <span style={{ whiteSpace: 'nowrap' }}>`qbx_core`</span> refuses to start | A <span style={{ whiteSpace: 'nowrap' }}>`qb-inventory`</span> is installed on QBox. Remove it |
+
+Run `/fwcheck` first. It names most of these problems.
+
+## Restart Tips
+
+* After updating files, restart `pdd_inventory`. If the inventory (`TAB`) does not open afterwards, restart the whole server.
+* Never run the real `ox_inventory` next to the shim folder. The shims depend on pdd_inventory: after `restart pdd_inventory` also run `ensure ox_inventory` (QBox, ESX) or `ensure qb-inventory` (QB-Core).
+* Items created in the admin panel are kept in the script's `data` folder. Keep that folder when you update.
