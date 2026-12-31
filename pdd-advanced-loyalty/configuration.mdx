@@ -1,117 +1,66 @@
 ---
 title: "Configuration"
-description: "Full breakdown of config.lua options."
+description: "Every setting in the PDD Advanced Loyalty admin panel."
 ---
 
-## Locale
+All settings are in the in-game admin panel. You do not edit any files. Changes apply when you save, with no restart.
 
-```lua
-Config.Locale = 'en'
-```
+<Info>
+  Updating from 4.0.x? Keep a copy of your old `config.lua` and enter its values in the admin panel once.
+</Info>
 
-Sets the active language for all UI strings.
+## Starting Items
 
-| Value | Language |
+On a fresh install, the starting shop, deal, battle pass and referral items are matched to your inventory. An item is used only when your server has it and has a picture for it. Otherwise a bandage, phone or radio takes its place. Updates never change your own shop items.
+
+A fresh install also starts a 30-day battle pass season that renews automatically, with three ways to earn XP: a daily check-in, each hour in the city and the first shop buy of the day. Edit or remove any of them under **Battlepass**. Level 1 needs 1,000 XP and each level after it needs 50 more.
+
+## Server
+
+**Settings > Server.** Needs the **Server settings** permission.
+
+| Setting | What it does |
 |---|---|
-| `en` | English |
-| `es` | Spanish |
-| `fr` | French |
-| `de` | German |
-| `it` | Italian |
-| `pt` | Portuguese |
-| `ru` | Russian |
-| `ar` | Arabic |
-| `zh` | Chinese |
-| `ja` | Japanese |
+| Server name | Shown at the top of the tablet |
+| Discord invite link | Shown on the tablet and in referral messages |
+| Language | English, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese or Japanese. The admin panel stays in English |
+| Logo picture link | A link that starts with `https://`, or a picture name from the assets folder. Leave blank to use `server_logo.png` |
+| Use a different folder | Item picture folder. Leave blank and your inventory's pictures are picked automatically |
+| Staff commands | Rename the four coin commands |
+| Remove data for deleted characters | Clears loyalty data for characters that no longer exist, when the server starts. Off by default |
 
----
+<Warning>
+  After renaming a command, update your Tebex package commands to match. The old name stops delivering.
+</Warning>
 
-## Branding
+<Note>
+  Plain ESX inventory has no item pictures. Use an inventory that includes them, such as `ox_inventory`.
+</Note>
 
-```lua
-Config.Branding = {
-    ServerName  = "Your Server Name",
-    DiscordLink = "discord.gg/yourlink",
-    LogoImage   = "assets/server_logo.png"
-}
-```
+## Discord and Logs
 
-- **ServerName** — Displayed in the UI header
-- **DiscordLink** — Shown in UI footer/links
-- **LogoImage** — Path to your server logo inside `html/assets/`
+**Settings > Discord and logs.** Owner only. Saved keys are never shown again.
 
----
-
-## Inventory Image Path
-
-```lua
-Config.InventoryImagePath = "nui://qb-inventory/html/images/"
-```
-
-Points to your inventory script's image folder for item icons in the shop.
-
-| Inventory | Path |
+| Setting | What it does |
 |---|---|
-| qb-inventory | `nui://qb-inventory/html/images/` |
-| qs-inventory | `nui://qs-inventory/html/images/` |
+| Bot token | Shows Discord profile pictures |
+| VIP log webhook | VIP Coin purchases, store deliveries and promo codes |
+| Playtime log webhook | Playtime Coin purchases, store deliveries and promo codes |
+| Battlepass log webhook | Reward claims, level skips, Premium Pass and XP codes |
+| Referral log webhook | Codes used and referral rewards |
+| Gift log webhook | Coins sent with Gift a Friend |
+| Admin log webhook | Every change made by staff, including coins given by hand |
+| Send logs to Fivemanage | Sends every log that has no Discord webhook to Fivemanage. Off by default |
+| Logs token | Your Fivemanage (Arkser) token with the Logs scope |
 
----
+Each log goes to one place. A log with a Discord webhook goes to Discord only, and a log without one goes to Fivemanage when the switch is on. Select **Install help** on the Fivemanage card for the setup steps in game.
 
-## Discord Integration
+## Admins
 
-```lua
-Config.Discord = {
-    BotToken           = "YOUR_DISCORD_BOT_TOKEN_HERE",
-    GuildID            = "YOUR_GUILD_ID_HERE",
-    TransactionWebhook = "YOUR_TRANSACTION_WEBHOOK_HERE",
-    AdminWebhook       = "YOUR_ADMIN_WEBHOOK_HERE"
-}
-```
+**Settings > Admins.**
 
-- **BotToken** — Your Discord bot token for role/guild lookups
-- **GuildID** — Your Discord server ID
-- **TransactionWebhook** — Webhook URL for purchase/transaction logs
-- **AdminWebhook** — Webhook URL for admin action logs
-
----
-
-## Permissions
-
-```lua
-Config.Permissions = {
-    Licenses = {
-        "license:YOUR_LICENSE_HASH_HERE"
-    }
-}
-```
-
-CFX license hashes that have full admin access to the system. Add multiple entries for multiple admins.
-
----
-
-## Admin Commands
-
-```lua
-Config.Commands = {
-    GiveVIP   = "givevip",
-    RemoveVIP = "removevip",
-    GivePT    = "givept",
-    RemovePT  = "removept"
-}
-```
-
-Rename any command to avoid conflicts with existing resources.
-
----
-
-## Database Sweep
-
-```lua
-Config.Database = {
-    EnableSweep      = true,
-    MainPlayerTable  = "players",
-    IdentifierColumn = "citizenid"
-}
-```
-
-When enabled, automatically purges loyalty data for players who no longer exist in your main player table. Keeps your database clean.
+| Role | Starts with | Can manage |
+|---|---|---|
+| Owner | Everything | Co-owners and admins |
+| Co-owner | Every permission (the owner can switch each off) | Admins, if allowed |
+| Admin | Admin panel access only | Nobody |

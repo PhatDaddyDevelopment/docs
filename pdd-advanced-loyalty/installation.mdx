@@ -19,34 +19,9 @@ resources/
 └── pdd_advanced-loyalty/
 ```
 
-## Step 3 — Configure
+## Step 3 — No Config Edits
 
-Open `config.lua` and fill in your values. At minimum you need:
-
-```lua
-Config.Branding = {
-    ServerName  = "Your Server Name",
-    DiscordLink = "discord.gg/yourlink",
-    LogoImage   = "assets/server_logo.png"
-}
-
-Config.Discord = {
-    BotToken            = "YOUR_DISCORD_BOT_TOKEN_HERE",
-    GuildID             = "YOUR_GUILD_ID_HERE",
-    TransactionWebhook  = "YOUR_TRANSACTION_WEBHOOK_HERE",
-    AdminWebhook        = "YOUR_ADMIN_WEBHOOK_HERE"
-}
-
-Config.Permissions = {
-    Licenses = {
-        "license:YOUR_LICENSE_HASH_HERE"
-    }
-}
-```
-
-<Warning>
-  Never share your `config.lua` publicly. It contains your Discord bot token and CFX license hash.
-</Warning>
+There is nothing to fill in by hand. Every setting lives in the in-game admin panel, and you set it up after you claim ownership in Step 6.
 
 ## Step 4 — Add to server.cfg
 
@@ -65,3 +40,51 @@ Tables are created automatically on first start. No manual SQL import needed.
 <Check>
   If the resource starts without errors in the console, you're good to go.
 </Check>
+
+## Step 6 — Claim Ownership
+
+Join your server and open the admin panel. The first qualified person to open it becomes the owner.
+
+<Warning>
+  Do this yourself right after installing, before other staff join. Ownership locks to that person and can only be reset from the server console.
+</Warning>
+
+Qualified means you have the `command` ace (for example through `group.admin`), or your server ID was added from the server console:
+
+```
+loyaltyowner add <server id>
+```
+
+When updating, keep your existing `data/` folder. It holds your shop, battle pass and admin roles.
+
+## Step 7 — Set Up Your Server
+
+Open the admin panel and go to **Settings**.
+
+| Tab | What you set there |
+|---|---|
+| **Server** | Server name, Discord invite link, language, logo, item pictures, staff command names and cleanup |
+| **Discord and logs** | Bot token, six Discord log webhooks and Fivemanage logs. Only the owner sees this tab |
+
+Saved keys stay on the server and are never shown again. To change one, paste the new one over it.
+
+## Step 8 — Set Up Fivemanage Logging (Optional)
+
+The script can send its logs to Fivemanage, which is now called [Arkser](https://arkser.com). Each line holds what happened, character names, amounts and which log it belongs to. Keys and webhooks are never sent. The same steps are in game under **Install help** on the Fivemanage card.
+
+1. Sign in to your Arkser dashboard and open your workspace.
+2. Select **API Keys**.
+3. Create a token with the **Logs** scope and name it something you will recognize, such as `Loyalty Logs`.
+4. Copy the token.
+5. In game, open **Settings > Discord and logs**, paste it into **Logs token** and select **Save** on that card.
+6. Turn on **Send logs to Fivemanage**.
+
+<Info>
+  You can mix Fivemanage and Discord. Any log with a Discord webhook goes to Discord only. Leave a webhook empty to send that log to Fivemanage.
+</Info>
+
+Logs arrive in a dataset named `default`. You do not need to create it first: Arkser creates a new dataset when the first log arrives. If your plan or workspace settings block that, create a dataset named `default` in the dashboard.
+
+<Warning>
+  Treat the token like a password. Never share it or post it in a screenshot.
+</Warning>

@@ -32,7 +32,44 @@ description: "Version history across all PDD scripts."
 
 ## PDD Advanced Loyalty
 
-### v3.1.0 — Current
+### v4.3.0 — Current
+- Six Discord log webhooks: VIP, Playtime, Battlepass, Referrals, Gifts and Admin.
+- A Discord webhook replaces Fivemanage for that one log. New "Install help" popup for Fivemanage.
+- New installs: level 1 needs 1,000 XP and each level needs 50 more.
+- Security fixes for referrals, limited promo codes and battle pass claims.
+- Premium Pass and level skips cannot be bought after a season ends.
+- Database changes are made on their own at first start.
+
+### v4.2.1
+- Fresh installs start a 30-day auto-renewing season with three XP activities.
+- Starting rewards are now modest basics, with no cash, vehicles or weapons.
+
+### v4.2.0
+- Starting items on a fresh install now match your inventory.
+- Requires `pdd_bridge` 1.24.0 or newer.
+
+### v4.1.0
+- All settings moved from `config.lua` into the admin panel. Enter your old values there once.
+- Bot token and webhooks are now private to the server and editable by the owner only.
+- Fivemanage (Arkser) logging, off by default.
+- Command renames apply without a restart.
+- Item pictures are picked from your inventory automatically.
+- Default items now work across QBox, QB-Core and ESX.
+- Requires `pdd_bridge` 1.16.2 or newer.
+
+### v4.0.1
+- Plain-English logs using character names.
+- The "Loyalty tablet" button is now "Client view".
+- New logo with dark and light versions.
+
+### v4.0.0
+- Owner, co-owner and admin roles managed in the admin panel. The config license list is removed.
+- Open the admin panel yourself first after updating to claim ownership. Keep your `data/` folder.
+- Rebuilt player tablet and admin panel with Classic and Studio styles, light and dark.
+- QBox, QB-Core and ESX support through `pdd_bridge` 1.14.7.
+- Security, pricing and fresh-install fixes.
+
+### v3.1.0
 - Referral system: `R-XXXXXXXX` code format, starter packs, milestone rewards, escalating per-use bonuses
 - Anti-abuse system: account age checks, playtime caps, hardware token fingerprinting
 - Admin UI overhaul: hub grid layout, filter rows, grid/list view toggles
